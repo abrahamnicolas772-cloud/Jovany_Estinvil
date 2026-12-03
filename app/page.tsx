@@ -5,6 +5,13 @@ import ServicesPricing from "@/components/ServicesPricing";
 import BusinessDevelopment from "@/components/BusinessDevelopment";
 import Testimonials from "@/components/Testimonials";
 import ContactFooter from "@/components/ContactFooter";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata(
+  "Tax Preparation & Business Services",
+  "Prepare individual, freelance, or business tax returns with professional support from Jovany G. Estinvil. Explore services and book online.",
+  "/",
+);
 
 export default function Home() {
   return (

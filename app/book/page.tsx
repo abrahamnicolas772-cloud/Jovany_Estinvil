@@ -1,6 +1,13 @@
 import { Suspense } from "react";
 import BookingForm from "@/components/BookingForm";
 import Navbar from "@/components/Navbar";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata(
+  "Book a Tax Appointment",
+  "Request an online tax or business appointment with Jovany G. Estinvil. Choose a service and provide your contact details.",
+  "/book",
+);
 
 function BookingFormFallback() {
   return (

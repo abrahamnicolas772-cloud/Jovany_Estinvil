@@ -37,6 +37,16 @@ Copy `.env.example` to `.env.local` for local development and set `NEXT_PUBLIC_G
 
 If the booking URL is not configured, the appointment form clearly tells visitors that their details were not sent and provides an email link. The form does not store or transmit submitted details.
 
+### Search engine setup
+
+The site generates a 48 px JGE favicon, an Apple home-screen icon, Open Graph preview image, canonical page URLs, page-specific titles and descriptions, schema.org business data, `robots.txt`, and `sitemap.xml`. After production deployment, verify `https://www.speakwithjovany.com` in [Google Search Console](https://search.google.com/search-console). If using HTML-tag verification, set `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` to the token from Google's meta tag in Vercel and redeploy. Then submit `https://www.speakwithjovany.com/sitemap.xml` in Search Console. Google controls when and how pages appear in search; adding a sitemap does not guarantee immediate indexing.
+
+### Client login and signup
+
+Client accounts use Supabase Auth. Create a Supabase project, then copy its Project URL and publishable key into `.env.local` as `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`. Add the same values to Vercel's Production environment variables and redeploy. Never put a Supabase secret/service-role key in a `NEXT_PUBLIC_` variable or commit it to the repository.
+
+In Supabase **Authentication → URL Configuration**, set the Site URL to `https://www.speakwithjovany.com` and add these Redirect URLs: `https://www.speakwithjovany.com/auth/callback`, `http://localhost:3000/auth/callback`, and the matching preview deployment callback while testing previews. Enable email/password and configure the confirmation and password-reset email templates. To use the Google and Apple buttons, also enable each OAuth provider in Supabase and add its provider credentials and callback URL there. Email/password signup, login, password reset, and the protected `/account` page are implemented; provider logins require that dashboard setup.
+
 ### Pricing and testimonials
 
 The service cards ask visitors to contact the business for pricing until confirmed rates are supplied. Fictional demo testimonials are not included on the live homepage. Add only approved customer reviews and real rates before displaying them publicly.

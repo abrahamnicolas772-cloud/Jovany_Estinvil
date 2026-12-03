@@ -1,8 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
   ArrowRight,
+  CalendarDays,
   ChevronDown,
   Globe2,
   Menu,
@@ -38,10 +41,21 @@ const searchItems = [
 ];
 
 type OpenPanel = "search" | "language" | null;
+const subscribeToNothing = () => () => {};
+const getServerMountedSnapshot = () => false;
+const getClientMountedSnapshot = () => true;
 
 export default function Navbar() {
   const { language, setLanguage, t } = useLanguage();
-  const [active, setActive] = useState("Home");
+  const pathname = usePathname();
+  const pathnameReady = useSyncExternalStore(
+    subscribeToNothing,
+    getClientMountedSnapshot,
+    getServerMountedSnapshot,
+  );
+  const active = pathnameReady
+    ? navigation.find((item) => item.href === pathname)?.label ?? (pathname === "/" ? "Home" : "")
+    : "";
   const [openPanel, setOpenPanel] = useState<OpenPanel>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -82,8 +96,7 @@ export default function Navbar() {
     setOpenPanel(null);
   };
 
-  const selectNavItem = (label: string) => {
-    setActive(label);
+  const selectNavItem = () => {
     setOpenPanel(null);
     setMobileOpen(false);
   };
@@ -93,7 +106,7 @@ export default function Navbar() {
       <a
         key={item.label}
         href={item.href}
-        onClick={() => selectNavItem(item.label)}
+        onClick={selectNavItem}
         className={
           mobile
             ? `flex items-center justify-between rounded-xl px-4 py-3 text-sm font-semibold transition ${
@@ -101,10 +114,10 @@ export default function Navbar() {
                   ? "bg-[#101B35] text-white"
                   : "text-[#101B35] hover:bg-slate-100"
               }`
-            : `rounded-full px-3 py-2 text-[13px] font-semibold transition ${
+            : `rounded-full px-4 py-2.5 text-[13px] font-semibold transition duration-200 ${
                 active === item.label
-                  ? "bg-[#101B35] text-white shadow-sm"
-                  : "text-slate-600 hover:bg-slate-100 hover:text-[#101B35]"
+                  ? "bg-[#101B35] text-white shadow-[0_4px_12px_rgba(16,27,53,0.16)]"
+                  : "text-slate-600 hover:bg-[#F1F5FB] hover:text-[#101B35]"
               }`
         }
       >
@@ -116,7 +129,7 @@ export default function Navbar() {
   return (
     <header
       ref={headerRef}
-      className="fixed inset-x-0 top-4 z-50 hidden px-3 sm:px-5 md:block"
+      className="fixed inset-x-0 top-3 z-50 block px-3 sm:px-5 md:top-5"
       onKeyDown={(event) => {
         if (event.key === "Escape") {
           setOpenPanel(null);
@@ -124,31 +137,34 @@ export default function Navbar() {
         }
       }}
     >
-      <div className="relative mx-auto w-fit max-w-full xl:w-full xl:max-w-[1240px]">
-        <div className="flex w-fit max-w-full items-center justify-center gap-1 rounded-full border border-white/90 bg-white/95 px-2.5 py-2 shadow-[0_12px_34px_rgba(16,27,53,0.12)] backdrop-blur-2xl sm:gap-1.5 sm:px-3 xl:w-full xl:justify-between xl:px-5">
-          <a
+      <div className="relative mx-auto w-full max-w-[1400px]">
+        <div className="flex min-h-[54px] w-full items-center justify-between gap-1 rounded-full border border-white/80 bg-white/95 px-2.5 py-1.5 shadow-[0_10px_32px_rgba(16,27,53,0.12)] backdrop-blur-xl sm:min-h-[60px] sm:gap-1.5 sm:px-3 xl:min-h-[68px] xl:px-6">
+          <Link
             href="/"
-            onClick={() => selectNavItem("Home")}
-            className="group flex shrink-0 items-center gap-2.5 rounded-xl px-1.5 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#145DFF]"
+            onClick={selectNavItem}
+            className="group flex shrink-0 items-center gap-1 rounded-xl px-1.5 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#145DFF]"
             aria-label={t("JGE home")}
           >
-            <span className="px-2 text-lg font-black tracking-tight text-[#101B35] transition group-hover:text-[#145DFF]">
+            <span className="px-2 text-[1.35rem] font-black tracking-[-0.065em] text-[#101B35] transition group-hover:text-[#145DFF] xl:text-2xl">
               JGE
             </span>
-          </a>
+            <span className="text-sm font-light text-slate-300 sm:text-base" aria-hidden="true">/</span>
+          </Link>
 
-          <span className="hidden px-2 text-slate-300 xl:block" aria-hidden="true">/</span>
+          <span className="hidden px-2.5 text-lg font-light text-slate-300 xl:block" aria-hidden="true">/</span>
 
-          <nav aria-label={t("Main navigation")} className="hidden items-center gap-1 xl:flex">
+          <nav aria-label={t("Main navigation")} className="hidden items-center gap-1.5 xl:flex">
             {navLinks()}
           </nav>
 
-          <div className="hidden shrink-0 items-center gap-1.5 xl:flex">
+          <span aria-hidden="true" className="hidden h-6 w-px bg-slate-200 xl:block" />
+
+          <div className="hidden shrink-0 items-center gap-2 xl:flex">
             <button
               type="button"
               onClick={() => togglePanel("search")}
               aria-expanded={openPanel === "search"}
-              className="inline-flex items-center gap-2 rounded-full px-3 py-2 text-[13px] font-semibold text-slate-600 transition hover:bg-slate-100 hover:text-[#101B35] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#145DFF]"
+              className="inline-flex items-center gap-2 rounded-full px-3.5 py-2.5 text-[13px] font-semibold text-slate-600 transition duration-200 hover:bg-[#F1F5FB] hover:text-[#101B35] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#145DFF]"
             >
               <Search size={16} aria-hidden="true" />
               {t("Search")}
@@ -158,22 +174,48 @@ export default function Navbar() {
               onClick={() => togglePanel("language")}
               aria-label={`${t("Choose a language")}, ${t("Current language")} ${currentLanguage.label}`}
               aria-expanded={openPanel === "language"}
-              className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-2 text-[13px] font-semibold uppercase text-slate-600 transition hover:bg-slate-100 hover:text-[#101B35] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#145DFF]"
+              className="inline-flex items-center gap-1.5 rounded-full px-3 py-2.5 text-[13px] font-semibold uppercase text-slate-600 transition duration-200 hover:bg-[#F1F5FB] hover:text-[#101B35] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#145DFF]"
             >
               <Globe2 size={16} aria-hidden="true" />
               {language}
               <ChevronDown size={13} aria-hidden="true" />
             </button>
+            <span aria-hidden="true" className="mx-1 h-6 w-px bg-slate-200" />
+            <div className="flex items-center gap-1.5">
+              <a
+                href="/login"
+                className="inline-flex min-h-11 items-center justify-center rounded-full border border-slate-200/90 bg-white/70 px-4 text-[13px] font-bold text-[#101B35] transition duration-200 hover:-translate-y-0.5 hover:border-[#145DFF]/30 hover:bg-[#F1F5FB] hover:text-[#145DFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#145DFF]"
+              >
+                {t("Log In")}
+              </a>
+              <a
+                href="/signup"
+                className="inline-flex min-h-11 items-center justify-center rounded-full bg-[#EAF1FF] px-4 text-[13px] font-bold text-[#145DFF] transition duration-200 hover:-translate-y-0.5 hover:bg-[#DCE8FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#145DFF]"
+              >
+                {t("Sign Up")}
+              </a>
+            </div>
+            <span aria-hidden="true" className="mx-1 h-6 w-px bg-slate-200" />
             <a
               href="/book"
-                className="group ml-1 inline-flex items-center gap-2 rounded-full bg-[#101B35] py-1.5 pl-4 pr-1.5 text-[13px] font-bold text-white shadow-sm transition hover:bg-[#145DFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#145DFF] focus-visible:ring-offset-2"
+                className="group ml-2 inline-flex min-h-12 items-center gap-3 rounded-full border border-[#243759] bg-gradient-to-b from-[#172744] to-[#101B35] py-1.5 pl-5 pr-1.5 text-[13px] font-bold text-white shadow-[0_7px_18px_rgba(16,27,53,0.2)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(16,27,53,0.26)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#145DFF] focus-visible:ring-offset-2"
             >
               {t("Book an Appointment")}
-              <span className="grid size-8 place-items-center rounded-full bg-[#FFD166] text-[#101B35] transition-transform group-hover:translate-x-0.5">
+              <span className="grid size-9 place-items-center rounded-full bg-gradient-to-br from-[#FFE39A] to-[#FFD166] text-[#101B35] shadow-inner transition-transform group-hover:translate-x-0.5">
                 <ArrowRight size={15} aria-hidden="true" />
               </span>
             </a>
           </div>
+
+          <a
+            href="/book"
+            onClick={selectNavItem}
+            aria-label={t("Book an Appointment")}
+            className="ml-auto mr-1 inline-flex min-h-10 shrink-0 items-center justify-center gap-1.5 rounded-full bg-gradient-to-b from-[#172744] to-[#101B35] px-3.5 text-xs font-bold text-white shadow-[0_5px_14px_rgba(16,27,53,0.18)] transition hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#145DFF] xl:hidden"
+          >
+            <CalendarDays size={15} aria-hidden="true" />
+            {t("Book")}
+          </a>
 
           <button
             type="button"
@@ -183,14 +225,14 @@ export default function Navbar() {
               setMobileOpen((open) => !open);
               setOpenPanel(null);
             }}
-              className="grid size-10 shrink-0 place-items-center rounded-full border border-slate-200 bg-white text-[#101B35] transition hover:border-[#145DFF]/30 hover:bg-blue-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#145DFF] xl:hidden"
+              className="grid size-10 shrink-0 place-items-center rounded-full border border-slate-200/90 bg-[#F7F9FC] text-[#101B35] transition hover:border-[#145DFF]/30 hover:bg-blue-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#145DFF] xl:hidden"
           >
             {mobileOpen ? <X size={19} /> : <Menu size={19} />}
           </button>
         </div>
 
         {openPanel && (
-          <div className="absolute left-1/2 top-[calc(100%+0.75rem)] z-50 w-[min(23rem,calc(100vw-1.5rem))] -translate-x-1/2 overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-4 shadow-[0_24px_70px_rgba(16,27,53,0.2)]">
+          <div className="absolute left-0 right-0 top-[calc(100%+0.6rem)] z-50 w-full overflow-hidden rounded-[1.35rem] border border-slate-200/80 bg-white p-3 shadow-[0_24px_70px_rgba(16,27,53,0.2)] sm:left-1/2 sm:right-auto sm:top-[calc(100%+0.75rem)] sm:w-[min(23rem,calc(100vw-2.5rem))] sm:-translate-x-1/2 sm:p-4">
             {openPanel === "search" && (
               <div>
                 <label htmlFor="navbar-search" className="mb-2 block text-xs font-bold uppercase tracking-[0.14em] text-slate-500">
@@ -208,7 +250,7 @@ export default function Navbar() {
                       if (event.key === "Enter" && results[0]) {
                         event.preventDefault();
                         window.location.href = results[0].href;
-                        selectNavItem(results[0].label);
+                        selectNavItem();
                       }
                     }}
                     placeholder={t("Search services or pages")}
@@ -223,7 +265,7 @@ export default function Navbar() {
                     <a
                       key={item.label}
                       href={item.href}
-                      onClick={() => selectNavItem(item.label)}
+                      onClick={selectNavItem}
                       className="flex items-center justify-between rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50 hover:text-[#145DFF]"
                     >
                       {t(item.label)}
@@ -261,12 +303,12 @@ export default function Navbar() {
         )}
 
         {mobileOpen && (
-          <div className="absolute left-1/2 top-[calc(100%+0.75rem)] z-40 max-h-[calc(100dvh-6rem)] w-[min(23rem,calc(100vw-1.5rem))] -translate-x-1/2 overflow-y-auto rounded-2xl border border-slate-200/80 bg-white p-3 shadow-[0_24px_70px_rgba(16,27,53,0.2)] xl:hidden">
+          <div className="absolute left-0 right-0 top-[calc(100%+0.6rem)] z-40 max-h-[calc(100dvh-6rem)] w-full overflow-y-auto rounded-[1.35rem] border border-slate-200/80 bg-white p-3 shadow-[0_24px_70px_rgba(16,27,53,0.2)] sm:left-1/2 sm:right-auto sm:top-[calc(100%+0.75rem)] sm:w-[min(23rem,calc(100vw-2.5rem))] sm:-translate-x-1/2 xl:hidden">
             <nav aria-label={t("Mobile navigation")} className="space-y-1">
               {navLinks(true)}
             </nav>
             <div className="my-3 h-px bg-slate-100" />
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-2 gap-2 border-t border-slate-100 pt-3">
               <button
                 type="button"
                 onClick={() => togglePanel("search")}
@@ -281,6 +323,22 @@ export default function Navbar() {
               >
                 <Globe2 size={16} aria-hidden="true" /> {language.toUpperCase()}
               </button>
+            </div>
+            <div className="mt-3 grid grid-cols-2 gap-2 border-t border-slate-100 pt-3">
+              <a
+                href="/login"
+                onClick={() => setMobileOpen(false)}
+                className="flex min-h-11 items-center justify-center rounded-full border border-slate-200 bg-white px-3 text-sm font-bold text-[#101B35] transition hover:border-[#145DFF]/30 hover:bg-blue-50"
+              >
+                {t("Log In")}
+              </a>
+              <a
+                href="/signup"
+                onClick={() => setMobileOpen(false)}
+                className="flex min-h-11 items-center justify-center rounded-full bg-[#EAF1FF] px-3 text-sm font-bold text-[#145DFF] transition hover:bg-[#DCE8FF]"
+              >
+                {t("Sign Up")}
+              </a>
             </div>
             <a
               href="/book"

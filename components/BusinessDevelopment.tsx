@@ -8,6 +8,7 @@ import {
   ReceiptText,
 } from "lucide-react";
 import { useLanguage } from "@/lib/i18n";
+import LimbizText from "@/components/LimbizText";
 
 const areas = [
   {
@@ -55,7 +56,7 @@ export default function BusinessDevelopment() {
             </h2>
           </div>
           <p className="max-w-xl text-sm leading-6 text-blue-100/70 sm:text-base sm:leading-7 lg:justify-self-end lg:pb-1 lg:text-lg">
-            {t("Explore business services from LIMBIZ™—from setting up a business to preparing for its next stage.")}
+            <LimbizText text={t("Explore business services from LIMBIZ™—from setting up a business to preparing for its next stage.")} />
           </p>
         </div>
 
@@ -91,11 +92,11 @@ export default function BusinessDevelopment() {
 
         <div className="mt-6 flex flex-col items-center justify-between gap-4 rounded-3xl border border-blue-300/20 bg-gradient-to-r from-[#145DFF] to-[#2458db] px-5 py-6 text-center shadow-[0_14px_36px_rgba(4,25,68,0.24)] sm:mt-8 sm:flex-row sm:gap-5 sm:rounded-[1.75rem] sm:px-8 sm:py-7 sm:text-left">
           <div>
-            <p className="text-lg font-extrabold text-white">{t("Build your next step with LIMBIZ™")}</p>
-            <p className="mt-1 text-sm text-blue-100/75">{t("Visit the official LIMBIZ™ website to explore its services.")}</p>
+            <p className="text-lg font-extrabold text-white"><LimbizText text={t("Build your next step with LIMBIZ™")} /></p>
+            <p className="mt-1 text-sm text-blue-100/75"><LimbizText text={t("Visit the official LIMBIZ™ website to explore its services.")} /></p>
           </div>
           <a
-            href="https://www.golimbiz.com/"
+            href="https://limbiz-test.vercel.app/"
             target="_blank"
             rel="noreferrer"
             className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-bold text-[#101B35] transition hover:bg-[#FFD166] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD166] focus-visible:ring-offset-2 focus-visible:ring-offset-[#101B35]"
