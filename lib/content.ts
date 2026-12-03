@@ -1,0 +1,34 @@
+export const site = {
+  name: "Jovany G. Estinvil",
+  monogram: "JGE",
+  role: "Tax Preparer & Business Consultant",
+  founder: "Founder of LIMBIZ™",
+  email: "services@speakwithjovany.com",
+  phone: "+1 (689) 201-9779",
+  whatsapp: "16892019779",
+  socials: {
+    linkedin: "https://linkedin.com/in/[PLACEHOLDER]",
+    instagram: "https://instagram.com/[PLACEHOLDER]",
+    facebook: "https://facebook.com/[PLACEHOLDER]",
+    tiktok: "https://tiktok.com/@[PLACEHOLDER]",
+  },
+  cvUrl: "/cv.pdf",
+  portrait: "/portrait.png",
+};
+
+export const nav = [
+  { label: "Home", href: "/" },
+  { label: "Services & Pricing", href: "/services-pricing" },
+  { label: "Business Development", href: "/business-development" },
+  { label: "Contact", href: "/contact" },
+];
+
+export const hero = {
+  label: "2027 Tax Filing Season",
+  heading: "Prepare your 2026 tax return online.",
+  ctaPrimary: "View Pricing",
+  ctaSecondary: "Book a Tax Appointment",
+  name: "Jovany G. Estinvil",
+  role: "Tax Preparer & Business Consultant",
+  founder: "Founder of LIMBIZ™",
+};
