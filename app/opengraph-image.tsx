@@ -21,10 +21,9 @@ export default function OpenGraphImage() {
       <div style={{ display: "flex", alignItems: "center", gap: 16, color: "#ffd166", fontSize: 27, fontWeight: 700, letterSpacing: 3 }}>
         JGE <span style={{ color: "#ffffff80", fontWeight: 400 }}>/</span> JOVANY G. ESTINVIL
       </div>
-      <div style={{ marginTop: 35, fontSize: 68, fontWeight: 800, lineHeight: 1.05, letterSpacing: -3 }}>
-        Tax preparation
-        <br />
-        &amp; business services
+      <div style={{ display: "flex", flexDirection: "column", marginTop: 35, fontSize: 68, fontWeight: 800, lineHeight: 1.05, letterSpacing: -3 }}>
+        <span>Tax preparation</span>
+        <span>&amp; business services</span>
       </div>
       <div style={{ marginTop: 28, color: "#e2eaff", fontSize: 27 }}>
         Professional service for individuals and businesses
