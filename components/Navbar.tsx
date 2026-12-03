@@ -124,8 +124,8 @@ export default function Navbar() {
         }
       }}
     >
-      <div className="relative mx-auto w-fit max-w-full">
-        <div className="flex w-fit max-w-full items-center justify-center gap-1 rounded-full border border-white/90 bg-white/95 px-2.5 py-2 shadow-[0_12px_34px_rgba(16,27,53,0.12)] backdrop-blur-2xl sm:gap-1.5 sm:px-3">
+      <div className="relative mx-auto w-fit max-w-full xl:w-full xl:max-w-[1240px]">
+        <div className="flex w-fit max-w-full items-center justify-center gap-1 rounded-full border border-white/90 bg-white/95 px-2.5 py-2 shadow-[0_12px_34px_rgba(16,27,53,0.12)] backdrop-blur-2xl sm:gap-1.5 sm:px-3 xl:w-full xl:justify-between xl:px-5">
           <a
             href="/"
             onClick={() => selectNavItem("Home")}
