@@ -96,7 +96,7 @@ export default function BookingForm() {
       return;
     }
     if (isBusinessQuote) {
-      setNotice(t("Your quote request is ready, but online submission is not connected yet. Please email services@speakwithjovany.com to send it."));
+      setNotice(t("Your form details have not been sent. Email Jovany to request a quote."));
       return;
     }
 
@@ -112,7 +112,7 @@ export default function BookingForm() {
       }
     }
 
-    setNotice(t("Your details are ready, but the Google Calendar booking page is not connected yet. Add a valid HTTPS booking URL to NEXT_PUBLIC_GOOGLE_BOOKING_URL."));
+    setNotice(t("Online booking is not connected yet. Your form details have not been sent. Email Jovany to arrange an appointment."));
   };
 
   return (
@@ -313,6 +313,7 @@ export default function BookingForm() {
                 <LockKeyhole size={16} className="mt-0.5 shrink-0 text-[#145DFF]" aria-hidden="true" />
                 <p>{t("For your privacy, do not enter Social Security numbers, bank details, or tax documents in this form.")}</p>
               </div>
+              <p className="text-xs leading-5 text-slate-500">{t("This form does not save or send your details. If the booking page asks for contact information, enter it there.")}</p>
 
               <button type="submit" className="group flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#101B35] px-5 py-3 text-sm font-extrabold text-white transition hover:bg-[#145DFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#145DFF] focus-visible:ring-offset-2">
                 {t(isBusinessQuote ? "Submit Quote Request" : "Continue to Date & Time")}
@@ -322,7 +323,7 @@ export default function BookingForm() {
               {notice && (
                 <div role="status" aria-live="polite" className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm leading-6 text-amber-900">
                   {t(notice)}{" "}
-                  {isBusinessQuote && <a className="font-bold underline underline-offset-2" href="mailto:services@speakwithjovany.com?subject=Business%20tax%20quote%20request">{t("Email Jovany")}</a>}
+                  <a className="ml-1 font-bold underline underline-offset-2" href={`mailto:services@speakwithjovany.com?subject=${isBusinessQuote ? "Business%20tax%20quote%20request" : "Tax%20appointment%20request"}`}>{t("Email Jovany")}</a>
                 </div>
               )}
             </form>

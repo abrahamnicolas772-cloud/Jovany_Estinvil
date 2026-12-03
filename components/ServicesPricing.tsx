@@ -15,7 +15,7 @@ const services = [
   {
     name: "Personal Tax Return",
     value: "personal-tax-return",
-    price: "From $___",
+    price: "Contact for pricing",
     action: "Select",
     description: "For individuals and couples preparing a personal federal tax return.",
     icon: UserRound,
@@ -29,7 +29,7 @@ const services = [
   {
     name: "Self-Employed & Freelance",
     value: "self-employed-freelance",
-    price: "From $___",
+    price: "Contact for pricing",
     action: "Select",
     description: "For freelancers and independent workers reporting self-employment income.",
     icon: BriefcaseBusiness,
@@ -43,7 +43,7 @@ const services = [
   {
     name: "Business Tax Return",
     value: "business-tax-return",
-    price: "Custom pricing",
+    price: "Contact for pricing",
     action: "Request a Quote",
     description: "For businesses that need a separate federal business tax return.",
     icon: Building2,
@@ -122,14 +122,7 @@ export default function ServicesPricing() {
                     </span>
                   </div>
                   <h3 className="mt-4 min-h-12 text-xl font-extrabold leading-tight tracking-[-0.035em] text-[#101B35]">{t(service.name)}</h3>
-                  <p className="mt-3 flex items-baseline gap-1 text-[#101B35]">
-                    {service.price === "Custom pricing" ? (
-                      <span className="text-[1.7rem] font-extrabold tracking-[-0.05em]">{t("Custom")}</span>
-                    ) : (
-                      <><span className="text-xs font-semibold text-slate-600">{t("From")}</span><span className="text-[1.8rem] font-extrabold tracking-[-0.06em]">$___</span></>
-                    )}
-                    {service.price !== "Custom pricing" && <span className="text-xs font-semibold text-slate-600">{t("per return")}</span>}
-                  </p>
+                  <p className="mt-3 min-h-8 text-base font-extrabold tracking-tight text-[#101B35]">{t(service.price)}</p>
                   <p className="mt-2 min-h-10 text-xs leading-5 text-slate-600">{t(service.description)}</p>
                   <a
                     href={`/book?service=${service.value}`}
@@ -225,7 +218,7 @@ export default function ServicesPricing() {
         </div>
 
         <p className="mx-auto mt-7 max-w-3xl border-t border-slate-200 pt-4 text-center text-xs leading-5 text-slate-500">
-          {t("Pricing shown as “From $___” is awaiting confirmation. Listed services describe federal tax preparation; any state return or additional service should be priced and approved separately before payment.")}
+          {t("Contact us for an exact fee before work begins. Listed services cover federal tax preparation; state returns and other services may be priced separately.")}
         </p>
       </div>
     </section>

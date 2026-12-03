@@ -130,7 +130,7 @@ export default function Hero() {
       <nav aria-label={t("Quick section navigation")} className="absolute right-3 top-1/2 z-30 flex -translate-y-1/2 flex-col items-center gap-2.5 md:hidden">
         <a href="#home" aria-label={t("Home")} aria-current="location" className="size-2.5 rounded-full bg-[#101B35] shadow-sm" />
         <a href="#services" aria-label={t("Services & Pricing")} className="size-1.5 rounded-full bg-white/90 ring-1 ring-[#101B35]/35 transition hover:scale-125" />
-        <a href="#testimonials" aria-label={t("Client Testimonials")} className="size-1.5 rounded-full bg-white/90 ring-1 ring-[#101B35]/35 transition hover:scale-125" />
+        <a href="#contact" aria-label={t("Contact")} className="size-1.5 rounded-full bg-white/90 ring-1 ring-[#101B35]/35 transition hover:scale-125" />
       </nav>
     </section>
   );

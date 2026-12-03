@@ -32,7 +32,6 @@ const searchItems = [
   { label: "Self-Employed & Freelance", href: "/services-pricing#self-employed-freelance", keywords: "1099 freelancer independent contractor business expenses" },
   { label: "Business Tax Return", href: "/services-pricing#business-tax-return", keywords: "company corporation llc business taxes quote" },
   { label: "Business Development", href: "/business-development", keywords: "LIMBIZ consulting formation credit funding structure" },
-  { label: "Client Testimonials", href: "/#testimonials", keywords: "reviews feedback client stories" },
   { label: "Contact", href: "/contact", keywords: "email phone whatsapp help support" },
   { label: "Book an Appointment", href: "/book", keywords: "book schedule appointment randevou" },
 ];
