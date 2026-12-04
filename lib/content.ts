@@ -10,7 +10,7 @@ export const site = {
     linkedin: "https://linkedin.com/in/[PLACEHOLDER]",
     instagram: "https://instagram.com/[PLACEHOLDER]",
     facebook: "https://facebook.com/[PLACEHOLDER]",
-    tiktok: "https://tiktok.com/@[PLACEHOLDER]",
+    tiktok: "https://www.tiktok.com/@jovann.g.e",
   },
   cvUrl: "/cv.pdf",
   portrait: "/portrait.png",
