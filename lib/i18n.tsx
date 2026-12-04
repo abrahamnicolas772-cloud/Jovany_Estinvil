@@ -627,6 +627,15 @@ Object.assign(translations.ht, {
   "Client account sign-in is not connected yet. Your details were not sent.":"Koneksyon kont kliyan an poko aktive. Enfòmasyon ou yo pa t voye.",
   "Client registration is not connected yet. Your details were not sent.":"Enskripsyon kont kliyan an poko aktive. Enfòmasyon ou yo pa t voye.",
   "Social sign-in is not connected yet.":"Koneksyon ak sèvis sosyal yo poko aktive.",
+  "Client portal":"Pòtay kliyan",
+  "Account security":"Sekirite kont",
+  "Welcome back.":"Byenveni ankò.",
+  "Get started with your client account.":"Kòmanse ak kont kliyan ou.",
+  "Sign in securely to manage your client access.":"Konekte an sekirite pou jere aksè kliyan ou.",
+  "Choose a new password to continue securely.":"Chwazi yon nouvo modpas pou kontinye an sekirite.",
+  "Set a new password":"Chwazi yon nouvo modpas",
+  "New password":"Nouvo modpas",
+  "Update password":"Mete modpas la ajou",
 });
 Object.assign(translations.fr, {
   "Sign Up":"Créer un compte",
@@ -652,6 +661,15 @@ Object.assign(translations.fr, {
   "Client account sign-in is not connected yet. Your details were not sent.":"La connexion au compte client n’est pas encore activée. Vos informations n’ont pas été envoyées.",
   "Client registration is not connected yet. Your details were not sent.":"La création de compte client n’est pas encore activée. Vos informations n’ont pas été envoyées.",
   "Social sign-in is not connected yet.":"La connexion via les réseaux sociaux n’est pas encore activée.",
+  "Client portal":"Espace client",
+  "Account security":"Sécurité du compte",
+  "Welcome back.":"Bon retour.",
+  "Get started with your client account.":"Commencez avec votre compte client.",
+  "Sign in securely to manage your client access.":"Connectez-vous en toute sécurité pour gérer votre espace client.",
+  "Choose a new password to continue securely.":"Choisissez un nouveau mot de passe pour continuer en toute sécurité.",
+  "Set a new password":"Définir un nouveau mot de passe",
+  "New password":"Nouveau mot de passe",
+  "Update password":"Mettre à jour le mot de passe",
 });
 Object.assign(translations.es, {
   "Sign Up":"Crear cuenta",
@@ -677,6 +695,15 @@ Object.assign(translations.es, {
   "Client account sign-in is not connected yet. Your details were not sent.":"El acceso a la cuenta de cliente aún no está conectado. Tus datos no se enviaron.",
   "Client registration is not connected yet. Your details were not sent.":"El registro de clientes aún no está conectado. Tus datos no se enviaron.",
   "Social sign-in is not connected yet.":"El acceso con redes sociales aún no está conectado.",
+  "Client portal":"Portal de clientes",
+  "Account security":"Seguridad de la cuenta",
+  "Welcome back.":"Te damos la bienvenida.",
+  "Get started with your client account.":"Empieza con tu cuenta de cliente.",
+  "Sign in securely to manage your client access.":"Inicia sesión de forma segura para gestionar tu acceso de cliente.",
+  "Choose a new password to continue securely.":"Elige una nueva contraseña para continuar de forma segura.",
+  "Set a new password":"Establecer una nueva contraseña",
+  "New password":"Nueva contraseña",
+  "Update password":"Actualizar contraseña",
 });
 translations.ht["Fictional demo portrait for"] = "Pòtrè demonstrasyon fiktif pou";
 translations.fr["Fictional demo portrait for"] = "Portrait fictif de démonstration de";

@@ -7,6 +7,7 @@ import { Apple, ArrowLeft, ArrowRight, Eye, EyeOff } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import { useLanguage } from "@/lib/i18n";
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/client";
+import AccountSidePanel from "@/components/AccountSidePanel";
 
 export default function AccountAccess({ mode }: { mode: "login" | "signup" }) {
   const { t } = useLanguage();
@@ -102,20 +103,26 @@ export default function AccountAccess({ mode }: { mode: "login" | "signup" }) {
   return (
     <>
       <Navbar />
-      <main className="relative isolate flex min-h-screen items-center justify-center overflow-hidden bg-[#F6F6F8] px-4 py-16 sm:px-6 sm:py-24">
+      <main className="relative isolate flex min-h-screen items-center justify-center overflow-hidden bg-[#F6F6F8] px-4 py-16 sm:px-6 sm:py-24 lg:py-16">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-cover bg-center bg-no-repeat opacity-25"
           style={{ backgroundImage: "url('/Back image.jpg')" }}
         />
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#F6F6F8]/75 via-white/55 to-[#101B35]/35" />
-        <section className="relative mx-auto w-full max-w-[440px] rounded-[1.75rem] border border-white/90 bg-white px-6 py-6 shadow-[0_24px_70px_rgba(16,27,53,0.08)] sm:px-9 sm:py-10">
-          <header className="mb-5 text-left sm:mb-7">
-            <h1 className="mt-4 font-heading text-[1.7rem] font-semibold tracking-[-0.045em] text-[#252631] sm:mt-6">{t(isSignup ? "Create your client account" : "Login to your account")}</h1>
-            {isSignup && <p className="mt-1 text-sm text-slate-500">{t("Create an account to manage your client access.")}</p>}
+        <section className="relative mx-auto w-full max-w-[440px] rounded-[1.75rem] border border-white/90 bg-white px-6 py-6 shadow-[0_24px_70px_rgba(16,27,53,0.08)] sm:px-9 sm:py-10 lg:grid lg:max-w-[940px] lg:grid-cols-[0.95fr_1.05fr] lg:gap-8 lg:p-8 xl:gap-10 xl:p-9">
+          <AccountSidePanel
+            kicker={t("Client portal")}
+            title={t(isSignup ? "Get started with your client account." : "Welcome back.")}
+            description={t(isSignup ? "Create an account to manage your client access." : "Sign in securely to manage your client access.")}
+          />
+          <div className="min-w-0 lg:flex lg:flex-col lg:justify-center lg:px-2 lg:py-1">
+          <header className="mb-5 text-left sm:mb-7 lg:mb-4">
+            <h1 className="mt-4 font-heading text-[1.7rem] font-semibold tracking-[-0.045em] text-[#252631] sm:mt-6 lg:mt-0">{t(isSignup ? "Create your client account" : "Login to your account")}</h1>
+            {isSignup && <p className="mt-1 text-sm text-slate-500 lg:hidden">{t("Create an account to manage your client access.")}</p>}
           </header>
 
-          <form onSubmit={submitForm} className="space-y-3 text-left sm:space-y-4">
+          <form onSubmit={submitForm} className="space-y-3 text-left sm:space-y-4 lg:space-y-3">
             {isSignup && (
               <label className="block text-xs font-medium text-slate-500">
                 {t("Full Name")} <span className="text-rose-500">*</span>
@@ -154,7 +161,7 @@ export default function AccountAccess({ mode }: { mode: "login" | "signup" }) {
 
           {!isSignup && (
             <>
-              <div className="my-4 flex items-center gap-3 text-[11px] text-slate-400 sm:my-6"><span className="h-px flex-1 bg-slate-200" />{t("Or login with")}<span className="h-px flex-1 bg-slate-200" /></div>
+              <div className="my-4 flex items-center gap-3 text-[11px] text-slate-400 sm:my-6 lg:my-4"><span className="h-px flex-1 bg-slate-200" />{t("Or login with")}<span className="h-px flex-1 bg-slate-200" /></div>
               <div className="grid grid-cols-2 gap-3">
                 <button type="button" disabled={busy} onClick={() => signInWithProvider("google")} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#F2F2F6] px-3 text-sm font-medium text-slate-700 transition hover:bg-[#E9EAF0] disabled:opacity-50">
                   <svg viewBox="0 0 48 48" className="size-4" aria-hidden="true"><path fill="#FFC107" d="M43.6 24.5c0-1.4-.1-2.5-.4-3.7H24v7h11.2c-.2 1.8-1.4 4.5-4 6.3l-.1.3 5.8 4.5.4.1c3.9-3.6 6.3-8.9 6.3-14.5Z"/><path fill="#FF3D00" d="M24 44c5.5 0 10.1-1.8 13.4-4.9l-6.4-5c-1.7 1.2-4 2-7 2-5.4 0-10-3.6-11.6-8.5l-.3.1-6 4.7-.1.3C9.3 39.5 16.1 44 24 44Z"/><path fill="#4CAF50" d="M12.4 27.6a12.4 12.4 0 0 1 0-7.2l-.1-.4-6.1-4.8-.2.1a20 20 0 0 0 0 17.4l6.4-5.1Z"/><path fill="#1976D2" d="M24 12.1c3.8 0 6.4 1.6 7.9 3l5.8-5.7C34.1 6.2 29.5 4 24 4 16.1 4 9.3 8.5 6 15.3l6.4 5.1c1.6-4.8 6.2-8.3 11.6-8.3Z"/></svg>
@@ -167,13 +174,14 @@ export default function AccountAccess({ mode }: { mode: "login" | "signup" }) {
             </>
           )}
 
-          <p className="mt-4 text-center text-xs text-slate-500 sm:mt-6">
+          <p className="mt-4 text-center text-xs text-slate-500 sm:mt-6 lg:mt-4">
             {t(isSignup ? "Already have an account?" : "You’re new in here?")} {" "}
             <a href={isSignup ? "/login" : "/signup"} className="font-semibold text-[#145DFF] transition hover:text-[#101B35]">{t(isSignup ? "Log In" : "Create Account")}</a>
           </p>
-          <Link href="/" className="mx-auto mt-3 flex w-fit items-center gap-1.5 text-[11px] font-semibold text-slate-400 transition hover:text-[#145DFF] sm:mt-5">
+          <Link href="/" className="mx-auto mt-3 flex w-fit items-center gap-1.5 text-[11px] font-semibold text-slate-400 transition hover:text-[#145DFF] sm:mt-5 lg:mt-3">
             <ArrowLeft size={13} aria-hidden="true" /> {t("Return to Home")} <ArrowRight size={13} aria-hidden="true" />
           </Link>
+          </div>
         </section>
       </main>
     </>
