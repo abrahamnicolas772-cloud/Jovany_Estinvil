@@ -177,7 +177,15 @@ export default function ContactFooter() {
                 );
               })}
             </div>
-            <p className="text-center text-[11px] text-blue-100/55 sm:text-right">© 2027 Jovany G. Estinvil. {t("All rights reserved.")}</p>
+            <div className="space-y-1 text-center text-[11px] text-blue-100/55 sm:text-right">
+              <p>© 2027 Jovany G. Estinvil. {t("All rights reserved.")}</p>
+              <p>
+                {t("Developed by")} {" "}
+                <a href="https://nicolabs.space" target="_blank" rel="noopener noreferrer" className="font-semibold text-blue-100/75 underline decoration-white/20 underline-offset-2 transition hover:text-[#FFD166] hover:decoration-[#FFD166]">
+                  Nicolabs
+                </a>
+              </p>
+            </div>
           </div>
         </div>
       </footer>
