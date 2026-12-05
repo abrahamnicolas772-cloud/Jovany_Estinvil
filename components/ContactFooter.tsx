@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import { nav, site } from "@/lib/content";
 import { useLanguage } from "@/lib/i18n";
+import LimbizText from "@/components/LimbizText";
 
 const socials = [
   { label: "LinkedIn", href: site.socials.linkedin, brand: "linkedin" },
@@ -30,7 +31,11 @@ function SocialBrandMark({ brand }: { brand: string }) {
   return <svg viewBox="0 0 24 24" className="size-5" aria-hidden="true"><path fill="currentColor" d="M19.6 7.1a6.9 6.9 0 0 1-4.2-1.4v8.1a6.4 6.4 0 1 1-5.5-6.3v3.5a2.9 2.9 0 1 0 2 2.8V1.5h3.5c.2 2.2 1.5 3.8 4.2 4.2v1.4Z" /></svg>;
 }
 
-const policies = ["Privacy Policy", "Terms of Service", "Cancellation & Refund Policy"];
+const policies = [
+  { label: "Privacy Policy", href: "/policies/privacy" },
+  { label: "Terms of Service", href: "/policies/terms-of-service" },
+  { label: "Cancellation & Refund Policy", href: "/policies/cancellation-refund" },
+];
 
 export default function ContactFooter() {
   const { t } = useLanguage();
@@ -117,7 +122,7 @@ export default function ContactFooter() {
               </a>
               <p className="mt-4 text-sm font-bold text-white">{site.name}</p>
               <p className="mt-1 text-xs leading-5 text-blue-100/65">{t(site.role)}</p>
-              <p className="text-xs leading-5 text-blue-100/65">{t(site.founder)}</p>
+              <p className="text-xs leading-5 text-blue-100/65"><LimbizText text={t(site.founder)} /></p>
             </div>
 
             <div>
@@ -143,9 +148,14 @@ export default function ContactFooter() {
 
             <div>
               <h3 className="text-xs font-extrabold uppercase tracking-[0.16em] text-blue-100/60">{t("Policies")}</h3>
-              <p className="mt-4 text-[11px] leading-5 text-blue-100/45">{t("Policy text needs approval before these can be linked.")}</p>
-              <ul className="mt-2 space-y-2 text-xs text-blue-50/55">
-                {policies.map((policy) => <li key={policy}>{t(policy)}</li>)}
+              <ul className="mt-4 space-y-2 text-xs text-blue-50/65">
+                {policies.map(({ label, href }) => (
+                  <li key={label}>
+                    <a href={href} target="_blank" rel="noopener noreferrer" className="transition hover:text-[#FFD166]">
+                      {t(label)}
+                    </a>
+                  </li>
+                ))}
               </ul>
             </div>
           </div>

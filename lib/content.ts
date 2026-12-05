@@ -8,7 +8,7 @@ export const site = {
   whatsapp: "16892019779",
   socials: {
     linkedin: "https://linkedin.com/in/[PLACEHOLDER]",
-    instagram: "https://instagram.com/[PLACEHOLDER]",
+    instagram: "https://www.instagram.com/jovann.g.e/",
     facebook: "https://facebook.com/[PLACEHOLDER]",
     tiktok: "https://www.tiktok.com/@jovann.g.e",
   },

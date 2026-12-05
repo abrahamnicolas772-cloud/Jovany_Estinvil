@@ -148,10 +148,8 @@ export default function Navbar() {
             <span className="px-2 text-[1.35rem] font-black tracking-[-0.065em] text-[#101B35] transition group-hover:text-[#145DFF] xl:text-2xl">
               JGE
             </span>
-            <span className="text-sm font-light text-slate-300 sm:text-base" aria-hidden="true">/</span>
+            <span className="text-sm font-light text-slate-300 sm:text-base" aria-hidden="true">|</span>
           </Link>
-
-          <span className="hidden px-2.5 text-lg font-light text-slate-300 xl:block" aria-hidden="true">/</span>
 
           <nav aria-label={t("Main navigation")} className="hidden items-center gap-1.5 xl:flex">
             {navLinks()}

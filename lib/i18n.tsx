@@ -26,12 +26,12 @@ const translations: Record<Exclude<Language, "en">, Record<string, string>> = {
     "Client Testimonials":"Temwayaj Kliyan",
     "Explore LIMBIZ™ Services":"Eksplore Sèvis LIMBIZ™",
     "2027 Tax Filing Season":"Sezon deklarasyon taks 2027",
-    "Prepare your":"Prepare",
-    "2026 TAX":"2026 TAX",
-    "Secure, fast, and professional tax":"Taks rapid, an sekirite ak pwofesyonèl",
+    "Prepare your":"Depoze",
+    "2026 TAX":"TAKS 2026",
+    "Secure, fast, and professional tax":"Taks rapid, an sekirite, pwofesyonèl",
     "preparation for individuals and businesses.":"pou moun ak biznis.",
-    "return online":"ou sou entènèt",
-    "START YOUR FILING TODAY":"KÒMANSE DEKLARASYON AN JODI A",
+    "return online":"sou entènèt",
+    "START YOUR FILING TODAY":"KÒMANSE TAKS OU JODI A",
     "Secure, fast, and professional tax preparation for individuals and businesses.":"Preparasyon taks ki an sekirite, rapid ak pwofesyonèl pou moun ak biznis.",
     "View Pricing":"Gade Pri",
     "Explore":"Eksplore",
@@ -120,11 +120,10 @@ const translations: Record<Exclude<Language, "en">, Record<string, string>> = {
     "Send an Email":"Voye yon imèl",
     "Have a question before booking? Call, message, or email.":"Ou gen kesyon anvan randevou a? Rele, voye mesaj oswa imèl.",
     "Quick Links":"Lyen Rapid",
-    "Policies":"Règleman",
-    "Policy text needs approval before these can be linked.":"Tèks règleman yo bezwen apwobasyon anvan nou mete lyen yo.",
-    "Privacy Policy":"Règleman sou vi prive",
-    "Terms of Service":"Kondisyon Sèvis",
-    "Cancellation & Refund Policy":"Règleman Anilasyon ak Ranbousman",
+    "Policies":"Dokiman legal",
+    "Privacy Policy":"Règ sou enfòmasyon pèsonèl ou",
+    "Terms of Service":"Kondisyon sèvis yo",
+    "Cancellation & Refund Policy":"Règ pou anile ak pou jwenn lajan w tounen",
     "All rights reserved.":"Tout dwa rezève.",
     "Book Appointment":"Pran Randevou",
     "Choose your service and share a few details to get started.":"Chwazi sèvis ou epi bay kèk enfòmasyon pou kòmanse.",
@@ -214,12 +213,12 @@ const translations: Record<Exclude<Language, "en">, Record<string, string>> = {
     "Client Testimonials":"Témoignages clients",
     "Explore LIMBIZ™ Services":"Découvrir les services LIMBIZ™",
     "2027 Tax Filing Season":"Saison fiscale 2027",
-    "Prepare your":"Préparez votre",
-    "2026 TAX":"2026 TAX",
-    "Secure, fast, and professional tax":"Préparation fiscale rapide, sûre et professionnelle",
-    "preparation for individuals and businesses.":"pour les particuliers et les entreprises.",
+    "Prepare your":"Déclarez vos",
+    "2026 TAX":"IMPÔTS 2026",
+    "Secure, fast, and professional tax":"Service fiscal rapide, sûr et professionnel",
+    "preparation for individuals and businesses.":"pour particuliers et entreprises.",
     "return online":"en ligne",
-    "START YOUR FILING TODAY":"COMMENCEZ VOTRE DÉCLARATION",
+    "START YOUR FILING TODAY":"DÉCLAREZ VOS IMPÔTS",
     "Secure, fast, and professional tax preparation for individuals and businesses.":"Préparation fiscale sécurisée, rapide et professionnelle pour les particuliers et les entreprises.",
     "View Pricing":"Voir les tarifs",
     "Explore":"Découvrir",
@@ -309,10 +308,9 @@ const translations: Record<Exclude<Language, "en">, Record<string, string>> = {
     "Have a question before booking? Call, message, or email.":"Une question avant de réserver ? Appelez-nous ou écrivez-nous.",
     "Quick Links":"Liens rapides",
     "Policies":"Politiques",
-    "Policy text needs approval before these can be linked.":"Le texte des politiques doit être approuvé avant l’ajout des liens.",
     "Privacy Policy":"Politique de confidentialité",
     "Terms of Service":"Conditions de service",
-    "Cancellation & Refund Policy":"Politique d’annulation et de remboursement",
+    "Cancellation & Refund Policy":"Annulation et remboursement",
     "All rights reserved.":"Tous droits réservés.",
     "Book Appointment":"Prendre rendez-vous",
     "Choose your service and share a few details to get started.":"Choisissez un service et indiquez quelques informations pour commencer.",
@@ -401,12 +399,12 @@ const translations: Record<Exclude<Language, "en">, Record<string, string>> = {
     "Client Testimonials":"Testimonios de clientes",
     "Explore LIMBIZ™ Services":"Explorar los servicios de LIMBIZ™",
     "2027 Tax Filing Season":"Temporada de impuestos 2027",
-    "Prepare your":"Prepara tu",
-    "2026 TAX":"2026 TAX",
-    "Secure, fast, and professional tax":"Preparación fiscal rápida, segura y profesional",
+    "Prepare your":"Prepara tus",
+    "2026 TAX":"IMPUESTOS 2026",
+    "Secure, fast, and professional tax":"Servicio fiscal rápido, seguro y profesional",
     "preparation for individuals and businesses.":"para personas y empresas.",
     "return online":"en línea",
-    "START YOUR FILING TODAY":"EMPIEZA TU DECLARACIÓN HOY",
+    "START YOUR FILING TODAY":"DECLARA TUS IMPUESTOS HOY",
     "Secure, fast, and professional tax preparation for individuals and businesses.":"Preparación de impuestos segura, rápida y profesional para personas y empresas.",
     "View Pricing":"Ver precios",
     "Explore":"Explorar",
@@ -496,10 +494,9 @@ const translations: Record<Exclude<Language, "en">, Record<string, string>> = {
     "Have a question before booking? Call, message, or email.":"¿Tienes preguntas antes de reservar? Llama o escríbenos.",
     "Quick Links":"Enlaces rápidos",
     "Policies":"Políticas",
-    "Policy text needs approval before these can be linked.":"El texto de las políticas debe aprobarse antes de enlazarlas.",
     "Privacy Policy":"Política de privacidad",
-    "Terms of Service":"Términos del servicio",
-    "Cancellation & Refund Policy":"Política de cancelación y reembolso",
+    "Terms of Service":"Condiciones del servicio",
+    "Cancellation & Refund Policy":"Cancelaciones y reembolsos",
     "All rights reserved.":"Todos los derechos reservados.",
     "Book Appointment":"Reservar cita",
     "Choose your service and share a few details to get started.":"Elige un servicio y comparte algunos datos para comenzar.",
@@ -575,7 +572,7 @@ const pageMetadata: Record<Language, { title: string; description: string }> = {
     description: "Jovany G. Estinvil, Tax Preparer & Business Consultant. Prepare your tax return online and grow your business with LIMBIZ™.",
   },
   ht: {
-    title: "JGE — Prepare deklarasyon taks 2026 ou sou entènèt.",
+    title: "JGE — Prepare deklarasyon taks ou pou 2026 sou entènèt.",
     description: "Jovany G. Estinvil, preparatè taks ak konsiltan biznis. Prepare deklarasyon taks ou sou entènèt epi devlope biznis ou ak LIMBIZ™.",
   },
   fr: {
@@ -590,7 +587,7 @@ const pageMetadata: Record<Language, { title: string; description: string }> = {
 
 const extraTranslations: Record<Exclude<Language, "en">, Record<string, string>> = {
   ht: {
-    "Services":"Sèvis","Pricing":"Pri","Tax Preparer & Business Consultant":"Preparatè Taks ak Konsiltan Biznis","Founder of LIMBIZ™":"Fondatè LIMBIZ™","Virtual appointments are held online.":"Randevou yo fèt sou entènèt.","Enter your email address":"Antre adrès imèl ou","Call Jovany":"Rele Jovany","Your name":"Non ou","WhatsApp number":"Nimewo WhatsApp","How can we help?":"Kijan nou ka ede w?","Current language":"Lang aktyèl","Tax services and appointment options":"Sèvis taks ak opsyon randevou","Corporation":"Kòporasyon","Partnership":"Patenarya","Secure, fast, and professional tax preparation for individuals and businesses.":"Preparasyon taks pwofesyonèl, rapid ak an sekirite pou moun ak biznis.","Private details":"Enfòmasyon prive","JGE home":"Akèy JGE","Main navigation":"Navigasyon prensipal","Mobile navigation":"Navigasyon mobil","Open menu":"Louvri meni","Close menu":"Fèmen meni","Social profiles":"Pwofil rezo sosyal","Log In":"Konekte","Client access":"Aksè kliyan","Client portal coming soon":"Pòtay kliyan an ap vini","Online client accounts are not available yet. Contact Jovany to ask about your appointment or client access.":"Kont kliyan sou entènèt poko disponib. Kontakte Jovany pou poze kesyon sou randevou ou oswa aksè kliyan.","Email Jovany about access":"Voye imèl bay Jovany pou aksè","Return to Home":"Retounen Akèy la",
+    "Services":"Sèvis","Pricing":"Pri","Tax Preparer & Business Consultant":"Preparatè deklarasyon taks ak konsiltan biznis","Founder of LIMBIZ™":"Fondatè LIMBIZ™","Virtual appointments are held online.":"Randevou yo fèt sou entènèt.","Enter your email address":"Antre adrès imèl ou","Call Jovany":"Rele Jovany","Your name":"Non ou","WhatsApp number":"Nimewo WhatsApp","How can we help?":"Kijan nou ka ede w?","Current language":"Lang aktyèl","Tax services and appointment options":"Sèvis taks ak opsyon randevou","Corporation":"Kòporasyon","Partnership":"Patenarya","Secure, fast, and professional tax preparation for individuals and businesses.":"Preparasyon taks ki rapid, an sekirite epi pwofesyonèl pou moun ak biznis.","Private details":"Enfòmasyon prive","JGE home":"Akèy JGE","Main navigation":"Navigasyon prensipal","Mobile navigation":"Navigasyon mobil","Open menu":"Louvri meni","Close menu":"Fèmen meni","Social profiles":"Pwofil rezo sosyal","Log In":"Konekte","Client access":"Aksè kliyan","Client portal coming soon":"Pòtay kliyan an ap vini","Online client accounts are not available yet. Contact Jovany to ask about your appointment or client access.":"Kont kliyan sou entènèt poko disponib. Kontakte Jovany pou poze kesyon sou randevou ou oswa aksè kliyan.","Email Jovany about access":"Voye imèl bay Jovany pou aksè","Return to Home":"Retounen Akèy la",
   },
   fr: {
     "Services":"Services","Pricing":"Tarifs","Tax Preparer & Business Consultant":"Préparateur fiscal et consultant en entreprise","Founder of LIMBIZ™":"Fondateur de LIMBIZ™","Virtual appointments are held online.":"Les rendez-vous ont lieu en ligne.","Enter your email address":"Saisissez votre adresse e-mail","Call Jovany":"Appeler Jovany","Your name":"Votre nom","WhatsApp number":"Numéro WhatsApp","How can we help?":"Comment pouvons-nous vous aider ?","Current language":"Langue actuelle","Tax services and appointment options":"Services fiscaux et options de rendez-vous","Corporation":"Société","Partnership":"Partenariat","Secure, fast, and professional tax preparation for individuals and businesses.":"Préparation fiscale professionnelle, rapide et sécurisée pour les particuliers et les entreprises.","Private details":"Informations privées","JGE home":"Accueil JGE","Main navigation":"Navigation principale","Mobile navigation":"Navigation mobile","Open menu":"Ouvrir le menu","Close menu":"Fermer le menu","Social profiles":"Profils sociaux","Log In":"Connexion","Client access":"Espace client","Client portal coming soon":"Espace client bientôt disponible","Online client accounts are not available yet. Contact Jovany to ask about your appointment or client access.":"Les comptes clients en ligne ne sont pas encore disponibles. Contactez Jovany au sujet de votre rendez-vous ou de votre accès client.","Email Jovany about access":"Écrire à Jovany pour obtenir un accès","Return to Home":"Retour à l’accueil",
@@ -729,8 +726,10 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     document.documentElement.lang = language;
-    document.title = pageMetadata[language].title;
-    document.querySelector('meta[name="description"]')?.setAttribute("content", pageMetadata[language].description);
+    if (!window.location.pathname.startsWith("/policies/")) {
+      document.title = pageMetadata[language].title;
+      document.querySelector('meta[name="description"]')?.setAttribute("content", pageMetadata[language].description);
+    }
   }, [language]);
 
   useEffect(() => {
