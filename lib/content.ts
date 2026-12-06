@@ -9,7 +9,7 @@ export const site = {
   socials: {
     linkedin: "https://linkedin.com/in/[PLACEHOLDER]",
     instagram: "https://www.instagram.com/jovann.g.e/",
-    facebook: "https://facebook.com/[PLACEHOLDER]",
+    facebook: "https://www.facebook.com/share/1DnYZ6xPuo/?mibextid=wwXIfr",
     tiktok: "https://www.tiktok.com/@jovann.g.e",
   },
   cvUrl: "/cv.pdf",
