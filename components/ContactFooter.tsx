@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import Link from "next/link";
 import {
   ArrowUpRight,
   Mail,
@@ -117,9 +118,9 @@ export default function ContactFooter() {
         <div className="mx-auto max-w-[1240px]">
           <div className="grid gap-9 border-b border-white/10 pb-9 sm:grid-cols-2 lg:grid-cols-[1.25fr_0.8fr_1fr_1.15fr] lg:gap-8">
             <div>
-              <a href="/" className="inline-flex items-center gap-2 text-2xl font-black tracking-tight text-white">
+              <Link href="/" className="inline-flex items-center gap-2 text-2xl font-black tracking-tight text-white">
                 JGE<span className="text-[#FFD166]">.</span>
-              </a>
+              </Link>
               <p className="mt-4 text-sm font-bold text-white">{site.name}</p>
               <p className="mt-1 text-xs leading-5 text-blue-100/65">{t(site.role)}</p>
               <p className="text-xs leading-5 text-blue-100/65"><LimbizText text={t(site.founder)} /></p>

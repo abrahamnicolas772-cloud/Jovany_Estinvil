@@ -15,7 +15,7 @@ const services = [
   {
     name: "Personal Tax Return",
     value: "personal-tax-return",
-    price: "Contact for pricing",
+    price: "From $250",
     action: "Select",
     description: "For individuals and couples preparing a personal federal tax return.",
     icon: UserRound,
@@ -29,7 +29,7 @@ const services = [
   {
     name: "Self-Employed & Freelance",
     value: "self-employed-freelance",
-    price: "Contact for pricing",
+    price: "From $300",
     action: "Select",
     description: "For freelancers and independent workers reporting self-employment income.",
     icon: BriefcaseBusiness,
@@ -43,16 +43,14 @@ const services = [
   {
     name: "Business Tax Return",
     value: "business-tax-return",
-    price: "Contact for pricing",
-    action: "Request a Quote",
+    price: "Request a Review",
+    action: "Request a Review",
     description: "For businesses that need a separate federal business tax return.",
     icon: Building2,
     inclusions: [
-      "Your quote will specify which services are included",
       "Review of your business type and filing needs",
       "Review of the financial statements and records you provide",
-      "Preparation of the separate federal business return listed in your quote",
-      "Final review of the return with you before filing",
+      "A review will confirm availability and next steps",
     ],
   },
 ];
@@ -123,7 +121,7 @@ export default function ServicesPricing() {
                   </div>
                   <h3 className="mt-4 min-h-12 text-xl font-extrabold leading-tight tracking-[-0.035em] text-[#101B35]">{t(service.name)}</h3>
                   <p className="mt-3 min-h-8 text-base font-extrabold tracking-tight text-[#101B35]">{t(service.price)}</p>
-                  <p className="mt-2 min-h-10 text-xs leading-5 text-slate-600">{t(service.description)}</p>
+                  <p className="mt-2 min-h-10 text-xs leading-5 text-slate-600">{t(service.description)}{service.value === "business-tax-return" && <span className="mt-1 block font-semibold text-amber-700">{t("Separate corporation tax return preparation is currently unavailable.")}</span>}</p>
                   <a
                     href={`/book?service=${service.value}`}
                     aria-label={`${t(service.action)}: ${t(service.name)}`}

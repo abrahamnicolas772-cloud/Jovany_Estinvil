@@ -45,6 +45,25 @@ const translations: Record<Exclude<Language, "en">, Record<string, string>> = {
     "Independent":"Endepandan",
     "Business":"Biznis",
     "From":"Apati",
+    "From $250":"Apati $250",
+    "From $300":"Apati $300",
+    "A review will confirm availability and next steps":"Yon revizyon ap konfime si sèvis la disponib ak pwochen etap yo.",
+    "Deliveries / Courier":"Livrezon / Kourye",
+    "Rideshare / Passenger transport":"Transpò pasaje / Rideshare",
+    "Cleaning / Home services":"Netwayaj / Sèvis lakay",
+    "Beauty / Personal care":"Bote / Swen pèsonèl",
+    "Construction / Skilled trades":"Konstriksyon / Metye espesyalize",
+    "Online sales / Retail":"Lavant sou entènèt / Detay",
+    "Food / Catering":"Manje / Sèvis traiteur",
+    "Freelance / Professional services":"Freelance / Sèvis pwofesyonèl",
+    "Content creation / Media":"Kreyasyon kontni / Medya",
+    "Caregiving / Childcare":"Swen moun / Gadri timoun",
+    "Digital assets":"Byen dijital",
+    "Gambling":"Jwèt aza",
+    "Schedule K-1":"Fòm Schedule K-1",
+    "Foreign income":"Revni aletranje",
+    "Request a Review":"Mande yon revizyon",
+    "Separate corporation tax return preparation is currently unavailable.":"Preparasyon deklarasyon taks apa pou kòporasyon pa disponib kounye a.",
     "Custom pricing":"Pri pèsonalize",
     "Custom":"Pèsonalize",
     "per return":"pa deklarasyon",
@@ -233,6 +252,25 @@ const translations: Record<Exclude<Language, "en">, Record<string, string>> = {
     "Independent":"Indépendants",
     "Business":"Entreprise",
     "From":"À partir de",
+    "From $250":"À partir de 250 $",
+    "From $300":"À partir de 300 $",
+    "A review will confirm availability and next steps":"Une vérification confirmera la disponibilité et les prochaines étapes.",
+    "Deliveries / Courier":"Livraison / coursier",
+    "Rideshare / Passenger transport":"VTC / transport de passagers",
+    "Cleaning / Home services":"Ménage / services à domicile",
+    "Beauty / Personal care":"Beauté / soins personnels",
+    "Construction / Skilled trades":"Construction / métiers spécialisés",
+    "Online sales / Retail":"Vente en ligne / commerce de détail",
+    "Food / Catering":"Restauration / traiteur",
+    "Freelance / Professional services":"Freelance / services professionnels",
+    "Content creation / Media":"Création de contenu / médias",
+    "Caregiving / Childcare":"Aide à la personne / garde d’enfants",
+    "Digital assets":"Actifs numériques",
+    "Gambling":"Jeux d’argent",
+    "Schedule K-1":"Formulaire Schedule K-1",
+    "Foreign income":"Revenus étrangers",
+    "Request a Review":"Demander une vérification",
+    "Separate corporation tax return preparation is currently unavailable.":"La préparation des déclarations de société distinctes n’est pas disponible actuellement.",
     "Custom pricing":"Tarif personnalisé",
     "Custom":"Personnalisé",
     "per return":"par déclaration",
@@ -420,6 +458,25 @@ const translations: Record<Exclude<Language, "en">, Record<string, string>> = {
     "Independent":"Independiente",
     "Business":"Empresa",
     "From":"Desde",
+    "From $250":"Desde $250",
+    "From $300":"Desde $300",
+    "A review will confirm availability and next steps":"Una revisión confirmará la disponibilidad y los próximos pasos.",
+    "Deliveries / Courier":"Entregas / mensajería",
+    "Rideshare / Passenger transport":"Viajes compartidos / transporte de pasajeros",
+    "Cleaning / Home services":"Limpieza / servicios para el hogar",
+    "Beauty / Personal care":"Belleza / cuidado personal",
+    "Construction / Skilled trades":"Construcción / oficios especializados",
+    "Online sales / Retail":"Ventas en línea / comercio minorista",
+    "Food / Catering":"Comida / catering",
+    "Freelance / Professional services":"Freelance / servicios profesionales",
+    "Content creation / Media":"Creación de contenido / medios",
+    "Caregiving / Childcare":"Cuidado de personas / cuidado infantil",
+    "Digital assets":"Activos digitales",
+    "Gambling":"Juegos de azar",
+    "Schedule K-1":"Formulario Schedule K-1",
+    "Foreign income":"Ingresos del extranjero",
+    "Request a Review":"Solicitar una revisión",
+    "Separate corporation tax return preparation is currently unavailable.":"La preparación de declaraciones de corporaciones por separado no está disponible actualmente.",
     "Custom pricing":"Precio personalizado",
     "Custom":"Personalizado",
     "per return":"por declaración",
@@ -736,11 +793,14 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   }, [language]);
 
   useEffect(() => {
-    const saved = window.localStorage.getItem("jge-language") as Language | null;
-    if (saved === "ht" || saved === "fr" || saved === "es" || saved === "en") {
-      setCurrentLanguage(saved);
-      document.documentElement.lang = saved;
-    }
+    const timer = window.setTimeout(() => {
+      const saved = window.localStorage.getItem("jge-language") as Language | null;
+      if (saved === "ht" || saved === "fr" || saved === "es" || saved === "en") {
+        setCurrentLanguage(saved);
+        document.documentElement.lang = saved;
+      }
+    }, 0);
+    return () => window.clearTimeout(timer);
   }, []);
 
   const setLanguage = (next: Language) => {
