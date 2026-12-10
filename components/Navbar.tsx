@@ -18,7 +18,7 @@ const navigation = [
   { label: "Home", href: "/" },
   { label: "Tax Preparation", href: "/tax-preparation" },
   { label: "Business Development", href: "/business-development" },
-  { label: "About", href: "/about" },
+  { label: "About", href: "/#about" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -36,7 +36,7 @@ const searchItems = [
   { label: "Self-Employed & Freelance", href: "/tax-preparation#self-employed-freelance", keywords: "1099 freelancer independent contractor business expenses" },
   { label: "Business Tax Return", href: "/tax-preparation#business-tax-return", keywords: "company corporation llc business taxes quote" },
   { label: "Business Development", href: "/business-development", keywords: "LIMBIZ consulting formation credit funding structure" },
-  { label: "About", href: "/about", keywords: "Jovany founder LIMBIZ" },
+  { label: "About", href: "/#about", keywords: "Jovany founder LIMBIZ" },
   { label: "Client Testimonials", href: "/#testimonials", keywords: "reviews feedback client stories" },
   { label: "Contact", href: "/contact", keywords: "email phone whatsapp help support" },
   { label: "Book an Appointment", href: "/book", keywords: "book schedule appointment randevou" },

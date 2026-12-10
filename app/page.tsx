@@ -3,6 +3,7 @@ import Hero from "@/components/Hero";
 import TrustBar from "@/components/TrustBar";
 import ServicesPricing from "@/components/ServicesPricing";
 import BusinessDevelopment from "@/components/BusinessDevelopment";
+import AboutSection from "@/components/AboutSection";
 import Testimonials from "@/components/Testimonials";
 import ContactFooter from "@/components/ContactFooter";
 import { pageMetadata } from "@/lib/seo";
@@ -21,6 +22,7 @@ export default function Home() {
       <TrustBar />
       <ServicesPricing />
       <BusinessDevelopment />
+      <AboutSection heading="h2" />
       <Testimonials />
       <ContactFooter />
     </main>
