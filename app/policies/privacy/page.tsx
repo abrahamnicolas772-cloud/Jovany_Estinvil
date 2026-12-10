@@ -1,10 +1,5 @@
-import type { Metadata } from "next";
-import Navbar from "@/components/Navbar";
-import PolicyPage from "@/components/PolicyPage";
-import ContactFooter from "@/components/ContactFooter";
-
-export const metadata: Metadata = { title: "Privacy Policy | Jovany G. Estinvil", alternates: { canonical: "/policies/privacy" } };
+import { permanentRedirect } from "next/navigation";
 
 export default function PrivacyPolicyPage() {
-  return <><Navbar /><PolicyPage policy="privacy" /><ContactFooter /></>;
+  permanentRedirect("/policies");
 }

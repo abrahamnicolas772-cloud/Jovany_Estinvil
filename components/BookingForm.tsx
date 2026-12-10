@@ -14,6 +14,7 @@ type Intake = {
   fullName: string;
   email: string;
   phone: string;
+  smsConsent: boolean;
   states: string[];
   otherState: string;
   needsStateReturn: string;
@@ -58,7 +59,7 @@ type Intake = {
 };
 
 const blankIntake: Intake = {
-  service: "", fullName: "", email: "", phone: "", states: [], otherState: "", needsStateReturn: "",
+  service: "", fullName: "", email: "", phone: "", smsConsent: false, states: [], otherState: "", needsStateReturn: "",
   filingStatus: "", dependents: "", dependentExact: "", freelance: "", llc: "", llcOwner: "",
   llcElection: "", llcActivity: "", incomes: [], workTypes: [], workOther: "", otherIncomeTypes: [],
   otherIncome: "", w2: "", w2Exact: "", nec: "", necExact: "", k: "", kExact: "", misc: "",
@@ -96,7 +97,7 @@ const copy: Record<Language, Record<string, string>> = {
   en: {
     intro: "Choose a service and share a few details to get started.", details: "Your details", stepDescription: "Estimate your federal preparation fee.",
     service: "Service", personal: "Personal Tax Return — from $250", selfService: "Self-Employed & Freelance — from $300", business: "Business Tax Return — Request a Review", filingDetails: "Your filing details",
-    taxYear: "Tax Year", fullName: "Full Name", email: "Email Address", phone: "Phone Number", statesQuestion: "In which states did you live or work during tax year 2026?",
+    taxYear: "Tax Year", fullName: "Full Name", email: "Email Address", phone: "Phone Number", smsConsent: "Text me service updates (optional). Message and data rates may apply. Reply STOP to opt out.", statesQuestion: "In which states did you live or work during tax year 2026?",
     chooseStates: "Choose every state that applies", otherState: "Other state or location", stateReturn: "Do you need a separate state tax return?", yes: "Yes", no: "No",
     filingStatus: "Filing Status", dependents: "How many dependents will you claim?", exactCount: "Enter the exact number", taxWork: "Did you do any freelance, gig, or other self-employed work during the tax year?",
     ownLlc: "Did you own an LLC at any time during the tax year?", onlyOwner: "Were you the only owner?", elected: "Did the LLC elect to be taxed as an S corporation or C corporation?", llcActive: "Did the LLC have business activity during the tax year?",
@@ -109,13 +110,13 @@ const copy: Record<Language, Record<string, string>> = {
     reviewRequired: "A review is needed before we can confirm your service and fee.", reviewRequiredButton: "Request a Review", summaryTitle: "Your estimate", taxPrep: "Federal tax preparation", dependentsLine: "Dependents", additionalW2: "Additional W-2 forms", extra1099: "Additional business 1099 forms", interestDocs: "Interest and dividend documents", retirementDocs: "Retirement forms", socialDocs: "Social Security forms", unemploymentDocs: "Unemployment forms", investmentsLine: "Investment statements", total: "Estimated total", reviewOnly: "Fee to be confirmed after review",
     secureNotice: "Do not enter Social Security numbers, bank details, or upload tax documents here. Send sensitive records only through a private client portal when Jovany provides one.", sessionNotice: "Your answers are saved only in this browser tab so you can change language or return to this form. They are not sent or stored on a server.",
     reviewBeforePayment: "Before payment, Jovany will review your request and confirm the exact service and fee with you.", continuePayment: "Continue to Payment", requestEmail: "Email Jovany to continue", estimateDisclaimer: "This is an estimate for federal tax preparation only. A separate state return or additional service may have a separate fee.",
-    formIncomplete: "Please complete all required fields before continuing.", reviewRequestReady: "Your review request is ready. Email Jovany to discuss the service and fee.", paymentUnavailable: "Online payment is not connected yet. Contact Jovany to confirm the final fee and receive a payment link. Your answers have not been sent.", clearAnswers: "Clear my answers", select: "Select", zeroToFive: "Select a number", sixPlus: "6 or more", acceptEstimate: "I understand this is an estimate. Jovany will confirm the final service and fee before payment.",
+    formIncomplete: "Please complete all required fields before continuing.", reviewRequestReady: "Your review request was securely submitted. Email Jovany if you need to add anything.", paymentUnavailable: "Your request was saved, but online payment is not connected yet. Contact Jovany to confirm the final fee and receive a payment link.", submissionFailed: "We could not securely submit this form yet. Please email Jovany to continue.", submitting: "Submitting securely…", clearAnswers: "Clear my answers", select: "Select", zeroToFive: "Select a number", sixPlus: "6 or more", acceptEstimate: "I understand this is an estimate. Jovany will confirm the final service and fee before payment.",
     waitingForms: "Are you still waiting for any forms of this type?", howManyMore: "How many more are you expecting?", received: "Received", pending: "Pending", documentChecklist: "Document checklist preview",
   },
   ht: {
     intro: "Chwazi yon sèvis epi bay kèk detay pou kòmanse.", details: "Enfòmasyon ou", stepDescription: "Kalkile pri estimatif preparasyon deklarasyon federal la.",
     service: "Sèvis", personal: "Deklarasyon Taks Pèsonèl — apati $250", selfService: "Travay Endepandan ak Freelance — apati $300", business: "Deklarasyon Taks Biznis — Mande yon revizyon", filingDetails: "Detay deklarasyon taks ou",
-    taxYear: "Ane taks", fullName: "Non konplè", email: "Adrès imèl", phone: "Nimewo telefòn", statesQuestion: "Nan ki eta ou te rete oswa travay pandan ane taks 2026 la?",
+    taxYear: "Ane taks", fullName: "Non konplè", email: "Adrès imèl", phone: "Nimewo telefòn", smsConsent: "Voye mizajou sou sèvis la pa mesaj tèks (si ou vle). Tarif mesaj ak done ka aplikab. Reponn STOP pou dezabòne.", statesQuestion: "Nan ki eta ou te rete oswa travay pandan ane taks 2026 la?",
     chooseStates: "Chwazi tout eta ki aplikab yo", otherState: "Lòt eta oswa kote", stateReturn: "Èske w bezwen yon deklarasyon taks apa pou yon eta?", yes: "Wi", no: "Non",
     filingStatus: "Estati deklarasyon taks", dependents: "Konbyen depandan w ap reklame?", exactCount: "Antre kantite egzak la", taxWork: "Èske w te fè travay freelance, gig oswa nenpòt lòt travay endepandan pandan ane taks la?",
     ownLlc: "Èske w te posede yon LLC pandan ane taks la?", onlyOwner: "Èske se ou menm sèl ki te mèt LLC a?", elected: "Èske LLC a te chwazi taks kòm yon kòporasyon S oswa kòporasyon C?", llcActive: "Èske LLC a te gen aktivite biznis pandan ane taks la?",
@@ -128,13 +129,13 @@ const copy: Record<Language, Record<string, string>> = {
     reviewRequired: "Nou bezwen revize dosye a anvan nou konfime sèvis ak pri a.", reviewRequiredButton: "Mande yon revizyon", summaryTitle: "Estimasyon ou", taxPrep: "Preparasyon taks federal", dependentsLine: "Depandan", additionalW2: "Lòt fòm W-2", extra1099: "Lòt fòm 1099 biznis", interestDocs: "Dokiman enterè ak dividann", retirementDocs: "Fòm retrèt", socialDocs: "Fòm Sekirite Sosyal", unemploymentDocs: "Fòm chomaj", investmentsLine: "Relve envestisman", total: "Total estimatif", reviewOnly: "Pri a ap konfime apre revizyon",
     secureNotice: "Pa antre nimewo Sekirite Sosyal, detay labank oswa telechaje dokiman taks la a. Voye dokiman sansib sèlman nan pòtay prive Jovany ap ba w la.", sessionNotice: "Repons ou yo sere sèlman nan onglet navigatè sa a pou w ka chanje lang oswa retounen nan fòm nan. Yo pa voye ni anrejistre sou sèvè.",
     reviewBeforePayment: "Anvan peman, Jovany ap revize demann ou an epi konfime sèvis ak pri egzak la avè w.", continuePayment: "Kontinye pou peman", requestEmail: "Ekri Jovany pou kontinye", estimateDisclaimer: "Sa a se yon estimasyon pou preparasyon deklarasyon federal sèlman. Yon deklarasyon eta apa oswa sèvis anplis ka gen yon pri apa.",
-    formIncomplete: "Tanpri ranpli tout chan obligatwa yo anvan ou kontinye.", reviewRequestReady: "Demann revizyon ou pare. Ekri Jovany pou diskite sèvis ak pri a.", paymentUnavailable: "Peman sou entènèt poko konekte. Kontakte Jovany pou konfime pri final la epi resevwa lyen peman an. Repons ou yo poko voye.", clearAnswers: "Efase repons mwen yo", select: "Chwazi", zeroToFive: "Chwazi yon kantite", sixPlus: "6 oswa plis", acceptEstimate: "Mwen konprann sa a se yon estimasyon. Jovany ap konfime sèvis ak pri final la anvan peman.",
+    formIncomplete: "Tanpri ranpli tout chan obligatwa yo anvan ou kontinye.", reviewRequestReady: "Nou voye demann revizyon ou an an sekirite. Ekri Jovany si w bezwen ajoute yon lòt detay.", paymentUnavailable: "Nou anrejistre demann ou an, men peman sou entènèt poko konekte. Kontakte Jovany pou konfime pri final la epi resevwa lyen peman an.", submissionFailed: "Nou poko ka voye fòm sa a an sekirite. Ekri Jovany pou kontinye.", submitting: "N ap voye l an sekirite…", clearAnswers: "Efase repons mwen yo", select: "Chwazi", zeroToFive: "Chwazi yon kantite", sixPlus: "6 oswa plis", acceptEstimate: "Mwen konprann sa a se yon estimasyon. Jovany ap konfime sèvis ak pri final la anvan peman.",
     waitingForms: "Èske w ap tann lòt fòm nan menm kategori sa a?", howManyMore: "Konbyen lòt fòm w ap tann?", received: "Resevwa", pending: "Ap tann", documentChecklist: "Apèsi sou lis dokiman yo",
   },
   fr: {
     intro: "Choisissez un service et indiquez quelques informations pour commencer.", details: "Vos coordonnées", stepDescription: "Estimez vos frais de préparation fédérale.",
     service: "Service", personal: "Déclaration personnelle — à partir de 250 $", selfService: "Indépendants et freelances — à partir de 300 $", business: "Déclaration d’entreprise — demander une vérification", filingDetails: "Détails de votre déclaration",
-    taxYear: "Année fiscale", fullName: "Nom complet", email: "Adresse e-mail", phone: "Téléphone", statesQuestion: "Dans quels États avez-vous vécu ou travaillé pendant l’année fiscale 2026 ?",
+    taxYear: "Année fiscale", fullName: "Nom complet", email: "Adresse e-mail", phone: "Téléphone", smsConsent: "Recevoir les mises à jour du service par SMS (facultatif). Des frais de messages et de données peuvent s’appliquer. Répondez STOP pour vous désabonner.", statesQuestion: "Dans quels États avez-vous vécu ou travaillé pendant l’année fiscale 2026 ?",
     chooseStates: "Sélectionnez tous les États concernés", otherState: "Autre État ou lieu", stateReturn: "Avez-vous besoin d’une déclaration fiscale distincte pour un État ?", yes: "Oui", no: "Non",
     filingStatus: "Situation fiscale", dependents: "Combien de personnes à charge déclarerez-vous ?", exactCount: "Saisissez le nombre exact", taxWork: "Avez-vous exercé une activité freelance, à la tâche ou indépendante pendant l’année fiscale ?",
     ownLlc: "Avez-vous possédé une LLC pendant l’année fiscale ?", onlyOwner: "Étiez-vous l’unique propriétaire ?", elected: "La LLC a-t-elle choisi d’être imposée comme une société S ou C ?", llcActive: "La LLC a-t-elle exercé une activité pendant l’année fiscale ?",
@@ -147,13 +148,13 @@ const copy: Record<Language, Record<string, string>> = {
     reviewRequired: "Un examen est nécessaire avant de confirmer le service et les frais.", reviewRequiredButton: "Demander une vérification", summaryTitle: "Votre estimation", taxPrep: "Préparation fiscale fédérale", dependentsLine: "Personnes à charge", additionalW2: "Formulaires W-2 supplémentaires", extra1099: "Formulaires 1099 professionnels supplémentaires", interestDocs: "Documents d’intérêts et dividendes", retirementDocs: "Formulaires de retraite", socialDocs: "Formulaires de sécurité sociale", unemploymentDocs: "Formulaires de chômage", investmentsLine: "Relevés d’investissement", total: "Total estimé", reviewOnly: "Tarif à confirmer après examen",
     secureNotice: "Ne saisissez aucun numéro de sécurité sociale, renseignement bancaire et ne téléversez aucun document fiscal ici. Transmettez les documents sensibles uniquement via un portail client privé fourni par Jovany.", sessionNotice: "Vos réponses restent uniquement dans cet onglet du navigateur pour vous permettre de changer de langue ou de revenir au formulaire. Elles ne sont ni envoyées ni enregistrées sur un serveur.",
     reviewBeforePayment: "Avant tout paiement, Jovany examinera votre demande et confirmera avec vous le service et le prix exacts.", continuePayment: "Continuer vers le paiement", requestEmail: "Écrire à Jovany pour continuer", estimateDisclaimer: "Cette estimation concerne uniquement la préparation fédérale. Une déclaration d’État distincte ou un service supplémentaire peut entraîner des frais séparés.",
-    formIncomplete: "Veuillez remplir tous les champs obligatoires avant de continuer.", reviewRequestReady: "Votre demande de vérification est prête. Écrivez à Jovany pour discuter du service et du tarif.", paymentUnavailable: "Le paiement en ligne n’est pas encore configuré. Contactez Jovany pour confirmer le tarif définitif et recevoir un lien de paiement. Vos réponses n’ont pas été envoyées.", clearAnswers: "Effacer mes réponses", select: "Sélectionner", zeroToFive: "Choisir un nombre", sixPlus: "6 ou plus", acceptEstimate: "Je comprends qu’il s’agit d’une estimation. Jovany confirmera le service et le tarif définitifs avant le paiement.",
+    formIncomplete: "Veuillez remplir tous les champs obligatoires avant de continuer.", reviewRequestReady: "Votre demande a été envoyée de façon sécurisée. Écrivez à Jovany pour ajouter une information si nécessaire.", paymentUnavailable: "Votre demande a été enregistrée, mais le paiement en ligne n’est pas encore configuré. Contactez Jovany pour confirmer le tarif et recevoir un lien de paiement.", submissionFailed: "Le formulaire n’a pas pu être envoyé de façon sécurisée. Écrivez à Jovany pour continuer.", submitting: "Envoi sécurisé en cours…", clearAnswers: "Effacer mes réponses", select: "Sélectionner", zeroToFive: "Choisir un nombre", sixPlus: "6 ou plus", acceptEstimate: "Je comprends qu’il s’agit d’une estimation. Jovany confirmera le service et le tarif définitifs avant le paiement.",
     waitingForms: "Attendez-vous encore des formulaires de ce type ?", howManyMore: "Combien d’autres en attendez-vous ?", received: "Reçus", pending: "En attente", documentChecklist: "Aperçu de la liste des documents",
   },
   es: {
     intro: "Elige un servicio y comparte algunos datos para comenzar.", details: "Tus datos", stepDescription: "Calcula un estimado de la preparación federal.",
     service: "Servicio", personal: "Declaración personal — desde $250", selfService: "Autónomos y freelancers — desde $300", business: "Declaración empresarial — Solicitar revisión", filingDetails: "Datos de tu declaración",
-    taxYear: "Año fiscal", fullName: "Nombre completo", email: "Correo electrónico", phone: "Teléfono", statesQuestion: "¿En qué estados viviste o trabajaste durante el año fiscal 2026?",
+    taxYear: "Año fiscal", fullName: "Nombre completo", email: "Correo electrónico", phone: "Teléfono", smsConsent: "Recibir actualizaciones del servicio por mensaje (opcional). Pueden aplicarse cargos por mensajes y datos. Responde STOP para cancelar.", statesQuestion: "¿En qué estados viviste o trabajaste durante el año fiscal 2026?",
     chooseStates: "Elige todos los estados correspondientes", otherState: "Otro estado o lugar", stateReturn: "¿Necesitas una declaración de impuestos estatal por separado?", yes: "Sí", no: "No",
     filingStatus: "Estado civil tributario", dependents: "¿Cuántos dependientes vas a declarar?", exactCount: "Escribe la cantidad exacta", taxWork: "¿Hiciste trabajo freelance, por encargo u otro trabajo por cuenta propia durante el año fiscal?",
     ownLlc: "¿Fuiste dueño de una LLC durante el año fiscal?", onlyOwner: "¿Fuiste el único dueño?", elected: "¿La LLC eligió tributar como corporación S o C?", llcActive: "¿La LLC tuvo actividad comercial durante el año fiscal?",
@@ -166,7 +167,7 @@ const copy: Record<Language, Record<string, string>> = {
     reviewRequired: "Debemos revisar el caso antes de confirmar el servicio y el precio.", reviewRequiredButton: "Solicitar una revisión", summaryTitle: "Tu estimado", taxPrep: "Preparación federal de impuestos", dependentsLine: "Dependientes", additionalW2: "Formularios W-2 adicionales", extra1099: "Formularios 1099 empresariales adicionales", interestDocs: "Documentos de intereses y dividendos", retirementDocs: "Formularios de jubilación", socialDocs: "Formularios del Seguro Social", unemploymentDocs: "Formularios de desempleo", investmentsLine: "Estados de cuenta de inversiones", total: "Total estimado", reviewOnly: "Precio por confirmar después de la revisión",
     secureNotice: "No ingreses números del Seguro Social, datos bancarios ni subas documentos tributarios aquí. Envía documentos confidenciales solo mediante un portal privado que Jovany te proporcione.", sessionNotice: "Tus respuestas se guardan solo en esta pestaña del navegador para que puedas cambiar el idioma o volver al formulario. No se envían ni guardan en un servidor.",
     reviewBeforePayment: "Antes del pago, Jovany revisará tu solicitud y confirmará contigo el servicio y el precio exactos.", continuePayment: "Continuar al pago", requestEmail: "Escribir a Jovany para continuar", estimateDisclaimer: "Este estimado es solo para preparación federal. Una declaración estatal separada u otro servicio puede tener un costo adicional.",
-    formIncomplete: "Completa todos los campos obligatorios antes de continuar.", reviewRequestReady: "Tu solicitud de revisión está lista. Escribe a Jovany para hablar del servicio y el precio.", paymentUnavailable: "El pago en línea aún no está configurado. Contacta a Jovany para confirmar el precio final y recibir un enlace de pago. Tus respuestas no se enviaron.", clearAnswers: "Borrar mis respuestas", select: "Seleccionar", zeroToFive: "Elige una cantidad", sixPlus: "6 o más", acceptEstimate: "Entiendo que es un estimado. Jovany confirmará el servicio y el precio finales antes del pago.",
+    formIncomplete: "Completa todos los campos obligatorios antes de continuar.", reviewRequestReady: "Tu solicitud se envió de forma segura. Escribe a Jovany si necesitas agregar algo.", paymentUnavailable: "Guardamos tu solicitud, pero el pago en línea aún no está configurado. Contacta a Jovany para confirmar el precio y recibir un enlace de pago.", submissionFailed: "Aún no pudimos enviar este formulario de forma segura. Escribe a Jovany para continuar.", submitting: "Enviando de forma segura…", clearAnswers: "Borrar mis respuestas", select: "Seleccionar", zeroToFive: "Elige una cantidad", sixPlus: "6 o más", acceptEstimate: "Entiendo que es un estimado. Jovany confirmará el servicio y el precio finales antes del pago.",
     waitingForms: "¿Todavía esperas algún formulario de este tipo?", howManyMore: "¿Cuántos más esperas?", received: "Recibidos", pending: "Pendientes", documentChecklist: "Vista previa de la lista de documentos",
   },
 };
@@ -188,6 +189,7 @@ export default function BookingForm() {
   const [estimateShown, setEstimateShown] = useState(false);
   const [estimateAccepted, setEstimateAccepted] = useState(false);
   const [notice, setNotice] = useState("");
+  const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -309,8 +311,9 @@ export default function BookingForm() {
     return true;
   };
 
-  const prepareRequest = (event: FormEvent<HTMLFormElement>) => {
+  const prepareRequest = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    const website = String(new FormData(event.currentTarget).get("website") ?? "");
     setNotice("");
     if (!validate(event.currentTarget)) return;
     if (!reviewReasons.length && !estimateShown) {
@@ -321,11 +324,25 @@ export default function BookingForm() {
       setNotice(m.formIncomplete);
       return;
     }
-    if (reviewReasons.length) {
-      setNotice(m.reviewRequestReady);
-      return;
+    setSubmitting(true);
+    try {
+      const response = await fetch("/api/tax-intake", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ form, website }),
+      });
+      const result = await response.json() as { status?: string; checkoutUrl?: string; paymentSetupNeeded?: boolean };
+      if (!response.ok) throw new Error("submission_failed");
+      if (result.checkoutUrl) {
+        window.location.assign(result.checkoutUrl);
+        return;
+      }
+      setNotice(result.paymentSetupNeeded ? m.paymentUnavailable : m.reviewRequestReady);
+    } catch {
+      setNotice(m.submissionFailed);
+    } finally {
+      setSubmitting(false);
     }
-    setNotice(m.paymentUnavailable);
   };
 
   const clear = () => {
@@ -426,6 +443,7 @@ export default function BookingForm() {
           </div>
 
           <form onSubmit={prepareRequest} className="mt-6 space-y-7">
+            <label aria-hidden="true" className="absolute -left-[10000px] h-px w-px overflow-hidden">Leave this field empty<input tabIndex={-1} autoComplete="off" name="website" /></label>
             <section className="space-y-4">
               <SectionTitle>{m.details}</SectionTitle>
               <div className="grid gap-4 sm:grid-cols-2">
@@ -436,6 +454,7 @@ export default function BookingForm() {
                 {renderInput(m.fullName, "fullName", "text", t("Enter your full name"))}
                 {renderInput(m.email, "email", "email", t("Enter your email address"))}
                 {renderInput(m.phone, "phone", "tel", t("Enter your phone number"))}
+                <label className="flex items-start gap-2 rounded-xl bg-slate-50 p-3 text-xs leading-5 text-slate-600 sm:col-span-2"><input type="checkbox" checked={form.smsConsent} onChange={(event) => update("smsConsent", event.target.checked)} className="mt-0.5 size-4 shrink-0 accent-[#145DFF]" /><span>{m.smsConsent}</span></label>
               </div>
               {!isBusiness && <>
                 <fieldset><legend className={labelClass}>{m.statesQuestion}</legend><p className="mt-1 text-xs text-slate-500">{m.chooseStates}</p>
@@ -531,11 +550,11 @@ export default function BookingForm() {
               <h2 className="font-extrabold">{m.reviewRequired}</h2><p className="mt-2">{m.reviewBeforePayment}</p>
             </section>}
 
-            <button type="submit" className="group flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#101B35] px-5 py-3 text-sm font-extrabold text-white shadow-[0_8px_22px_rgba(16,27,53,0.18)] transition hover:bg-[#145DFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#145DFF] focus-visible:ring-offset-2">
-              {isBusiness || reviewReasons.length > 0 ? m.reviewRequiredButton : estimateShown ? m.continuePayment : m.feeEstimate}
+            <button type="submit" disabled={submitting} className="group flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#101B35] px-5 py-3 text-sm font-extrabold text-white shadow-[0_8px_22px_rgba(16,27,53,0.18)] transition hover:bg-[#145DFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#145DFF] focus-visible:ring-offset-2 disabled:cursor-wait disabled:opacity-70">
+              {submitting ? m.submitting : isBusiness || reviewReasons.length > 0 ? m.reviewRequiredButton : estimateShown ? m.continuePayment : m.feeEstimate}
               {isBusiness || reviewReasons.length > 0 ? <ArrowRight size={17} /> : <CalendarDays size={17} />}
             </button>
-            {notice && <div role="status" aria-live="polite" className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm leading-6 text-amber-950">{notice}{notice === m.paymentUnavailable || notice === m.reviewRequestReady ? <a className="ml-1 font-bold underline underline-offset-2" href="mailto:services@speakwithjovany.com?subject=Tax%20service%20request">{m.requestEmail}</a> : null}</div>}
+            {notice && <div role="status" aria-live="polite" className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm leading-6 text-amber-950">{notice}{notice === m.paymentUnavailable || notice === m.reviewRequestReady || notice === m.submissionFailed ? <a className="ml-1 font-bold underline underline-offset-2" href="mailto:services@speakwithjovany.com?subject=Tax%20service%20request">{m.requestEmail}</a> : null}</div>}
           </form>
         </div>
       </div>

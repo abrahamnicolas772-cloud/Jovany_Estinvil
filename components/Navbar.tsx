@@ -16,8 +16,10 @@ import { useLanguage, type Language } from "@/lib/i18n";
 
 const navigation = [
   { label: "Home", href: "/" },
-  { label: "Services & Pricing", href: "/services-pricing" },
+  { label: "Tax Preparation", href: "/tax-preparation" },
   { label: "Business Development", href: "/business-development" },
+  { label: "Immigration Services", href: "/immigration-services" },
+  { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -30,11 +32,13 @@ const languages: { code: Language; label: string }[] = [
 
 const searchItems = [
   { label: "Home", href: "/#home", keywords: "main page 2026 tax return prepare online" },
-  { label: "Services & Pricing", href: "/services-pricing", keywords: "tax services price pricing cost personal return freelance self employed" },
-  { label: "Personal Tax Return", href: "/services-pricing#personal-tax-return", keywords: "individual personal tax filing family w2" },
-  { label: "Self-Employed & Freelance", href: "/services-pricing#self-employed-freelance", keywords: "1099 freelancer independent contractor business expenses" },
-  { label: "Business Tax Return", href: "/services-pricing#business-tax-return", keywords: "company corporation llc business taxes quote" },
+  { label: "Tax Preparation", href: "/tax-preparation", keywords: "services pricing tax cost personal return freelance self employed" },
+  { label: "Personal Tax Return", href: "/tax-preparation#personal-tax-return", keywords: "individual personal tax filing family w2" },
+  { label: "Self-Employed & Freelance", href: "/tax-preparation#self-employed-freelance", keywords: "1099 freelancer independent contractor business expenses" },
+  { label: "Business Tax Return", href: "/tax-preparation#business-tax-return", keywords: "company corporation llc business taxes quote" },
   { label: "Business Development", href: "/business-development", keywords: "LIMBIZ consulting formation credit funding structure" },
+  { label: "Immigration Services", href: "/immigration-services", keywords: "immigration forms I-130 I-485 N-400" },
+  { label: "About", href: "/about", keywords: "Jovany founder LIMBIZ" },
   { label: "Client Testimonials", href: "/#testimonials", keywords: "reviews feedback client stories" },
   { label: "Contact", href: "/contact", keywords: "email phone whatsapp help support" },
   { label: "Book an Appointment", href: "/book", keywords: "book schedule appointment randevou" },
@@ -114,7 +118,7 @@ export default function Navbar() {
                   ? "bg-[#101B35] text-white"
                   : "text-[#101B35] hover:bg-slate-100"
               }`
-            : `rounded-full px-4 py-2.5 text-[13px] font-semibold transition duration-200 ${
+          : `rounded-full px-2.5 py-2.5 text-[12px] font-semibold transition duration-200 ${
                 active === item.label
                   ? "bg-[#101B35] text-white shadow-[0_4px_12px_rgba(16,27,53,0.16)]"
                   : "text-slate-600 hover:bg-[#F1F5FB] hover:text-[#101B35]"
@@ -137,7 +141,7 @@ export default function Navbar() {
         }
       }}
     >
-      <div className="relative mx-auto w-full max-w-[1400px]">
+      <div className="relative mx-auto w-full max-w-[1600px]">
         <div className="flex min-h-[54px] w-full items-center justify-between gap-1 rounded-full border border-white/80 bg-white/95 px-2.5 py-1.5 shadow-[0_10px_32px_rgba(16,27,53,0.12)] backdrop-blur-xl sm:min-h-[60px] sm:gap-1.5 sm:px-3 xl:min-h-[68px] xl:px-6">
           <Link
             href="/"
@@ -151,7 +155,7 @@ export default function Navbar() {
             <span className="text-sm font-light text-slate-300 sm:text-base" aria-hidden="true">|</span>
           </Link>
 
-          <nav aria-label={t("Main navigation")} className="hidden items-center gap-1.5 xl:flex">
+          <nav aria-label={t("Main navigation")} className="hidden items-center gap-0.5 xl:flex">
             {navLinks()}
           </nav>
 

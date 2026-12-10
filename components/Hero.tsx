@@ -32,30 +32,24 @@ export default function Hero() {
           
           {/* KOLÒN GOCH: Tit ak Enfòmasyon */}
           <div className="order-1 z-20 min-w-0 text-center md:col-span-1 md:text-left lg:order-1 lg:col-span-5 lg:self-center lg:-translate-x-3 lg:-translate-y-8">
-            <motion.div {...fade(0)} className="mb-4">
-              <span className="text-white font-extrabold text-sm tracking-wider uppercase drop-shadow-sm">
-                {t(hero.label)}
-              </span>
-            </motion.div>
-
             <motion.h1
               {...fade(0.05)}
               className="mx-auto max-w-full font-heading text-[2.45rem] font-extrabold leading-[0.98] tracking-[-0.045em] text-balance text-white drop-shadow-md sm:mx-0 sm:text-5xl lg:text-[clamp(3.25rem,5vw,4.75rem)]"
             >
-              <span className="block">{t("Prepare your")}</span>
+              <span className="block">{t("Prepare your taxes.")}</span>
               <strong
-                className="my-1 block text-[1.08em] font-black text-[#101B35] sm:my-1.5 sm:text-[1.18em]"
+                className="my-1 block text-[0.82em] font-black text-[#101B35] sm:my-1.5 sm:text-[0.92em]"
                 style={{ WebkitTextStroke: "1px currentColor" }}
               >
-                {t("2026 TAX")}
+                {t("Build your business.")}
               </strong>
-              <span className="block">{t("return online")}</span>
+              <span className="block">{t("Fill out your immigration forms.")}</span>
             </motion.h1>
 
             <motion.div {...fade(0.15)} className="mt-6 flex justify-center border-t border-white/40 pt-3 text-center sm:mt-8 md:justify-start md:border-l-2 md:border-t-0 md:pl-4 md:pt-0 md:text-left">
               <div>
                 <p className="font-heading text-xl font-bold text-[#101B35] sm:text-2xl">{t(hero.name)}</p>
-                <p className="text-sm text-white/90 sm:text-base">{t(hero.role)}</p>
+                <p className="text-sm text-white/90 sm:text-base">{t("Tax Preparer, Business Consultant,")}<br />{t("Immigration Forms Preparer")}</p>
                 <p className="text-sm text-white/80 sm:text-base"><LimbizText text={t(hero.founder)} /></p>
               </div>
             </motion.div>
@@ -89,15 +83,14 @@ export default function Hero() {
                 {t("START YOUR FILING TODAY")}
               </p>
               <p className="mx-auto max-w-[24rem] text-[13px] font-medium leading-5 text-[#101B35]/80 text-balance sm:text-base sm:leading-relaxed lg:mx-0 lg:text-[15px]">
-                <span className="block">{t("Secure, fast, and professional tax")}</span>
-                <span className="block">{t("preparation for individuals and businesses.")}</span>
+                <span>{t("Get help with tax preparation, business development, and U.S. immigration forms.")}</span>
               </p>
             </motion.div>
 
             {/* Bouton yo (Tou de an ble ak efè glas) */}
             <motion.div {...fade(0.2)} className="mx-auto flex w-full max-w-md flex-col items-center gap-3 sm:gap-4 lg:mx-0 lg:items-start">
               <a
-                href="/services-pricing"
+                href="/tax-preparation"
                 className="group relative inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-full border border-white/15 bg-[#101B35] px-12 py-2 text-center text-sm font-extrabold text-white shadow-[0_8px_20px_rgba(16,27,53,0.2)] transition duration-300 hover:bg-[#145DFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD166] sm:min-h-14 sm:px-12 sm:py-2.5 sm:text-base lg:w-[90%]"
               >
                 <span>{t(hero.ctaPrimary)}</span>
@@ -109,7 +102,7 @@ export default function Hero() {
                 href="/book"
                 className="group relative inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-full border border-white/65 bg-white/90 px-12 py-2 text-center text-sm font-extrabold text-[#101B35] shadow-[0_8px_20px_rgba(16,27,53,0.1)] backdrop-blur-md transition duration-300 hover:border-white hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#145DFF] sm:min-h-14 sm:px-12 sm:py-2.5 sm:text-base lg:w-[90%]"
               >
-                <span>{t(hero.ctaSecondary)}</span>
+                <span>{t("Book an Appointment")}</span>
                 <span className="absolute right-1.5 grid size-9 shrink-0 place-items-center rounded-full bg-[#EEF4FF] text-[#145DFF] transition-transform duration-300 group-hover:translate-x-0.5">
                   <ArrowRight size={17} aria-hidden="true" />
                 </span>
@@ -131,7 +124,7 @@ export default function Hero() {
 
       <nav aria-label={t("Quick section navigation")} className="absolute right-3 top-1/2 z-30 flex -translate-y-1/2 flex-col items-center gap-2.5 md:hidden">
         <a href="#home" aria-label={t("Home")} aria-current="location" className="size-2.5 rounded-full bg-[#101B35] shadow-sm" />
-        <a href="#services" aria-label={t("Services & Pricing")} className="size-1.5 rounded-full bg-white/90 ring-1 ring-[#101B35]/35 transition hover:scale-125" />
+        <a href="#services" aria-label={t("Tax Preparation")} className="size-1.5 rounded-full bg-white/90 ring-1 ring-[#101B35]/35 transition hover:scale-125" />
         <a href="#testimonials" aria-label={t("Client Testimonials")} className="size-1.5 rounded-full bg-white/90 ring-1 ring-[#101B35]/35 transition hover:scale-125" />
       </nav>
     </section>

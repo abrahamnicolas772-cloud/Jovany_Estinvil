@@ -35,7 +35,18 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 
 Copy `.env.example` to `.env.local` for local development and set `NEXT_PUBLIC_GOOGLE_BOOKING_URL` to the HTTPS URL for the business's appointment schedule. Add the same variable in Vercel under **Project Settings → Environment Variables**, enable it for Production, then redeploy. Do not commit `.env.local` or any secret values.
 
-If the booking URL is not configured, the appointment form clearly tells visitors that their details were not sent and provides an email link. The form does not store or transmit submitted details.
+The tax intake form saves requests in Supabase. Standard federal returns can continue to Stripe Checkout once Stripe keys are configured; cases marked for review are sent to the business contact by Resend and optionally Twilio. The client account includes private document upload after payment. Without the relevant production keys and database migration, the form explains that the workflow is not ready and provides an email link.
+
+### Tax intake, payments, notifications, and document portal
+
+1. In Supabase SQL Editor, run `supabase/migrations/202612070001_tax_workflow.sql`. This creates row-protected intake/document tables and a private `tax-documents` bucket.
+2. In Vercel **Project Settings → Environment Variables**, add the variables from `.env.example` for Production. Keep `SUPABASE_SERVICE_ROLE_KEY`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `RESEND_API_KEY`, and `TWILIO_AUTH_TOKEN` server-only; never prefix these secrets with `NEXT_PUBLIC_`.
+3. In Stripe, configure a webhook to `https://www.speakwithjovany.com/api/stripe/webhook` and subscribe to `checkout.session.completed`. Copy its signing secret to `STRIPE_WEBHOOK_SECRET`. Test in Stripe test mode before enabling live payments.
+4. Verify the sending domain with Resend and use that sender in `RESEND_FROM_EMAIL`. Set `JGE_NOTIFICATION_EMAIL` and `JGE_NOTIFICATION_PHONE` to the business inbox and Twilio destination. SMS is optional.
+5. Set `JGE_ADMIN_EMAIL` to the owner's Supabase login email. Open `/admin/requests` while signed in with that account to review requests, approve a confirmed fee, send a checkout link, and update paid work status.
+6. Enable email confirmation in Supabase Auth. Clients sign in with the same email used on the paid tax request; the portal links eligible requests to that account and provides private, short-lived document links. Uploads accept PDF/JPG/PNG up to 10 MB. Customer SMS is sent only when they opt in on the intake form; owner SMS alerts are controlled by `JGE_NOTIFICATION_PHONE`.
+
+The public intake intentionally does not request Social Security numbers, bank details, or tax-file uploads. The form calculates the displayed estimate again on the server before creating Checkout. Review-required work is stored as a review request and is not sent to payment automatically.
 
 ### Search engine setup
 
@@ -49,7 +60,11 @@ In Supabase **Authentication → URL Configuration**, set the Site URL to `https
 
 ### Pricing and testimonials
 
-The service cards ask visitors to contact the business for pricing until confirmed rates are supplied. Fictional demo testimonials are not included on the live homepage. Add only approved customer reviews and real rates before displaying them publicly.
+The 2026 tax service rates are shown from $250/$300 with per-document estimate rules in the intake flow. Fictional demo testimonials are not included on the live homepage. Add only approved customer reviews before displaying them publicly.
+
+### Immigration services and policies preview
+
+The immigration forms page is a non-indexed preview. Selection and service actions are not connected; do not enable immigration payments, appointments, or document collection until Jovany approves the service and a Florida attorney reviews its scope, title, fees, notices, translations, signed disclosures, and records policy. The Policies page is also a non-indexed draft landing page pending a clean, verified source transcription and legal/operational review. Keep this work on a preview branch until those reviews are complete.
 
 ### Deploy
 

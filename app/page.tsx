@@ -8,8 +8,8 @@ import ContactFooter from "@/components/ContactFooter";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata(
-  "Tax Preparation & Business Services",
-  "Prepare individual, freelance, or business tax returns with professional support from Jovany G. Estinvil. Explore services and book online.",
+  "Tax Preparation, Business & Immigration Forms",
+  "Explore tax preparation, business development, and immigration form support from Jovany G. Estinvil.",
   "/",
 );
 

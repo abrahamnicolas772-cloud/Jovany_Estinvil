@@ -37,6 +37,8 @@ export const metadata: Metadata = {
     "business tax return",
     "business consulting",
     "LIMBIZ",
+    "immigration form preparation",
+    "business development",
   ],
   alternates: { canonical: "/" },
   openGraph: {
@@ -83,7 +85,7 @@ export default function RootLayout({
                 email: "services@speakwithjovany.com",
                 telephone: "+1-689-201-9779",
                 description:
-                  "Tax preparation for individuals, freelancers, and businesses, with business consulting through LIMBIZ.",
+        "Tax preparation, business development, and immigration forms support from Jovany G. Estinvil.",
                 brand: { "@type": "Brand", name: "JGE" },
               }).replace(/</g, "\\u003c"),
             }}

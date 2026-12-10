@@ -18,17 +18,19 @@ export const site = {
 
 export const nav = [
   { label: "Home", href: "/" },
-  { label: "Services & Pricing", href: "/services-pricing" },
+  { label: "Tax Preparation", href: "/tax-preparation" },
   { label: "Business Development", href: "/business-development" },
+  { label: "Immigration Services", href: "/immigration-services" },
+  { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];
 
 export const hero = {
   label: "2027 Tax Filing Season",
-  heading: "Prepare your 2026 tax return online.",
+  heading: "Prepare your taxes. Build your business. Fill out your immigration forms.",
   ctaPrimary: "View Pricing",
   ctaSecondary: "Book a Tax Appointment",
   name: "Jovany G. Estinvil",
-  role: "Tax Preparer & Business Consultant",
+  role: "Tax Preparer, Business Consultant, Immigration Forms Preparer",
   founder: "Founder of LIMBIZ™",
 };
