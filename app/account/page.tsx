@@ -4,6 +4,7 @@ import Navbar from "@/components/Navbar";
 import { createClient } from "@/lib/supabase/server";
 import { signOut } from "./actions";
 import { privatePageMetadata } from "@/lib/seo";
+import ClientDocuments from "@/components/ClientDocuments";
 
 export const metadata = { ...privatePageMetadata, title: "Client Account | JGE" };
 
@@ -39,6 +40,7 @@ async function AccountDetails() {
         <h1 className="mt-3 font-heading text-3xl font-semibold tracking-tight text-[#101B35]">Your account</h1>
         <p className="mt-3 text-sm text-slate-600">Signed in as <strong className="break-all text-[#101B35]">{email}</strong></p>
         <p className="mt-6 text-sm leading-6 text-slate-600">Your secure sign-in is active. Contact Jovany if you need help with a service or appointment.</p>
+        <ClientDocuments />
         <form action={signOut} className="mt-8">
           <button className="min-h-12 rounded-full bg-[#101B35] px-6 text-sm font-semibold text-white transition hover:bg-[#145DFF]">Sign out</button>
         </form>

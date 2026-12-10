@@ -43,20 +43,28 @@ export default function ContactFooter() {
   const phoneLink = `tel:+${site.whatsapp}`;
   const whatsappLink = `https://wa.me/${site.whatsapp}`;
   const [contactNotice, setContactNotice] = useState("");
+  const [sendingContact, setSendingContact] = useState(false);
 
-  const submitContact = (event: FormEvent<HTMLFormElement>) => {
+  const submitContact = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const data = new FormData(event.currentTarget);
-    const subject = `Website inquiry from ${String(data.get("name") ?? "")}`;
-    const body = [
-      `Name: ${String(data.get("name") ?? "")}`,
-      `Email: ${String(data.get("email") ?? "")}`,
-      `WhatsApp: ${String(data.get("whatsapp") ?? "Not provided")}`,
-      "",
-      String(data.get("message") ?? ""),
-    ].join("\n");
-    window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    setContactNotice("Your email app should open with your message ready to send.");
+    const formElement = event.currentTarget;
+    const data = new FormData(formElement);
+    setSendingContact(true);
+    setContactNotice("");
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: data.get("name"), email: data.get("email"), whatsapp: data.get("whatsapp"), message: data.get("message"), website: data.get("website") }),
+      });
+      if (!response.ok) throw new Error("send_failed");
+      formElement.reset();
+      setContactNotice("Message sent. We’ll be in touch soon.");
+    } catch {
+      setContactNotice("We couldn’t send your message. Email us directly.");
+    } finally {
+      setSendingContact(false);
+    }
   };
 
   return (
@@ -96,6 +104,7 @@ export default function ContactFooter() {
             <div className="rounded-[1.35rem] bg-white p-5 text-[#101B35] shadow-[0_20px_55px_rgba(0,0,0,0.18)] sm:p-8">
               <h3 className="max-w-md text-2xl font-semibold leading-tight tracking-[-0.035em] sm:text-3xl">{t("Leave your contact details and we’ll reach out.")}</h3>
               <form onSubmit={submitContact} className="mt-5 space-y-1">
+                <label aria-hidden="true" className="absolute -left-[10000px] h-px w-px overflow-hidden">Leave this field empty<input tabIndex={-1} autoComplete="off" name="website" /></label>
                 <label className="sr-only" htmlFor="contact-name">{t("Your name")}</label>
                 <input id="contact-name" name="name" autoComplete="name" required placeholder={t("Your Name*")} className="h-12 w-full border-b border-slate-200 bg-transparent text-sm outline-none placeholder:text-slate-500 focus:border-[#145DFF]" />
                 <label className="sr-only" htmlFor="contact-email">{t("Email")}</label>
@@ -104,10 +113,10 @@ export default function ContactFooter() {
                 <input id="contact-whatsapp" name="whatsapp" type="tel" autoComplete="tel" placeholder={t("WhatsApp Number (optional)")} className="h-12 w-full border-b border-slate-200 bg-transparent text-sm outline-none placeholder:text-slate-500 focus:border-[#145DFF]" />
                 <label className="sr-only" htmlFor="contact-message">{t("How can we help?")}</label>
                 <textarea id="contact-message" name="message" required rows={2} placeholder={t("How can we help?*")} className="min-h-16 w-full resize-y border-b border-slate-200 bg-transparent py-3 text-sm outline-none placeholder:text-slate-500 focus:border-[#145DFF]" />
-                <button type="submit" className="mt-4 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#101B35] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#145DFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#145DFF] focus-visible:ring-offset-2">
-                  {t("Send a Message")} <ArrowUpRight size={16} aria-hidden="true" />
+                <button disabled={sendingContact} type="submit" className="mt-4 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#101B35] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#145DFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#145DFF] focus-visible:ring-offset-2 disabled:opacity-60">
+                  {sendingContact ? t("Sending securely…") : t("Send a Message")} <ArrowUpRight size={16} aria-hidden="true" />
                 </button>
-                {contactNotice && <p role="status" className="pt-2 text-center text-xs text-slate-600">{t(contactNotice)}</p>}
+                {contactNotice && <p role="status" className="pt-2 text-center text-xs text-slate-600">{t(contactNotice)}{contactNotice.includes("Email us directly") && <> <a className="font-bold underline" href={`mailto:${site.email}`}>{site.email}</a></>}</p>}
               </form>
             </div>
           </div>
@@ -179,7 +188,7 @@ export default function ContactFooter() {
               })}
             </div>
             <div className="space-y-1 text-center text-[11px] text-blue-100/55 sm:text-right">
-              <p>© 2027 Jovany G. Estinvil. {t("All rights reserved.")}</p>
+              <p>© 2026 Jovany G. Estinvil. {t("All rights reserved.")}</p>
               <p>
                 {t("Developed by")} {" "}
                 <a href="https://nicolabs.space" target="_blank" rel="noopener noreferrer" className="font-semibold text-blue-100/75 underline decoration-white/20 underline-offset-2 transition hover:text-[#FFD166] hover:decoration-[#FFD166]">

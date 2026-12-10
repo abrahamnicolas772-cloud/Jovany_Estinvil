@@ -18,8 +18,9 @@ export const site = {
 
 export const nav = [
   { label: "Home", href: "/" },
-  { label: "Services & Pricing", href: "/services-pricing" },
+  { label: "Tax Preparation", href: "/tax-preparation" },
   { label: "Business Development", href: "/business-development" },
+  { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];
 

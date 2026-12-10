@@ -92,7 +92,7 @@ export default function ServicesPricing() {
       <div className="relative z-10 mx-auto max-w-[1240px]">
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="mt-2 font-heading text-3xl font-extrabold tracking-[-0.045em] text-[#101B35] sm:mt-5 sm:text-4xl lg:text-[3.5rem]">
-            {t("Services")} <span className="font-medium text-slate-400">&amp;</span> <span className="text-[#145DFF]">{t("Pricing")}</span>
+            <span className="text-[#145DFF]">{t("Tax Preparation")}</span>
           </h2>
           <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-slate-600 sm:mt-5 sm:text-base sm:leading-7 lg:text-lg">
             {t("Thoughtful tax preparation for individuals, independent workers, and businesses.")}
