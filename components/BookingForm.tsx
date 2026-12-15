@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState, type FormEvent, type ReactNode } from "react";
 import { useSearchParams } from "next/navigation";
+import Link from "next/link";
 import { ArrowRight, CalendarDays, CircleHelp, LockKeyhole } from "lucide-react";
 import { useLanguage, type Language } from "@/lib/i18n";
 
@@ -188,8 +189,21 @@ export default function BookingForm() {
   const [hydrated, setHydrated] = useState(false);
   const [estimateShown, setEstimateShown] = useState(false);
   const [estimateAccepted, setEstimateAccepted] = useState(false);
+  const [policyVersion, setPolicyVersion] = useState<string | null>(null);
+  const [acceptedLanguage, setAcceptedLanguage] = useState<Language | null>(null);
+  const policyAccepted = acceptedLanguage === language;
+  const [policyLoaded, setPolicyLoaded] = useState(false);
   const [notice, setNotice] = useState("");
   const [submitting, setSubmitting] = useState(false);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch("/api/policies/current", { signal: controller.signal, cache: "no-store" })
+      .then((response) => { if (!response.ok) throw new Error("Policy lookup failed"); return response.json() as Promise<{ version: string | null }>; })
+      .then((data) => { setPolicyVersion(data.version); setPolicyLoaded(true); })
+      .catch(() => { /* Keep submission disabled if policy status cannot be determined. */ });
+    return () => controller.abort();
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -316,6 +330,7 @@ export default function BookingForm() {
     const website = String(new FormData(event.currentTarget).get("website") ?? "");
     setNotice("");
     if (!validate(event.currentTarget)) return;
+    if (!policyLoaded || (policyVersion && !policyAccepted)) { setNotice(m.formIncomplete); return; }
     if (!reviewReasons.length && !estimateShown) {
       setEstimateShown(true);
       return;
@@ -329,7 +344,7 @@ export default function BookingForm() {
       const response = await fetch("/api/tax-intake", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ form, website }),
+        body: JSON.stringify({ form, website, policy: { version: policyVersion, language, accepted: policyAccepted } }),
       });
       const result = await response.json() as { status?: string; checkoutUrl?: string; paymentSetupNeeded?: boolean };
       if (!response.ok) throw new Error("submission_failed");
@@ -350,6 +365,7 @@ export default function BookingForm() {
     setForm({ ...blankIntake, service: initialService });
     setEstimateShown(false);
     setEstimateAccepted(false);
+    setAcceptedLanguage(null);
     setNotice("");
   };
 
@@ -550,7 +566,11 @@ export default function BookingForm() {
               <h2 className="font-extrabold">{m.reviewRequired}</h2><p className="mt-2">{m.reviewBeforePayment}</p>
             </section>}
 
-            <button type="submit" disabled={submitting} className="group flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#101B35] px-5 py-3 text-sm font-extrabold text-white shadow-[0_8px_22px_rgba(16,27,53,0.18)] transition hover:bg-[#145DFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#145DFF] focus-visible:ring-offset-2 disabled:cursor-wait disabled:opacity-70">
+            <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs leading-5 text-slate-700">
+              <Link href="/policies#tax" className="font-bold text-[#145DFF] underline">{t("Policies")}</Link>
+              {policyVersion && <label className="mt-2 flex items-start gap-2"><input type="checkbox" required checked={policyAccepted} onChange={(event) => setAcceptedLanguage(event.target.checked ? language : null)} className="mt-0.5 size-4 shrink-0 accent-[#145DFF]" /><span>{t("I have read and accept the applicable policies.")}</span></label>}
+            </div>
+            <button type="submit" disabled={submitting || !policyLoaded || Boolean(policyVersion && !policyAccepted)} className="group flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#101B35] px-5 py-3 text-sm font-extrabold text-white shadow-[0_8px_22px_rgba(16,27,53,0.18)] transition hover:bg-[#145DFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#145DFF] focus-visible:ring-offset-2 disabled:cursor-wait disabled:opacity-70">
               {submitting ? m.submitting : isBusiness || reviewReasons.length > 0 ? m.reviewRequiredButton : estimateShown ? m.continuePayment : m.feeEstimate}
               {isBusiness || reviewReasons.length > 0 ? <ArrowRight size={17} /> : <CalendarDays size={17} />}
             </button>

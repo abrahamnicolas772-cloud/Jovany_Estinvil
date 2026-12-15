@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import BookingForm from "@/components/BookingForm";
 import Navbar from "@/components/Navbar";
+import CalendarBookingLink from "@/components/CalendarBookingLink";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata(
@@ -41,6 +42,7 @@ export default function BookPage() {
       <Suspense fallback={<BookingFormFallback />}>
         <BookingForm />
       </Suspense>
+      <CalendarBookingLink />
     </>
   );
 }

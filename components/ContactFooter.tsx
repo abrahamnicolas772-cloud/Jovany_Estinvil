@@ -11,6 +11,7 @@ import {
 import { nav, site } from "@/lib/content";
 import { useLanguage } from "@/lib/i18n";
 import LimbizText from "@/components/LimbizText";
+import { immigrationNotice } from "@/lib/policy-catalog";
 
 const socials = [
   { label: "LinkedIn", href: site.socials.linkedin, brand: "linkedin" },
@@ -33,13 +34,11 @@ function SocialBrandMark({ brand }: { brand: string }) {
 }
 
 const policies = [
-  { label: "Privacy Policy", href: "/policies/privacy" },
-  { label: "Terms of Service", href: "/policies/terms-of-service" },
-  { label: "Cancellation & Refund Policy", href: "/policies/cancellation-refund" },
+  { label: "Policies", href: "/policies" },
 ];
 
 export default function ContactFooter() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const phoneLink = `tel:+${site.whatsapp}`;
   const whatsappLink = `https://wa.me/${site.whatsapp}`;
   const [contactNotice, setContactNotice] = useState("");
@@ -161,15 +160,20 @@ export default function ContactFooter() {
               <ul className="mt-4 space-y-2 text-xs text-blue-50/65">
                 {policies.map(({ label, href }) => (
                   <li key={label}>
-                    <a href={href} target="_blank" rel="noopener noreferrer" className="transition hover:text-[#FFD166]">
+                    <a href={href} className="transition hover:text-[#FFD166]">
                       {t(label)}
                     </a>
                   </li>
                 ))}
+                <li><a href="mailto:services@speakwithjovany.com?subject=Privacy%20or%20service%20request" className="transition hover:text-[#FFD166]">{t("Privacy, corrections, complaints and refunds")}</a></li>
               </ul>
             </div>
           </div>
 
+          <aside className="border-b border-white/10 py-5 text-xs font-semibold leading-6 text-blue-50/90 sm:text-sm" aria-label="Mandatory immigration notice">
+            <p>{immigrationNotice.en}</p>
+            {language !== "en" && <p className="mt-2">{immigrationNotice[language]}</p>}
+          </aside>
           <div className="flex flex-col items-center justify-between gap-4 pt-5 sm:flex-row">
             <div className="flex items-center gap-2.5" aria-label={t("Social profiles")}>
               {socials.map(({ label, href, brand }) => {

@@ -31,6 +31,16 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 
 ## Production setup
 
+### Policies and immigration review
+
+The supplied policy document is imported into `lib/policy-topics.json` as 54 topics in each of EN, HT, FR and ES. The `/policies` page is available on the main site and identifies the text as a draft when no reviewer is recorded.
+
+Run `supabase/migrations/202612150001_policy_acceptance.sql` in Supabase to enable acceptance storage. Set `JGE_POLICY_REVIEWED_BY` only when a reviewer is known. The tax intake records affirmative acceptance, language, timestamp and a hash of the stored version. Separate tax disclosure consents, e-file authorizations and immigration disclosures must be collected separately where required.
+
+The public `/immigration-services` page demonstrates form selection and the two service paths with fictional information and simulated payment and scheduling. It does not collect real immigration documents or payments. The supplied guide calls for legal review before enabling a real workflow. Place the required notice at the business location as well.
+
+The PDF importer in `scripts/import-policy-pdf.py` requires `pypdf`. If policy text changes, assign a new version and repeat the review before publishing. Never reuse an approved version for changed text.
+
 ### Appointment booking
 
 Copy `.env.example` to `.env.local` for local development and set `NEXT_PUBLIC_GOOGLE_BOOKING_URL` to the HTTPS URL for the business's appointment schedule. Add the same variable in Vercel under **Project Settings → Environment Variables**, enable it for Production, then redeploy. Do not commit `.env.local` or any secret values.

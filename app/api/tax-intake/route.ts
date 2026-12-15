@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { site } from "@/lib/content";
 import { createAdminClient, createCheckoutSession, sendEmail, sendSms } from "@/lib/server/integrations";
+import { policyRelease } from "@/lib/server/policy-release";
+import { recordPolicyAcceptance } from "@/lib/server/policy-acceptance";
 
 type Intake = Record<string, unknown> & {
   service?: string; fullName?: string; email?: string; phone?: string; incomes?: string[];
@@ -53,10 +55,12 @@ export async function POST(request: Request) {
   const origin = request.headers.get("origin");
   if (origin && origin !== new URL(request.url).origin) return NextResponse.json({ error: "Invalid request origin." }, { status: 403 });
   let form: Intake;
+  let policy: { version?: string; language?: string; accepted?: boolean } | undefined;
   try {
     const parsed = await request.json() as unknown;
     if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return NextResponse.json({ error: "Invalid request." }, { status: 400 });
-    const body = parsed as { form?: Intake; website?: string };
+    const body = parsed as { form?: Intake; website?: string; policy?: typeof policy };
+    policy = body.policy;
     if (body.website) return NextResponse.json({ error: "Invalid request." }, { status: 400 });
     if (!body.form || typeof body.form !== "object" || Array.isArray(body.form)) return NextResponse.json({ error: "Invalid intake." }, { status: 400 });
     form = body.form ?? {};
@@ -65,6 +69,10 @@ export async function POST(request: Request) {
   }
 
   const fullName = String(form.fullName ?? "").trim().slice(0, 160);
+  const release = policyRelease();
+  if (release && (!policy?.accepted || policy.version !== release.version || !["en", "ht", "fr", "es"].includes(policy.language ?? ""))) {
+    return NextResponse.json({ error: "Please accept the current policies before continuing." }, { status: 400 });
+  }
   const email = String(form.email ?? "").trim().toLowerCase().slice(0, 254);
   const phone = String(form.phone ?? "").trim().slice(0, 40);
   const allowedServices = ["personal-tax-return", "self-employed-freelance", "business-tax-return"];
@@ -131,6 +139,15 @@ export async function POST(request: Request) {
   if (error || !intake) {
     console.error("Tax intake could not be saved.", error?.code);
     return NextResponse.json({ error: "The secure form is not ready yet. Please email Jovany to continue." }, { status: 503 });
+  }
+
+  if (release && policy?.language && policy.version) {
+    try {
+      await recordPolicyAcceptance({ intakeId: intake.id, email, service: String(form.service), language: policy.language, version: policy.version });
+    } catch {
+      await admin.from("tax_intakes").update({ status: "review_required" }).eq("id", intake.id);
+      return NextResponse.json({ error: "Could not record policy acceptance. Please contact Jovany." }, { status: 503 });
+    }
   }
 
   const notifyEmail = process.env.JGE_NOTIFICATION_EMAIL || site.email;

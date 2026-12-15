@@ -670,6 +670,12 @@ Object.assign(translations.ht, extraTranslations.ht);
 Object.assign(translations.fr, extraTranslations.fr);
 Object.assign(translations.es, extraTranslations.es);
 Object.assign(translations.ht, {
+  "Open Google Calendar booking": "Louvri randevou Google Calendar",
+  "Demo response received. No information was sent or saved.": "Repons tès la rive. Nou pa voye ni konsève enfòmasyon.",
+  "Demo payment failed. Calendar remains unavailable.": "Peman tès la echwe. Kalandriye a rete fèmen.",
+  "Demo appointment confirmed. No real appointment was created.": "Randevou tès la konfime. Pa gen randevou reyèl ki kreye.",
+  "Choose a demo appointment time": "Chwazi yon lè randevou tès",
+  "Demo slot 1": "Lè tès 1", "Demo slot 2": "Lè tès 2", "Confirm demo appointment": "Konfime randevou tès",
   "Sign Up":"Kreye kont",
   "Client registration":"Enskripsyon kliyan",
   "Create your client account":"Kreye kont kliyan ou",
@@ -704,6 +710,12 @@ Object.assign(translations.ht, {
   "Update password":"Mete modpas la ajou",
 });
 Object.assign(translations.fr, {
+  "Open Google Calendar booking": "Ouvrir la réservation Google Calendar",
+  "Demo response received. No information was sent or saved.": "Réponse de test reçue. Aucune donnée envoyée ou enregistrée.",
+  "Demo payment failed. Calendar remains unavailable.": "Paiement de test échoué. Le calendrier reste fermé.",
+  "Demo appointment confirmed. No real appointment was created.": "Rendez-vous de test confirmé. Aucun rendez-vous réel créé.",
+  "Choose a demo appointment time": "Choisir une heure de test",
+  "Demo slot 1": "Créneau de test 1", "Demo slot 2": "Créneau de test 2", "Confirm demo appointment": "Confirmer le rendez-vous de test",
   "Sign Up":"Créer un compte",
   "Client registration":"Inscription client",
   "Create your client account":"Créez votre compte client",
@@ -738,6 +750,12 @@ Object.assign(translations.fr, {
   "Update password":"Mettre à jour le mot de passe",
 });
 Object.assign(translations.es, {
+  "Open Google Calendar booking": "Abrir reservas de Google Calendar",
+  "Demo response received. No information was sent or saved.": "Respuesta de prueba recibida. No se enviaron ni guardaron datos.",
+  "Demo payment failed. Calendar remains unavailable.": "El pago de prueba falló. El calendario sigue cerrado.",
+  "Demo appointment confirmed. No real appointment was created.": "Cita de prueba confirmada. No se creó una cita real.",
+  "Choose a demo appointment time": "Elegir una hora de prueba",
+  "Demo slot 1": "Horario de prueba 1", "Demo slot 2": "Horario de prueba 2", "Confirm demo appointment": "Confirmar cita de prueba",
   "Sign Up":"Crear cuenta",
   "Client registration":"Registro de clientes",
   "Create your client account":"Crea tu cuenta de cliente",
@@ -777,6 +795,39 @@ translations.es["Fictional demo portrait for"] = "Retrato ficticio de demostraci
 translations.ht["profile link not set"] = "lyen pwofil la poko antre";
 translations.fr["profile link not set"] = "lien de profil non renseigné";
 translations.es["profile link not set"] = "enlace de perfil no configurado";
+Object.assign(translations.ht, {
+  "Privacy, corrections, complaints and refunds": "Vi prive, koreksyon, plent ak ranbousman",
+  "I have read and accept the applicable policies.": "Mwen li epi mwen aksepte règleman ki aplikab yo.",
+  "Preview only. Use fictional information. Payments, real appointments and document uploads are disabled.": "Aperçu tès sèlman. Sèvi ak enfòmasyon envante. Peman, randevou reyèl ak depo dokiman dezaktive.",
+  "Petition for Alien Relative": "Demann pou yon fanmi etranje",
+  "Application to Register Permanent Residence or Adjust Status": "Demann pou anrejistre rezidans pèmanan oswa chanje estati",
+  "Application for Naturalization": "Demann pou natiralizasyon",
+  "Fictional written response": "Repons ekri envante",
+  "Simulate confirmed payment": "Simile peman konfime",
+  "Simulate failed payment": "Simile peman ki echwe",
+});
+Object.assign(translations.fr, {
+  "Privacy, corrections, complaints and refunds": "Confidentialité, corrections, réclamations et remboursements",
+  "I have read and accept the applicable policies.": "J’ai lu et j’accepte les politiques applicables.",
+  "Preview only. Use fictional information. Payments, real appointments and document uploads are disabled.": "Aperçu de test uniquement. Utilisez des données fictives. Paiements, rendez-vous réels et dépôts de documents désactivés.",
+  "Petition for Alien Relative": "Pétition pour un membre de la famille étranger",
+  "Application to Register Permanent Residence or Adjust Status": "Demande d’enregistrement de résidence permanente ou d’ajustement de statut",
+  "Application for Naturalization": "Demande de naturalisation",
+  "Fictional written response": "Réponse écrite fictive",
+  "Simulate confirmed payment": "Simuler un paiement confirmé",
+  "Simulate failed payment": "Simuler un paiement échoué",
+});
+Object.assign(translations.es, {
+  "Privacy, corrections, complaints and refunds": "Privacidad, correcciones, quejas y reembolsos",
+  "I have read and accept the applicable policies.": "He leído y acepto las políticas aplicables.",
+  "Preview only. Use fictional information. Payments, real appointments and document uploads are disabled.": "Solo vista de prueba. Use datos ficticios. Los pagos, las citas reales y las cargas de documentos están desactivados.",
+  "Petition for Alien Relative": "Petición para un familiar extranjero",
+  "Application to Register Permanent Residence or Adjust Status": "Solicitud de residencia permanente o ajuste de estatus",
+  "Application for Naturalization": "Solicitud de naturalización",
+  "Fictional written response": "Respuesta escrita ficticia",
+  "Simulate confirmed payment": "Simular pago confirmado",
+  "Simulate failed payment": "Simular pago fallido",
+});
 
 Object.assign(translations.ht, {
   "Tax Preparation":"Preparasyon Taks",
@@ -885,7 +936,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     document.documentElement.lang = language;
-    if (!window.location.pathname.startsWith("/policies/")) {
+    if (!window.location.pathname.startsWith("/policies")) {
       document.title = pageMetadata[language].title;
       document.querySelector('meta[name="description"]')?.setAttribute("content", pageMetadata[language].description);
     }

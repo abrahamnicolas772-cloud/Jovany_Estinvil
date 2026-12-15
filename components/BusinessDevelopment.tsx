@@ -96,7 +96,7 @@ export default function BusinessDevelopment() {
             <p className="mt-1 text-sm text-blue-100/75"><LimbizText text={t("Visit the official LIMBIZ™ website to explore its services.")} /></p>
           </div>
           <a
-            href="https://limbiz-test.vercel.app/"
+            href="https://limbiz.us"
             target="_blank"
             rel="noreferrer"
             className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-bold text-[#101B35] transition hover:bg-[#FFD166] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD166] focus-visible:ring-offset-2 focus-visible:ring-offset-[#101B35]"
