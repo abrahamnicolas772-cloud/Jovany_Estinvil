@@ -11,7 +11,6 @@ import {
 import { nav, site } from "@/lib/content";
 import { useLanguage } from "@/lib/i18n";
 import LimbizText from "@/components/LimbizText";
-import { immigrationNotice, immigrationNoticeSummary, policyPageCopy } from "@/lib/policy-catalog";
 
 const socials = [
   { label: "LinkedIn", href: site.socials.linkedin, brand: "linkedin" },
@@ -38,7 +37,7 @@ const policies = [
 ];
 
 export default function ContactFooter() {
-  const { t, language } = useLanguage();
+  const { t } = useLanguage();
   const phoneLink = `tel:+${site.whatsapp}`;
   const whatsappLink = `https://wa.me/${site.whatsapp}`;
   const [contactNotice, setContactNotice] = useState("");
@@ -170,12 +169,6 @@ export default function ContactFooter() {
             </div>
           </div>
 
-          <aside className="border-b border-white/10 py-5 text-xs leading-6 text-blue-50/90 sm:text-sm" aria-label={policyPageCopy[language].notice}>
-            <h2 className="font-bold text-white">{policyPageCopy[language].notice}</h2>
-            <p className="mt-1">{immigrationNoticeSummary[language]}</p>
-            <p className="mt-2 font-semibold text-blue-50">{immigrationNotice.en}</p>
-            {language !== "en" && <p className="mt-2">{immigrationNotice[language]}</p>}
-          </aside>
           <div className="flex flex-col items-center justify-between gap-4 pt-5 sm:flex-row">
             <div className="flex items-center gap-2.5" aria-label={t("Social profiles")}>
               {socials.map(({ label, href, brand }) => {

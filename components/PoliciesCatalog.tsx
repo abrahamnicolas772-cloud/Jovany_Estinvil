@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { Globe2 } from "lucide-react";
 import { useLanguage, type Language } from "@/lib/i18n";
-import { immigrationNotice, immigrationNoticeSummary, policyCategories, policyPageCopy, policyVersion, type PolicyTopics } from "@/lib/policy-catalog";
+import { policyCategories, policyPageCopy, policyVersion, type PolicyTopics } from "@/lib/policy-catalog";
 
 export default function PoliciesCatalog({ preview, version, topics }: { preview: boolean; version?: string; topics: PolicyTopics }) {
   const { language, setLanguage } = useLanguage();
@@ -46,7 +46,6 @@ export default function PoliciesCatalog({ preview, version, topics }: { preview:
           {open.includes(topic.id) && <p className="mt-2 text-sm leading-7 text-slate-600">{topic.body}</p>}
         </section>)}</div>}
       </section>)}</div>
-      <section className="mt-6 rounded-2xl border border-slate-300 bg-white p-5 text-sm leading-6 text-[#101B35]"><h2 className="font-bold">{copy.notice}</h2><p className="mt-2">{immigrationNoticeSummary[language]}</p><p className="mt-2 font-semibold">{immigrationNotice.en}</p>{language !== "en" && <p className="mt-2">{immigrationNotice[language]}</p>}</section>
       <section className="mt-6 rounded-2xl border border-slate-200 bg-white p-5 text-sm text-[#101B35]">
         <h2 className="font-bold">Official legal and security references</h2>
         <ul className="mt-3 space-y-2 text-[#145DFF]">{[
