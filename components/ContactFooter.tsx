@@ -11,7 +11,7 @@ import {
 import { nav, site } from "@/lib/content";
 import { useLanguage } from "@/lib/i18n";
 import LimbizText from "@/components/LimbizText";
-import { immigrationNotice } from "@/lib/policy-catalog";
+import { immigrationNotice, immigrationNoticeSummary, policyPageCopy } from "@/lib/policy-catalog";
 
 const socials = [
   { label: "LinkedIn", href: site.socials.linkedin, brand: "linkedin" },
@@ -170,8 +170,10 @@ export default function ContactFooter() {
             </div>
           </div>
 
-          <aside className="border-b border-white/10 py-5 text-xs font-semibold leading-6 text-blue-50/90 sm:text-sm" aria-label="Mandatory immigration notice">
-            <p>{immigrationNotice.en}</p>
+          <aside className="border-b border-white/10 py-5 text-xs leading-6 text-blue-50/90 sm:text-sm" aria-label={policyPageCopy[language].notice}>
+            <h2 className="font-bold text-white">{policyPageCopy[language].notice}</h2>
+            <p className="mt-1">{immigrationNoticeSummary[language]}</p>
+            <p className="mt-2 font-semibold text-blue-50">{immigrationNotice.en}</p>
             {language !== "en" && <p className="mt-2">{immigrationNotice[language]}</p>}
           </aside>
           <div className="flex flex-col items-center justify-between gap-4 pt-5 sm:flex-row">

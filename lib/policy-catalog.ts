@@ -18,6 +18,13 @@ export const immigrationNotice = {
   es: "NO SOY ABOGADO CON LICENCIA PARA EJERCER LA ABOGACÍA Y NO PUEDO BRINDAR ASESORAMIENTO LEGAL NI COBRAR HONORARIOS POR ÉL. NO ESTOY ACREDITADO PARA REPRESENTARLE EN ASUNTOS DE INMIGRACIÓN.",
 };
 
+export const immigrationNoticeSummary = {
+  en: "Jovany is not an attorney and cannot give legal advice or represent you in immigration matters.",
+  ht: "Jovany pa avoka. Li pa ka bay konsèy legal ni reprezante w nan zafè imigrasyon.",
+  fr: "Jovany n’est pas avocat et ne peut pas donner de conseils juridiques ni vous représenter en immigration.",
+  es: "Jovany no es abogado y no puede dar asesoramiento legal ni representarle en asuntos de inmigración.",
+};
+
 export const policyPageCopy = {
   en: { title: "Website Policies", draft: "Draft for legal and operational review. Not yet approved for publication.", contents: "Table of contents", notice: "Mandatory immigration notice", version: "Version" },
   ht: { title: "Règ ak kondisyon sit la", draft: "Bouyon pou revizyon legal ak operasyonèl. Poko apwouve pou piblikasyon.", contents: "Tab matyè", notice: "Avi obligatwa pou imigrasyon", version: "Vèsyon" },
