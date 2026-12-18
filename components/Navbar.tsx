@@ -161,8 +161,8 @@ export default function Navbar() {
           {language !== "en" && <span aria-hidden="true" className="hidden h-6 w-px bg-slate-200 xl:block" />}
 
           <div className="hidden shrink-0 items-center gap-2 xl:flex 2xl:gap-4">
-            <div role="search" className="relative ml-4 flex h-9 w-32 items-center rounded-full border border-[#DCE3EE] bg-white/80 px-2 shadow-[0_1px_3px_rgba(16,27,53,0.05)] transition duration-200 hover:border-[#BCCCE2] focus-within:border-[#145DFF]/60 focus-within:ring-2 focus-within:ring-[#145DFF]/10 2xl:ml-5 2xl:w-40">
-              <Search size={15} strokeWidth={1.7} className="pointer-events-none absolute left-3 text-[#60718D]" aria-hidden="true" />
+            <div role="search" className="relative ml-3 flex h-9 w-24 items-center rounded-full border border-[#E0E6EF] bg-[#F8FAFD] shadow-[inset_0_1px_2px_rgba(16,27,53,0.025)] transition duration-200 hover:border-[#BCCCE2] focus-within:border-[#145DFF]/60 focus-within:ring-2 focus-within:ring-[#145DFF]/10 2xl:ml-4 2xl:w-28">
+              <Search size={14} strokeWidth={1.8} className="pointer-events-none absolute left-2.5 text-[#60718D]" aria-hidden="true" />
               <input
                 type="search"
                 aria-label={t("Search services or pages")}
@@ -178,7 +178,7 @@ export default function Navbar() {
                   }
                 }}
                 placeholder={t("Search")}
-                className="min-w-0 flex-1 bg-transparent pl-5 pr-3 text-center text-[12px] font-medium text-[#101B35] outline-none placeholder:text-[#68758A]"
+                className="min-w-0 flex-1 bg-transparent pl-7 pr-2 text-center text-[12px] font-medium text-[#101B35] outline-none placeholder:text-[#68758A]"
               />
             </div>
             <button
