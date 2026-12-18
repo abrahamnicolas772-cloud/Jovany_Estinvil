@@ -24,10 +24,10 @@ export default function Testimonials() {
         {!!testimonials.length && (
           <div className="mt-10 grid gap-5 lg:grid-cols-3">
             {testimonials.map((testimonial, index) => (
-              <article key={testimonial.name} className="group relative px-4 pb-4 pt-8">
-                <div aria-hidden="true" className={`absolute inset-5 rounded-[1.6rem] transition-transform duration-300 ${index === 1 ? "-rotate-3 bg-[#87CEEB]" : "rotate-3 bg-[#145DFF]"}`} />
-                <div className="relative flex h-full min-h-64 flex-col items-center rounded-[1.6rem] border border-white bg-white px-6 pb-6 pt-12 text-center text-[#101B35] shadow-[0_18px_45px_rgba(16,27,53,0.16)] transition-transform duration-300 group-hover:-translate-y-1">
-                  {testimonial.image && <span className="absolute -top-8 grid size-20 place-items-center overflow-hidden rounded-full border-4 border-[#F5F7FB] bg-white shadow-md"><Image src={testimonial.image} alt={testimonial.name} width={80} height={80} className="h-full w-full object-cover" /></span>}
+              <article key={testimonial.name} className="group relative isolate px-6 pb-8 pt-12 sm:px-9">
+                <div aria-hidden="true" className={`absolute inset-x-7 inset-y-9 -z-10 rounded-[1.6rem] transition-transform duration-300 ${index === 1 ? "-rotate-[9deg] bg-[#87CEEB]" : index === 2 ? "rotate-[9deg] bg-[#267EAD]" : "-rotate-[9deg] bg-[#145DFF]"}`} />
+                <div className="relative flex h-full min-h-72 flex-col items-center rounded-[1.6rem] border border-white bg-white px-6 pb-7 pt-16 text-center text-[#101B35] shadow-[0_20px_45px_rgba(16,27,53,0.18)] motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:-translate-y-1">
+                  {testimonial.image && <span className="absolute -top-10 grid size-24 place-items-center overflow-hidden rounded-full border-4 border-[#F5F7FB] bg-white shadow-md"><Image src={testimonial.image} alt={testimonial.name} width={96} height={96} className="h-full w-full object-cover" /></span>}
                   <p className="text-lg font-bold tracking-tight">{testimonial.name}</p>
                   {testimonial.role && <p className="mt-1 text-xs font-semibold text-[#145DFF]">{t(testimonial.role)}</p>}
                   <Quote size={18} className="mt-4 text-[#145DFF]" aria-hidden="true" />
