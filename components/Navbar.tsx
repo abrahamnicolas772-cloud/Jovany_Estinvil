@@ -158,10 +158,10 @@ export default function Navbar() {
             {navLinks()}
           </nav>
 
-          <span aria-hidden="true" className="hidden h-6 w-px bg-slate-200 xl:block" />
+          {language !== "en" && <span aria-hidden="true" className="hidden h-6 w-px bg-slate-200 xl:block" />}
 
           <div className="hidden shrink-0 items-center gap-2 xl:flex 2xl:gap-4">
-            <div role="search" className="flex h-10 w-32 items-center gap-2 rounded-full border border-slate-200 bg-[#F4F7FC] px-3 transition focus-within:border-[#145DFF]/50 focus-within:ring-2 focus-within:ring-[#145DFF]/10 2xl:w-44">
+            <div role="search" className="ml-2 flex h-10 w-32 items-center gap-2 rounded-full border border-slate-200 bg-[#F4F7FC] px-3 transition focus-within:border-[#145DFF]/50 focus-within:ring-2 focus-within:ring-[#145DFF]/10 2xl:ml-3 2xl:w-44">
               <Search size={16} className="shrink-0 text-[#145DFF]" aria-hidden="true" />
               <input
                 type="search"

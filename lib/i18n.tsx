@@ -670,6 +670,8 @@ Object.assign(translations.ht, extraTranslations.ht);
 Object.assign(translations.fr, extraTranslations.fr);
 Object.assign(translations.es, extraTranslations.es);
 Object.assign(translations.ht, {
+  "Client feedback coming soon.": "N ap gen kòmantè kliyan an talè.",
+  "Share your experience": "Pataje eksperyans ou",
   "Administrative form preparation based on information you provide. JGE does not offer legal advice or immigration representation.": "Nou ede ranpli fòm yo ak enfòmasyon ou bay. JGE pa bay konsèy legal ni reprezantasyon nan dosye imigrasyon.",
   "Client login": "Koneksyon kliyan",
   "Complaints": "Plent",
@@ -713,6 +715,8 @@ Object.assign(translations.ht, {
   "Update password":"Mete modpas la ajou",
 });
 Object.assign(translations.fr, {
+  "Client feedback coming soon.": "Le témoignage du client sera bientôt disponible.",
+  "Share your experience": "Partagez votre expérience",
   "Administrative form preparation based on information you provide. JGE does not offer legal advice or immigration representation.": "Préparation administrative des formulaires à partir de vos informations. JGE ne fournit pas de conseils juridiques ni de représentation en immigration.",
   "Client login": "Connexion client",
   "Complaints": "Réclamations",
@@ -756,6 +760,8 @@ Object.assign(translations.fr, {
   "Update password":"Mettre à jour le mot de passe",
 });
 Object.assign(translations.es, {
+  "Client feedback coming soon.": "El testimonio del cliente estará disponible pronto.",
+  "Share your experience": "Comparte tu experiencia",
   "Administrative form preparation based on information you provide. JGE does not offer legal advice or immigration representation.": "Preparación administrativa de formularios con la información que usted proporciona. JGE no ofrece asesoramiento legal ni representación migratoria.",
   "Client login": "Acceso de clientes",
   "Complaints": "Reclamaciones",
