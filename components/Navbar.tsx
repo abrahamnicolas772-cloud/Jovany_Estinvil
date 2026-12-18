@@ -161,8 +161,8 @@ export default function Navbar() {
           {language !== "en" && <span aria-hidden="true" className="hidden h-6 w-px bg-slate-200 xl:block" />}
 
           <div className="hidden shrink-0 items-center gap-2 xl:flex 2xl:gap-4">
-            <div role="search" className="ml-2 flex h-10 w-32 items-center gap-2 rounded-full border border-slate-200 bg-[#F4F7FC] px-3 transition focus-within:border-[#145DFF]/50 focus-within:ring-2 focus-within:ring-[#145DFF]/10 2xl:ml-3 2xl:w-44">
-              <Search size={16} className="shrink-0 text-[#145DFF]" aria-hidden="true" />
+            <div role="search" className="relative ml-4 flex h-10 w-36 items-center rounded-full border border-slate-200 bg-[#F4F7FC] px-2 transition focus-within:border-[#145DFF]/50 focus-within:ring-2 focus-within:ring-[#145DFF]/10 2xl:ml-5 2xl:w-44">
+              <Search size={16} className="pointer-events-none absolute left-3 text-[#145DFF]" aria-hidden="true" />
               <input
                 type="search"
                 aria-label={t("Search services or pages")}
@@ -178,7 +178,7 @@ export default function Navbar() {
                   }
                 }}
                 placeholder={t("Search")}
-                className="min-w-0 flex-1 bg-transparent text-[13px] font-medium text-[#101B35] outline-none placeholder:text-slate-500"
+                className="min-w-0 flex-1 bg-transparent pl-5 pr-3 text-center text-[13px] font-medium text-[#101B35] outline-none placeholder:text-slate-500"
               />
             </div>
             <button
