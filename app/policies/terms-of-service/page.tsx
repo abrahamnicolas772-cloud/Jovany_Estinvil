@@ -1,13 +1,10 @@
 import type { Metadata } from "next";
-import { redirect } from "next/navigation";
-import { policyRelease } from "@/lib/server/policy-release";
 import Navbar from "@/components/Navbar";
-import PolicyPage from "@/components/PolicyPage";
 import ContactFooter from "@/components/ContactFooter";
+import PolicyTopicsPage from "@/components/PolicyTopicsPage";
 
-export const metadata: Metadata = { title: "Terms of Service | Jovany G. Estinvil", alternates: { canonical: "/policies/terms-of-service" } };
+export const metadata: Metadata = { title: "Terms of Service | JGE", alternates: { canonical: "/policies/terms-of-service" } };
 
-export default function TermsOfServicePage() {
-  if (policyRelease()) redirect("/policies#G01");
-  return <><Navbar /><PolicyPage policy="terms" /><ContactFooter /></>;
+export default function Page() {
+  return <><Navbar /><PolicyTopicsPage title="Terms of Service" ids={["G01", "G04", "G08", "G11", "G14", "G16"]} /><ContactFooter /></>;
 }

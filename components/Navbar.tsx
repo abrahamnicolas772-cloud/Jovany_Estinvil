@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
+import NavbarAvatar from "@/components/NavbarAvatar";
 import { usePathname } from "next/navigation";
 import {
   ArrowRight,
@@ -184,20 +185,7 @@ export default function Navbar() {
               <ChevronDown size={13} aria-hidden="true" />
             </button>
             <span aria-hidden="true" className="mx-1 h-6 w-px bg-slate-200" />
-            <div className="flex items-center gap-1.5">
-              <a
-                href="/login"
-                className="inline-flex min-h-11 items-center justify-center rounded-full border border-slate-200/90 bg-white/70 px-4 text-[13px] font-bold text-[#101B35] transition duration-200 hover:-translate-y-0.5 hover:border-[#145DFF]/30 hover:bg-[#F1F5FB] hover:text-[#145DFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#145DFF]"
-              >
-                {t("Log In")}
-              </a>
-              <a
-                href="/signup"
-                className="inline-flex min-h-11 items-center justify-center rounded-full bg-[#EAF1FF] px-4 text-[13px] font-bold text-[#145DFF] transition duration-200 hover:-translate-y-0.5 hover:bg-[#DCE8FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#145DFF]"
-              >
-                {t("Sign Up")}
-              </a>
-            </div>
+            <NavbarAvatar onNavigate={selectNavItem} />
             <span aria-hidden="true" className="mx-1 h-6 w-px bg-slate-200" />
             <a
               href="/book"
@@ -208,6 +196,10 @@ export default function Navbar() {
                 <ArrowRight size={15} aria-hidden="true" />
               </span>
             </a>
+          </div>
+
+          <div className="xl:hidden">
+            <NavbarAvatar onNavigate={selectNavItem} />
           </div>
 
           <a
@@ -326,22 +318,6 @@ export default function Navbar() {
               >
                 <Globe2 size={16} aria-hidden="true" /> {language.toUpperCase()}
               </button>
-            </div>
-            <div className="mt-3 grid grid-cols-2 gap-2 border-t border-slate-100 pt-3">
-              <a
-                href="/login"
-                onClick={() => setMobileOpen(false)}
-                className="flex min-h-11 items-center justify-center rounded-full border border-slate-200 bg-white px-3 text-sm font-bold text-[#101B35] transition hover:border-[#145DFF]/30 hover:bg-blue-50"
-              >
-                {t("Log In")}
-              </a>
-              <a
-                href="/signup"
-                onClick={() => setMobileOpen(false)}
-                className="flex min-h-11 items-center justify-center rounded-full bg-[#EAF1FF] px-3 text-sm font-bold text-[#145DFF] transition hover:bg-[#DCE8FF]"
-              >
-                {t("Sign Up")}
-              </a>
             </div>
             <a
               href="/book"

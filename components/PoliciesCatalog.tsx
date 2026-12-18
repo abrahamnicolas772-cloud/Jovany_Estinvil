@@ -5,7 +5,7 @@ import { Globe2 } from "lucide-react";
 import { useLanguage, type Language } from "@/lib/i18n";
 import { policyCategories, policyPageCopy, policyVersion, type PolicyTopics } from "@/lib/policy-catalog";
 
-export default function PoliciesCatalog({ preview, version, topics }: { preview: boolean; version?: string; topics: PolicyTopics }) {
+export default function PoliciesCatalog({ version, topics }: { version?: string; topics: PolicyTopics }) {
   const { language, setLanguage } = useLanguage();
   const [open, setOpen] = useState<string[]>([]);
   useEffect(() => {
@@ -33,7 +33,6 @@ export default function PoliciesCatalog({ preview, version, topics }: { preview:
         </div>
         <h1 className="mt-5 font-heading text-4xl font-semibold tracking-tight text-[#101B35] sm:text-5xl">{copy.title}</h1>
         <p className="mt-3 text-sm text-slate-600">{copy.version} {version ?? policyVersion}</p>
-        {preview && <p role="status" className="mt-4 rounded-xl bg-amber-50 p-4 text-sm font-semibold text-amber-950">{copy.draft}</p>}
       </header>
       <nav aria-label={copy.contents} className="my-6 rounded-2xl border border-slate-200 bg-white p-5">
         <h2 className="font-bold text-[#101B35]">{copy.contents}</h2>

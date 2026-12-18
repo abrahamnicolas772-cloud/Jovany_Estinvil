@@ -670,6 +670,9 @@ Object.assign(translations.ht, extraTranslations.ht);
 Object.assign(translations.fr, extraTranslations.fr);
 Object.assign(translations.es, extraTranslations.es);
 Object.assign(translations.ht, {
+  "Administrative form preparation based on information you provide. JGE does not offer legal advice or immigration representation.": "Nou ede ranpli fòm yo ak enfòmasyon ou bay. JGE pa bay konsèy legal ni reprezantasyon nan dosye imigrasyon.",
+  "Client login": "Koneksyon kliyan",
+  "Complaints": "Plent",
   "Open Google Calendar booking": "Louvri randevou Google Calendar",
   "Demo response received. No information was sent or saved.": "Repons tès la rive. Nou pa voye ni konsève enfòmasyon.",
   "Demo payment failed. Calendar remains unavailable.": "Peman tès la echwe. Kalandriye a rete fèmen.",
@@ -710,6 +713,9 @@ Object.assign(translations.ht, {
   "Update password":"Mete modpas la ajou",
 });
 Object.assign(translations.fr, {
+  "Administrative form preparation based on information you provide. JGE does not offer legal advice or immigration representation.": "Préparation administrative des formulaires à partir de vos informations. JGE ne fournit pas de conseils juridiques ni de représentation en immigration.",
+  "Client login": "Connexion client",
+  "Complaints": "Réclamations",
   "Open Google Calendar booking": "Ouvrir la réservation Google Calendar",
   "Demo response received. No information was sent or saved.": "Réponse de test reçue. Aucune donnée envoyée ou enregistrée.",
   "Demo payment failed. Calendar remains unavailable.": "Paiement de test échoué. Le calendrier reste fermé.",
@@ -750,6 +756,9 @@ Object.assign(translations.fr, {
   "Update password":"Mettre à jour le mot de passe",
 });
 Object.assign(translations.es, {
+  "Administrative form preparation based on information you provide. JGE does not offer legal advice or immigration representation.": "Preparación administrativa de formularios con la información que usted proporciona. JGE no ofrece asesoramiento legal ni representación migratoria.",
+  "Client login": "Acceso de clientes",
+  "Complaints": "Reclamaciones",
   "Open Google Calendar booking": "Abrir reservas de Google Calendar",
   "Demo response received. No information was sent or saved.": "Respuesta de prueba recibida. No se enviaron ni guardaron datos.",
   "Demo payment failed. Calendar remains unavailable.": "El pago de prueba falló. El calendario sigue cerrado.",
@@ -917,6 +926,31 @@ Object.assign(translations.es, {
   "Tax Preparation Policies":"Políticas de preparación de impuestos",
   "Business Development Policies":"Políticas de desarrollo empresarial",
   "Immigration Services Policies":"Políticas de servicios de inmigración",
+});
+
+Object.assign(translations.ht, {
+  "Account": "Kont",
+  "My account": "Kont mwen",
+  "Sign out": "Dekonekte",
+  "Log In": "Konekte",
+  "Sign Up": "Kreye kont",
+  "Unable to sign out. Please try again.": "Nou pa rive dekonekte. Eseye ankò.",
+});
+Object.assign(translations.fr, {
+  "Account": "Compte",
+  "My account": "Mon compte",
+  "Sign out": "Se déconnecter",
+  "Log In": "Se connecter",
+  "Sign Up": "Créer un compte",
+  "Unable to sign out. Please try again.": "Déconnexion impossible. Veuillez réessayer.",
+});
+Object.assign(translations.es, {
+  "Account": "Cuenta",
+  "My account": "Mi cuenta",
+  "Sign out": "Cerrar sesión",
+  "Log In": "Iniciar sesión",
+  "Sign Up": "Crear cuenta",
+  "Unable to sign out. Please try again.": "No se pudo cerrar sesión. Inténtalo de nuevo.",
 });
 
 type LanguageContextValue = {

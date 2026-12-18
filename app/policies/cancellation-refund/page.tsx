@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
-import PolicyPage from "@/components/PolicyPage";
 import ContactFooter from "@/components/ContactFooter";
+import PolicyTopicsPage from "@/components/PolicyTopicsPage";
 
-export const metadata: Metadata = { title: "Cancellation & Refund Policy | Jovany G. Estinvil", alternates: { canonical: "/policies/cancellation-refund" } };
+export const metadata: Metadata = { title: "Cancellation & Refund Policy | JGE", alternates: { canonical: "/policies/cancellation-refund" } };
 
-export default function CancellationRefundPage() {
-  return <><Navbar /><PolicyPage policy="cancellation" /><ContactFooter /></>;
+export default function Page() {
+  return <><Navbar /><PolicyTopicsPage title="Cancellation & Refund Policy" ids={["G03", "G05"]} /><ContactFooter /></>;
 }

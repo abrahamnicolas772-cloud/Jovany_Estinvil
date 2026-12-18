@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import {
   ArrowUpRight,
@@ -33,6 +33,10 @@ function SocialBrandMark({ brand }: { brand: string }) {
 }
 
 const policies = [
+  { label: "Privacy Policy", href: "/policies/privacy" },
+  { label: "Terms of Service", href: "/policies/terms-of-service" },
+  { label: "Complaints", href: "/policies/complaints" },
+  { label: "Cancellation & Refund Policy", href: "/policies/cancellation-refund" },
   { label: "Policies", href: "/policies" },
 ];
 
@@ -42,6 +46,14 @@ export default function ContactFooter() {
   const whatsappLink = `https://wa.me/${site.whatsapp}`;
   const [contactNotice, setContactNotice] = useState("");
   const [sendingContact, setSendingContact] = useState(false);
+  const [requestedService, setRequestedService] = useState("");
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      const service = new URLSearchParams(window.location.search).get("service");
+      if (service && ["I-130", "I-485", "N-400"].includes(service)) setRequestedService(service);
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   const submitContact = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -110,7 +122,7 @@ export default function ContactFooter() {
                 <label className="sr-only" htmlFor="contact-whatsapp">{t("WhatsApp number")}</label>
                 <input id="contact-whatsapp" name="whatsapp" type="tel" autoComplete="tel" placeholder={t("WhatsApp Number (optional)")} className="h-12 w-full border-b border-slate-200 bg-transparent text-sm outline-none placeholder:text-slate-500 focus:border-[#145DFF]" />
                 <label className="sr-only" htmlFor="contact-message">{t("How can we help?")}</label>
-                <textarea id="contact-message" name="message" required rows={2} placeholder={t("How can we help?*")} className="min-h-16 w-full resize-y border-b border-slate-200 bg-transparent py-3 text-sm outline-none placeholder:text-slate-500 focus:border-[#145DFF]" />
+                <textarea key={requestedService} id="contact-message" name="message" required rows={2} defaultValue={requestedService} placeholder={t("How can we help?*")} className="min-h-16 w-full resize-y border-b border-slate-200 bg-transparent py-3 text-sm outline-none placeholder:text-slate-500 focus:border-[#145DFF]" />
                 <button disabled={sendingContact} type="submit" className="mt-4 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#101B35] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#145DFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#145DFF] focus-visible:ring-offset-2 disabled:opacity-60">
                   {sendingContact ? t("Sending securely…") : t("Send a Message")} <ArrowUpRight size={16} aria-hidden="true" />
                 </button>
@@ -141,6 +153,8 @@ export default function ContactFooter() {
                     <a href={item.href} className="text-sm text-blue-50/80 transition hover:text-[#FFD166]">{t(item.label)}</a>
                   </li>
                 ))}
+                <li><Link href="/immigration-services" className="text-sm text-blue-50/80 transition hover:text-[#FFD166]">{t("Immigration Services")}</Link></li>
+                <li><Link href="/login" className="text-sm text-blue-50/80 transition hover:text-[#FFD166]">{t("Client login")}</Link></li>
                 <li><a href="/book" className="text-sm text-blue-50/80 transition hover:text-[#FFD166]">{t("Book a Tax Appointment")}</a></li>
               </ul>
             </div>
@@ -164,7 +178,6 @@ export default function ContactFooter() {
                     </a>
                   </li>
                 ))}
-                <li><a href="mailto:services@speakwithjovany.com?subject=Privacy%20or%20service%20request" className="transition hover:text-[#FFD166]">{t("Privacy, corrections, complaints and refunds")}</a></li>
               </ul>
             </div>
           </div>

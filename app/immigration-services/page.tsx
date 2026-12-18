@@ -1,10 +1,10 @@
 import Navbar from "@/components/Navbar";
 import ContactFooter from "@/components/ContactFooter";
-import ImmigrationPreview from "@/components/ImmigrationPreview";
-import { privatePageMetadata } from "@/lib/seo";
+import ImmigrationServices from "@/components/ImmigrationServices";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = { ...privatePageMetadata, title: "Immigration Services Preview | JGE" };
+export const metadata = pageMetadata("Immigration Services", "Administrative immigration form preparation services with Jovany G. Estinvil.", "/immigration-services");
 
 export default function ImmigrationPage() {
-  return <><Navbar /><ImmigrationPreview /><ContactFooter /></>;
+  return <><Navbar /><ImmigrationServices /><ContactFooter /></>;
 }
