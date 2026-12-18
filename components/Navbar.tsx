@@ -69,10 +69,6 @@ export default function Navbar() {
   const searchInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    if (openPanel === "search") searchInputRef.current?.focus();
-  }, [openPanel]);
-
-  useEffect(() => {
     if (!openPanel && !mobileOpen) return;
 
     const closeOnOutsideClick = (event: PointerEvent) => {
@@ -95,6 +91,7 @@ export default function Navbar() {
   const togglePanel = (panel: Exclude<OpenPanel, null>) => {
     setOpenPanel((current) => (current === panel ? null : panel));
     setMobileOpen(false);
+    if (panel === "search") window.setTimeout(() => searchInputRef.current?.focus(), 0);
   };
 
   const chooseLanguage = (code: Language) => {
@@ -164,15 +161,26 @@ export default function Navbar() {
           <span aria-hidden="true" className="hidden h-6 w-px bg-slate-200 xl:block" />
 
           <div className="hidden shrink-0 items-center gap-2 xl:flex 2xl:gap-4">
-            <button
-              type="button"
-              onClick={() => togglePanel("search")}
-              aria-expanded={openPanel === "search"}
-              className="inline-flex items-center gap-2 rounded-full px-3.5 py-2.5 text-[13px] font-semibold text-slate-600 transition duration-200 hover:bg-[#F1F5FB] hover:text-[#101B35] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#145DFF]"
-            >
-              <Search size={16} aria-hidden="true" />
-              {t("Search")}
-            </button>
+            <div role="search" className="flex h-10 w-32 items-center gap-2 rounded-full border border-slate-200 bg-[#F4F7FC] px-3 transition focus-within:border-[#145DFF]/50 focus-within:ring-2 focus-within:ring-[#145DFF]/10 2xl:w-44">
+              <Search size={16} className="shrink-0 text-[#145DFF]" aria-hidden="true" />
+              <input
+                type="search"
+                aria-label={t("Search services or pages")}
+                aria-controls={openPanel === "search" ? "navbar-search-results" : undefined}
+                value={query}
+                onFocus={() => { setOpenPanel("search"); setMobileOpen(false); }}
+                onChange={(event) => { setQuery(event.target.value); setOpenPanel("search"); }}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter" && query.trim() && results[0]) {
+                    event.preventDefault();
+                    window.location.href = results[0].href;
+                    selectNavItem();
+                  }
+                }}
+                placeholder={t("Search")}
+                className="min-w-0 flex-1 bg-transparent text-[13px] font-medium text-[#101B35] outline-none placeholder:text-slate-500"
+              />
+            </div>
             <button
               type="button"
               onClick={() => togglePanel("language")}
@@ -230,10 +238,10 @@ export default function Navbar() {
           <div className="absolute left-0 right-0 top-[calc(100%+0.6rem)] z-50 w-full overflow-hidden rounded-[1.35rem] border border-slate-200/80 bg-white p-3 shadow-[0_24px_70px_rgba(16,27,53,0.2)] sm:left-1/2 sm:right-auto sm:top-[calc(100%+0.75rem)] sm:w-[min(23rem,calc(100vw-2.5rem))] sm:-translate-x-1/2 sm:p-4">
             {openPanel === "search" && (
               <div>
-                <label htmlFor="navbar-search" className="mb-2 block text-xs font-bold uppercase tracking-[0.14em] text-slate-500">
+                <label htmlFor="navbar-search" className="mb-2 block text-xs font-bold uppercase tracking-[0.14em] text-slate-500 xl:hidden">
                   {t("Search JGE")}
                 </label>
-                <div className="flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 focus-within:border-[#145DFF] focus-within:ring-2 focus-within:ring-[#145DFF]/15">
+                <div className="flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 focus-within:border-[#145DFF] focus-within:ring-2 focus-within:ring-[#145DFF]/15 xl:hidden">
                   <Search size={16} className="text-slate-400" aria-hidden="true" />
                   <input
                     id="navbar-search"
@@ -253,7 +261,7 @@ export default function Navbar() {
                   />
                   <kbd className="rounded-md border border-slate-200 bg-white px-1.5 py-0.5 text-[10px] font-semibold text-slate-400">ESC</kbd>
                 </div>
-                <div className="mt-3 max-h-72 space-y-1 overflow-y-auto">
+                <div id="navbar-search-results" className="mt-3 max-h-72 space-y-1 overflow-y-auto" aria-live="polite">
                   {!searchTerms.length ? (
                     <p className="px-3 py-3 text-sm text-slate-500">{t("Type a service, page, or topic to search.")}</p>
                   ) : results.length ? results.map((item) => (
