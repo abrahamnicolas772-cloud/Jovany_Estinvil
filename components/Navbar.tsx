@@ -120,7 +120,7 @@ export default function Navbar() {
                   ? "bg-[#101B35] text-white"
                   : "text-[#101B35] hover:bg-slate-100"
               }`
-          : `rounded-full px-1.5 py-2.5 text-[12px] font-semibold transition duration-200 ${
+          : `whitespace-nowrap rounded-full px-2 py-2.5 text-[12px] font-semibold transition duration-200 2xl:px-3 2xl:text-[13px] ${
                 active === item.label
                   ? "bg-[#101B35] text-white shadow-[0_4px_12px_rgba(16,27,53,0.16)]"
                   : "text-slate-600 hover:bg-[#F1F5FB] hover:text-[#101B35]"
@@ -144,7 +144,7 @@ export default function Navbar() {
       }}
     >
       <div className="relative mx-auto w-full max-w-[1600px]">
-        <div className="flex min-h-[54px] w-full items-center justify-between gap-1 rounded-full border border-white/80 bg-white/95 px-2.5 py-1.5 shadow-[0_10px_32px_rgba(16,27,53,0.12)] backdrop-blur-xl sm:min-h-[60px] sm:gap-1.5 sm:px-3 xl:min-h-[68px] xl:px-6">
+        <div className="flex min-h-[54px] w-full items-center justify-between gap-1 rounded-full border border-white/80 bg-white/95 px-2.5 py-1.5 shadow-[0_10px_32px_rgba(16,27,53,0.12)] backdrop-blur-xl sm:min-h-[60px] sm:gap-2 sm:px-3 xl:min-h-[72px] xl:gap-3 xl:px-5 2xl:gap-6 2xl:px-7">
           <Link
             href="/"
             onClick={selectNavItem}
@@ -157,13 +157,13 @@ export default function Navbar() {
             <span className="text-sm font-light text-slate-300 sm:text-base" aria-hidden="true">|</span>
           </Link>
 
-          <nav aria-label={t("Main navigation")} className="hidden items-center gap-0.5 xl:flex">
+          <nav aria-label={t("Main navigation")} className="hidden min-w-0 flex-1 items-center justify-evenly gap-1 xl:flex 2xl:gap-3">
             {navLinks()}
           </nav>
 
           <span aria-hidden="true" className="hidden h-6 w-px bg-slate-200 xl:block" />
 
-          <div className="hidden shrink-0 items-center gap-2 xl:flex">
+          <div className="hidden shrink-0 items-center gap-2 xl:flex 2xl:gap-4">
             <button
               type="button"
               onClick={() => togglePanel("search")}

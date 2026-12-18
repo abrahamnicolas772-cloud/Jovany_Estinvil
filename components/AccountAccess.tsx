@@ -118,7 +118,7 @@ export default function AccountAccess({ mode }: { mode: "login" | "signup" }) {
           />
           <div className="min-w-0 lg:flex lg:flex-col lg:justify-center lg:px-2 lg:py-1">
           <header className="mb-5 text-left sm:mb-7 lg:mb-4">
-            <h1 className="mt-4 font-heading text-[1.7rem] font-semibold tracking-[-0.045em] text-[#252631] sm:mt-6 lg:mt-0">{t(isSignup ? "Create your client account" : "Login to your account")}</h1>
+            <h1 className="mt-4 font-heading text-[1.7rem] font-extrabold tracking-[-0.045em] text-[#101B35] sm:mt-6 lg:mt-0">{t(isSignup ? "Create your client account" : "Login to your account")}</h1>
             {isSignup && <p className="mt-1 text-sm text-slate-500 lg:hidden">{t("Create an account to manage your client access.")}</p>}
           </header>
 

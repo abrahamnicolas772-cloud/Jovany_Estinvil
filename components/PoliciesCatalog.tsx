@@ -24,14 +24,15 @@ export default function PoliciesCatalog({ version, topics }: { version?: string;
   const copy = policyPageCopy[language];
   const toggle = (id: string) => setOpen((previous) => previous.includes(id) ? previous.filter((item) => item !== id) : [...previous, id]);
   const revealTopic = (id: string, category: string) => setOpen((previous) => [...new Set([...previous, category, id])]);
-  return <main className="bg-[#F7F9FC] px-4 pb-20 pt-32 sm:px-8 sm:pt-36">
+  return <main className="relative isolate overflow-hidden border-t-2 border-[#145DFF] bg-[#F7F9FC] px-4 pb-20 pt-32 sm:px-8 sm:pt-36">
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_50%_0%,rgba(20,93,255,0.12),transparent_48%)]" />
     <div className="mx-auto max-w-4xl">
       <header className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-9">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#145DFF]">JGE / LIMBIZ™</p>
           <label className="inline-flex items-center gap-2 rounded-full border border-slate-200 px-3 py-2 text-sm font-semibold text-[#101B35]"><Globe2 size={17} aria-hidden="true" /><span className="sr-only">Language</span><select value={language} onChange={(event) => setLanguage(event.target.value as Language)} className="bg-transparent outline-none">{(["en", "ht", "fr", "es"] as const).map((code) => <option key={code} value={code}>{code.toUpperCase()}</option>)}</select></label>
         </div>
-        <h1 className="mt-5 font-heading text-4xl font-semibold tracking-tight text-[#101B35] sm:text-5xl">{copy.title}</h1>
+        <h1 className="mt-5 font-heading text-4xl font-extrabold tracking-[-0.045em] text-[#145DFF] sm:text-5xl">{copy.title}</h1>
         <p className="mt-3 text-sm text-slate-600">{copy.version} {version ?? policyVersion}</p>
       </header>
       <nav aria-label={copy.contents} className="my-6 rounded-2xl border border-slate-200 bg-white p-5">
