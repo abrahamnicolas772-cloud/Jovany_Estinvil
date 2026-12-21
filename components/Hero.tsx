@@ -13,7 +13,9 @@ const fade = (delay = 0) => ({
 });
 
 export default function Hero() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const immigrationLead = { en: "Fill out your", ht: "Ranpli", fr: "Remplissez vos", es: "Completa tus" }[language];
+  const immigrationEnd = { en: "immigration forms.", ht: "fòm imigrasyon ou yo.", fr: "formulaires d’immigration.", es: "formularios de inmigración." }[language];
   return (
     <section id="home" className="relative -mt-24 overflow-hidden bg-white pt-32 pb-10 sm:pt-36 sm:pb-14 lg:pt-28 lg:pb-0">
       
@@ -37,8 +39,8 @@ export default function Hero() {
               className="mx-auto max-w-full font-heading text-[2.15rem] font-extrabold leading-[1.12] tracking-[-0.045em] text-[#101B35] sm:text-[2.7rem] lg:text-[clamp(1.85rem,3vw,3.1rem)]"
             >
               <span className="block">{t("Prepare your taxes.")}</span>
-              <span className="block w-fit rounded-lg bg-gradient-to-r from-[#145DFF] to-[#3278FF] px-2.5 py-1 text-[0.85em] uppercase text-white shadow-[0_4px_12px_rgba(16,27,53,0.28)]">{t("Build your business.")}</span>
-              <span className="block">{t("Fill out your immigration forms.") === "Fill out your immigration forms." ? <><span className="text-[1.65em]">Fill out your</span>{" "}<span className="whitespace-nowrap">immigration forms.</span></> : t("Fill out your immigration forms.")}</span>
+              <span className="block"><span className="inline-block max-w-full rounded-lg bg-gradient-to-r from-[#145DFF] to-[#3278FF] px-2.5 py-1 text-[0.85em] uppercase text-white shadow-[0_4px_12px_rgba(16,27,53,0.28)]">{t("Build your business.")}</span></span>
+              <span className="block"><span className="text-[1.35em]">{immigrationLead}</span>{" "}<span>{immigrationEnd}</span></span>
             </motion.h1>
             <motion.div {...fade(0.15)} className="mt-3 text-center text-[#101B35] lg:mt-4 lg:text-left">
               <div className="mb-4 hidden h-0.5 w-20 bg-white lg:block" />
