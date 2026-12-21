@@ -13,7 +13,6 @@ import { useLanguage } from "@/lib/i18n";
 import LimbizText from "@/components/LimbizText";
 
 const socials = [
-  { label: "LinkedIn", href: site.socials.linkedin, brand: "linkedin" },
   { label: "Facebook", href: site.socials.facebook, brand: "facebook" },
   { label: "Instagram", href: site.socials.instagram, brand: "instagram" },
   { label: "TikTok", href: site.socials.tiktok, brand: "tiktok" },
@@ -41,7 +40,7 @@ const policies = [
 ];
 
 export default function ContactFooter() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const phoneLink = `tel:+${site.whatsapp}`;
   const whatsappLink = `https://wa.me/${site.whatsapp}`;
   const [contactNotice, setContactNotice] = useState("");
@@ -133,11 +132,19 @@ export default function ContactFooter() {
         </div>
       </section>
 
-      <footer className="bg-[#0B1730] px-5 pb-6 pt-12 text-white sm:px-8 sm:pt-14">
-        <div className="mx-auto max-w-[1240px]">
-          <div className="grid gap-9 border-b border-white/10 pb-9 sm:grid-cols-2 lg:grid-cols-[1.25fr_0.8fr_1fr_1.15fr] lg:gap-8">
+      <footer className="relative isolate w-full overflow-hidden bg-[#0B1730] p-3 text-white sm:p-4">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#59A6FF] to-transparent" />
+        <div className="relative mx-auto w-full max-w-[1240px] px-5 py-7 sm:px-8 sm:py-9 lg:px-12">
+          <p lang="en" className="mb-8 w-full border-b border-white/10 px-4 pb-5 text-center text-xs font-medium leading-6 tracking-wide text-blue-50/85 sm:px-8">
+            I AM NOT AN ATTORNEY LICENSED TO PRACTICE LAW AND MAY NOT GIVE LEGAL ADVICE OR ACCEPT FEES FOR LEGAL ADVICE.
+            <span className="block text-[clamp(0.85rem,1.45vw,1.4rem)] font-semibold">I AM NOT ACCREDITED TO REPRESENT YOU IN IMMIGRATION MATTERS</span>
+            {language === "ht" && <span lang="ht" className="mt-2 block">MWEN PA YON AVOKA KI GEN LISANS POU PRATIKE LALWA, EPI MWEN PA GEN DWA BAY KONSÈY LEGAL NI RESEVWA LAJAN POU KONSÈY LEGAL. MWEN PA AKREDITE POU REPREZANTE OU NAN ZAFÈ IMIGRASYON.</span>}
+            {language === "fr" && <span lang="fr" className="mt-2 block">JE NE SUIS PAS AVOCAT TITULAIRE D’UNE LICENCE POUR EXERCER LE DROIT ET JE NE PEUX NI DONNER DE CONSEILS JURIDIQUES NI EN PERCEVOIR DES HONORAIRES. JE NE SUIS PAS ACCRÉDITÉ POUR VOUS REPRÉSENTER EN MATIÈRE D’IMMIGRATION.</span>}
+            {language === "es" && <span lang="es" className="mt-2 block">NO SOY ABOGADO CON LICENCIA PARA EJERCER LA ABOGACÍA Y NO PUEDO BRINDAR ASESORAMIENTO LEGAL NI COBRAR HONORARIOS POR ÉL. NO ESTOY ACREDITADO PARA REPRESENTARLE EN ASUNTOS DE INMIGRACIÓN.</span>}
+          </p>
+          <div className="grid gap-8 border-b border-white/10 pb-8 sm:grid-cols-2 lg:grid-cols-[1.25fr_0.8fr_1fr_1.15fr] lg:gap-10">
             <div>
-              <Link href="/" className="inline-flex items-center gap-2 text-2xl font-black tracking-tight text-white">
+              <Link href="/" className="inline-flex items-center gap-2 rounded-xl border border-blue-400/20 bg-blue-400/10 px-3 py-1.5 text-2xl font-black tracking-tight text-white shadow-[0_0_20px_rgba(20,93,255,0.16)]">
                 JGE<span className="text-[#FFD166]">.</span>
               </Link>
               <p className="mt-4 text-sm font-bold text-white">{site.name}</p>
@@ -182,8 +189,11 @@ export default function ContactFooter() {
             </div>
           </div>
 
-          <div className="flex flex-col items-center justify-between gap-4 pt-5 sm:flex-row">
+          <div className="flex flex-col items-center justify-between gap-4 pt-6 sm:flex-row">
             <div className="flex items-center gap-2.5" aria-label={t("Social profiles")}>
+              <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="grid size-9 place-items-center rounded-full border border-white/10 bg-white/5 text-white/90 transition hover:text-[#FFD166]">
+                <SocialBrandMark brand="linkedin" />
+              </a>
               {socials.map(({ label, href, brand }) => {
                 const isConfigured = !href.includes("[PLACEHOLDER]");
                 const className = "grid size-9 place-items-center rounded-full border border-white/10 bg-white/5 text-white/90 transition hover:border-[#FFD166]/50 hover:bg-white/10 hover:text-[#FFD166]";

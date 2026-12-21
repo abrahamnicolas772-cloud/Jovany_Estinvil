@@ -13,7 +13,7 @@ const trustPoints = [
 export default function TrustBar() {
   const { t } = useLanguage();
   return (
-    <section aria-label={t("Tax services and appointment options")} className="w-full overflow-hidden border-t-2 border-[#145DFF] bg-white py-5 sm:py-6">
+    <section aria-label={t("Tax services and appointment options")} className="relative z-20 -mt-20 w-full overflow-hidden border-t-2 border-[#145DFF] bg-white py-5 sm:-mt-24 sm:py-6">
       <div className="mb-4 text-center text-[9px] font-extrabold uppercase tracking-[0.22em] text-slate-400 sm:text-[10px]">
         {t("Tax support for your next step")}
       </div>

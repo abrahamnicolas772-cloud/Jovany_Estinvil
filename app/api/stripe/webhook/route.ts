@@ -22,7 +22,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Invalid webhook signature." }, { status: 400 });
   }
 
-  let event: { type?: string; data?: { object?: { id?: string; payment_status?: string; payment_intent?: string; metadata?: { intake_id?: string } } } };
+  let event: { type?: string; data?: { object?: { id?: string; payment_status?: string; payment_intent?: string; metadata?: { intake_id?: string; immigration_id?: string } } } };
   try {
     const parsed = JSON.parse(payload) as unknown;
     if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return NextResponse.json({ error: "Invalid event." }, { status: 400 });
@@ -33,6 +33,11 @@ export async function POST(request: Request) {
   }
 
   const session = event.data.object;
+  if (session.metadata?.immigration_id && session.id) {
+    const { error } = await createAdminClient().from("immigration_requests").update({ status: "paid", paid_at: new Date().toISOString() })
+      .eq("id", session.metadata.immigration_id).eq("stripe_session_id", session.id).eq("status", "awaiting_payment");
+    return NextResponse.json(error ? { error: "Could not record payment." } : { received: true }, { status: error ? 500 : 200 });
+  }
   const intakeId = session.metadata?.intake_id;
   if (!intakeId || !session.id) return NextResponse.json({ error: "Missing checkout reference." }, { status: 400 });
   const admin = createAdminClient();

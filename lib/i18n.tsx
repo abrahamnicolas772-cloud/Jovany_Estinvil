@@ -670,6 +670,11 @@ Object.assign(translations.ht, extraTranslations.ht);
 Object.assign(translations.fr, extraTranslations.fr);
 Object.assign(translations.es, extraTranslations.es);
 Object.assign(translations.ht, {
+  "Your written information": "Enfòmasyon ou ekri yo",
+  "Your information was received.": "Nou resevwa enfòmasyon ou yo.",
+  "Type your full name to acknowledge": "Ekri non konplè ou pou konfime",
+  "Continue to payment": "Kontinye pou peman",
+  "I understand JGE provides administrative form preparation only and cannot give legal advice or represent me.": "Mwen konprann JGE sèlman ede prepare fòm administrativman epi li pa ka bay konsèy legal ni reprezante mwen.",
   "Client feedback coming soon.": "N ap gen kòmantè kliyan an talè.",
   "Share your experience": "Pataje eksperyans ou",
   "Administrative form preparation based on information you provide. JGE does not offer legal advice or immigration representation.": "Nou ede ranpli fòm yo ak enfòmasyon ou bay. JGE pa bay konsèy legal ni reprezantasyon nan dosye imigrasyon.",
@@ -715,6 +720,11 @@ Object.assign(translations.ht, {
   "Update password":"Mete modpas la ajou",
 });
 Object.assign(translations.fr, {
+  "Your written information": "Vos renseignements écrits",
+  "Your information was received.": "Vos renseignements ont été reçus.",
+  "Type your full name to acknowledge": "Saisissez votre nom complet pour confirmer",
+  "Continue to payment": "Continuer vers le paiement",
+  "I understand JGE provides administrative form preparation only and cannot give legal advice or represent me.": "Je comprends que JGE fournit uniquement une aide administrative et ne peut pas me conseiller juridiquement ni me représenter.",
   "Client feedback coming soon.": "Le témoignage du client sera bientôt disponible.",
   "Share your experience": "Partagez votre expérience",
   "Administrative form preparation based on information you provide. JGE does not offer legal advice or immigration representation.": "Préparation administrative des formulaires à partir de vos informations. JGE ne fournit pas de conseils juridiques ni de représentation en immigration.",
@@ -760,6 +770,11 @@ Object.assign(translations.fr, {
   "Update password":"Mettre à jour le mot de passe",
 });
 Object.assign(translations.es, {
+  "Your written information": "Su información por escrito",
+  "Your information was received.": "Recibimos su información.",
+  "Type your full name to acknowledge": "Escriba su nombre completo para confirmar",
+  "Continue to payment": "Continuar al pago",
+  "I understand JGE provides administrative form preparation only and cannot give legal advice or represent me.": "Entiendo que JGE solo ofrece preparación administrativa de formularios y no puede dar asesoramiento legal ni representarme.",
   "Client feedback coming soon.": "El testimonio del cliente estará disponible pronto.",
   "Share your experience": "Comparte tu experiencia",
   "Administrative form preparation based on information you provide. JGE does not offer legal advice or immigration representation.": "Preparación administrativa de formularios con la información que usted proporciona. JGE no ofrece asesoramiento legal ni representación migratoria.",
@@ -958,6 +973,10 @@ Object.assign(translations.es, {
   "Sign Up": "Crear cuenta",
   "Unable to sign out. Please try again.": "No se pudo cerrar sesión. Inténtalo de nuevo.",
 });
+
+Object.assign(translations.ht, { "& Founder of LIMBIZ™": "& Fondatè LIMBIZ™" });
+Object.assign(translations.fr, { "& Founder of LIMBIZ™": "& Fondateur de LIMBIZ™" });
+Object.assign(translations.es, { "& Founder of LIMBIZ™": "& Fundador de LIMBIZ™" });
 
 type LanguageContextValue = {
   language: Language;
