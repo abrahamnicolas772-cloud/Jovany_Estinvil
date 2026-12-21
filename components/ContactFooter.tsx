@@ -191,7 +191,7 @@ export default function ContactFooter() {
 
           <div className="flex flex-col items-center justify-between gap-4 pt-6 sm:flex-row">
             <div className="flex items-center gap-2.5" aria-label={t("Social profiles")}>
-              <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="grid size-9 place-items-center rounded-full border border-white/10 bg-white/5 text-white/90 transition hover:text-[#FFD166]">
+              <a href={site.socials.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="grid size-9 place-items-center rounded-full border border-white/10 bg-white/5 text-white/90 transition hover:text-[#FFD166]">
                 <SocialBrandMark brand="linkedin" />
               </a>
               {socials.map(({ label, href, brand }) => {

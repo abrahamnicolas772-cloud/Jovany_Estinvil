@@ -7,7 +7,7 @@ export const site = {
   phone: "+1 (689) 201-9779",
   whatsapp: "16892019779",
   socials: {
-    linkedin: "[PLACEHOLDER]",
+    linkedin: "https://www.linkedin.com/in/jovany-g-estinvil-9447b0424",
     instagram: "https://www.instagram.com/jovann.g.e/",
     facebook: "https://www.facebook.com/share/1DnYZ6xPuo/?mibextid=wwXIfr",
     tiktok: "https://www.tiktok.com/@jovann.g.e",
