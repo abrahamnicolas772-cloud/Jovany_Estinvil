@@ -36,7 +36,7 @@ export default function Hero() {
           <div className="order-1 z-20 min-w-0 text-center lg:-translate-x-4 lg:-translate-y-24 lg:text-left">
             <motion.h1
               {...fade(0.05)}
-              className="mx-auto max-w-full font-heading text-[2.15rem] font-extrabold leading-[1.12] tracking-[-0.045em] text-[#101B35] sm:text-[2.7rem] lg:text-[clamp(1.85rem,3vw,3.1rem)]"
+              className="mx-auto max-w-full font-heading text-[1.9rem] font-extrabold leading-[1.12] tracking-[-0.045em] text-[#101B35] sm:text-[2.4rem] lg:text-[clamp(1.65rem,2.7vw,2.8rem)]"
             >
               <span className="block">{t("Prepare your taxes.")}</span>
               <span className="block"><span className="inline-block max-w-full rounded-lg bg-gradient-to-r from-[#145DFF] to-[#3278FF] px-2.5 py-1 text-[0.85em] uppercase text-white shadow-[0_4px_12px_rgba(16,27,53,0.28)]">{t("Build your business.")}</span></span>
@@ -66,7 +66,7 @@ export default function Hero() {
               transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
               src={site.portrait}
               alt={site.name}
-              className="portrait-mask relative z-10 h-auto w-[128%] max-w-[27rem] object-contain sm:w-[108%] sm:max-w-[31rem] lg:w-[158%] lg:max-w-none lg:-translate-x-20 lg:translate-y-3"
+              className="portrait-mask relative z-10 h-auto w-[128%] max-w-[27rem] object-contain sm:w-[108%] sm:max-w-[31rem] lg:w-[158%] lg:max-w-none lg:-translate-x-[5.25rem] lg:translate-y-3"
             />
           </div>
 

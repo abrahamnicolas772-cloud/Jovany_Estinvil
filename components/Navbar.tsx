@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
+import { CartIcon } from "@/components/ShopCart";
 import NavbarAvatar from "@/components/NavbarAvatar";
 import { usePathname } from "next/navigation";
 import {
@@ -22,6 +23,7 @@ const navigation = [
   { label: "Immigration Services", href: "/immigration-services" },
   { label: "About", href: "/#about" },
   { label: "Contact", href: "/contact" },
+  { label: "Shop", href: "/shop" },
 ];
 
 const languages: { code: Language; label: string }[] = [
@@ -39,6 +41,8 @@ const searchItems = [
   { label: "Business Tax Return", href: "/tax-preparation#business-tax-return", keywords: "company corporation llc business taxes quote" },
   { label: "Business Development", href: "/business-development", keywords: "LIMBIZ consulting formation credit funding structure" },
   { label: "About", href: "/#about", keywords: "Jovany founder LIMBIZ" },
+  { label: "Shop", href: "/shop", keywords: "services shop store" },
+  { label: "Cart", href: "/cart", keywords: "basket shopping cart" },
   { label: "Policies", href: "/policies", keywords: "terms privacy cancellation conditions" },
   { label: "Immigration Services", href: "/immigration-services", keywords: "I-130 I-485 N-400 preview" },
   { label: "Client Testimonials", href: "/#testimonials", keywords: "reviews feedback client stories" },
@@ -117,7 +121,7 @@ export default function Navbar() {
                   ? "bg-[#101B35] text-white"
                   : "text-[#101B35] hover:bg-slate-100"
               }`
-          : `whitespace-nowrap rounded-full px-2 py-2.5 text-[12px] font-semibold transition duration-200 2xl:px-3 2xl:text-[13px] ${
+          : `whitespace-nowrap rounded-full px-1.5 py-2.5 text-[11px] font-semibold transition duration-200 2xl:px-3 2xl:text-[13px] ${
                 active === item.label
                   ? "bg-[#101B35] text-white shadow-[0_4px_12px_rgba(16,27,53,0.16)]"
                   : "text-slate-600 hover:bg-[#F1F5FB] hover:text-[#101B35]"
@@ -141,7 +145,7 @@ export default function Navbar() {
       }}
     >
       <div className="relative mx-auto w-full max-w-[1600px]">
-        <div className="flex min-h-[54px] w-full items-center justify-between gap-1 rounded-full border border-white/80 bg-white/95 px-2.5 py-1.5 shadow-[0_10px_32px_rgba(16,27,53,0.12)] backdrop-blur-xl sm:min-h-[60px] sm:gap-2 sm:px-3 xl:min-h-[72px] xl:gap-3 xl:px-5 2xl:gap-6 2xl:px-7">
+        <div className="flex min-h-[54px] w-full items-center justify-between gap-0.5 rounded-full border border-white/80 bg-white/95 px-2.5 py-1.5 shadow-[0_10px_32px_rgba(16,27,53,0.12)] backdrop-blur-xl sm:min-h-[60px] sm:gap-2 sm:px-3 xl:min-h-[72px] xl:gap-2 xl:px-3 2xl:gap-4 2xl:px-7">
           <Link
             href="/"
             onClick={selectNavItem}
@@ -154,14 +158,14 @@ export default function Navbar() {
             <span className="text-sm font-light text-slate-300 sm:text-base" aria-hidden="true">|</span>
           </Link>
 
-          <nav aria-label={t("Main navigation")} className="hidden min-w-0 flex-1 items-center justify-evenly gap-1 xl:flex 2xl:gap-3">
+          <nav aria-label={t("Main navigation")} className="hidden min-w-0 flex-1 items-center justify-between gap-0 xl:flex 2xl:gap-2">
             {navLinks()}
           </nav>
 
           {language !== "en" && <span aria-hidden="true" className="hidden h-6 w-px bg-slate-200 xl:block" />}
 
-          <div className="hidden shrink-0 items-center gap-2 xl:flex 2xl:gap-4">
-            <div role="search" className="relative ml-3 flex h-9 w-24 items-center rounded-full border border-[#E0E6EF] bg-[#F8FAFD] shadow-[inset_0_1px_2px_rgba(16,27,53,0.025)] transition duration-200 hover:border-[#BCCCE2] focus-within:border-[#145DFF]/60 focus-within:ring-2 focus-within:ring-[#145DFF]/10 2xl:ml-4 2xl:w-28">
+          <div className="hidden shrink-0 items-center gap-1 xl:flex 2xl:gap-3">
+            <div role="search" className="relative ml-1 flex h-9 w-20 items-center rounded-full border border-[#E0E6EF] bg-[#F8FAFD] shadow-[inset_0_1px_2px_rgba(16,27,53,0.025)] transition duration-200 hover:border-[#BCCCE2] focus-within:border-[#145DFF]/60 focus-within:ring-2 focus-within:ring-[#145DFF]/10 2xl:ml-4 2xl:w-28">
               <Search size={14} strokeWidth={1.8} className="pointer-events-none absolute left-2.5 text-[#60718D]" aria-hidden="true" />
               <input
                 type="search"
@@ -193,11 +197,12 @@ export default function Navbar() {
               <ChevronDown size={13} aria-hidden="true" />
             </button>
             <span aria-hidden="true" className="mx-1 h-6 w-px bg-slate-200" />
+            <CartIcon onNavigate={selectNavItem} />
             <NavbarAvatar onNavigate={selectNavItem} />
             <span aria-hidden="true" className="mx-1 h-6 w-px bg-slate-200" />
             <a
               href="/book"
-                className="group ml-2 inline-flex min-h-12 items-center gap-3 rounded-full border border-[#243759] bg-gradient-to-b from-[#172744] to-[#101B35] py-1.5 pl-5 pr-1.5 text-[13px] font-bold text-white shadow-[0_7px_18px_rgba(16,27,53,0.2)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(16,27,53,0.26)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#145DFF] focus-visible:ring-offset-2"
+                className="group ml-1 inline-flex min-h-12 items-center gap-3 rounded-full border border-[#243759] bg-gradient-to-b from-[#172744] to-[#101B35] py-1.5 pl-5 pr-1.5 text-[13px] font-bold text-white shadow-[0_7px_18px_rgba(16,27,53,0.2)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(16,27,53,0.26)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#145DFF] focus-visible:ring-offset-2"
             >
               {t("Book an Appointment")}
               <span className="grid size-9 place-items-center rounded-full bg-gradient-to-br from-[#FFE39A] to-[#FFD166] text-[#101B35] shadow-inner transition-transform group-hover:translate-x-0.5">

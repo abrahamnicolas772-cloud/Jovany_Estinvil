@@ -108,9 +108,9 @@ export default function ServicesPricing() {
               <article
                 key={service.name}
                 id={serviceId}
-                className={`group relative flex h-full flex-col rounded-3xl border border-white/90 bg-white p-2 shadow-[0_12px_30px_rgba(16,27,53,0.08)] ring-1 ring-slate-200/80 transition duration-300 hover:shadow-[0_18px_40px_rgba(16,27,53,0.12)] sm:rounded-[2rem] sm:p-3 ${index === 2 ? "sm:col-span-2 lg:col-span-1" : ""}`}
+                className={`group relative flex h-full flex-col lg:row-span-2 lg:grid lg:grid-rows-subgrid rounded-3xl border border-white/90 bg-white p-2 shadow-[0_12px_30px_rgba(16,27,53,0.08)] ring-1 ring-slate-200/80 transition duration-300 hover:shadow-[0_18px_40px_rgba(16,27,53,0.12)] sm:rounded-[2rem] sm:p-3 ${index === 2 ? "sm:col-span-2 lg:col-span-1" : ""}`}
               >
-                <div className={`rounded-[1.35rem] px-4 pb-4 pt-3.5 sm:rounded-[1.45rem] sm:px-6 sm:pb-6 sm:pt-4 ${index === 1 ? "bg-gradient-to-br from-[#DCEBFF] to-[#C7DCFA]" : "bg-[#F0F1F3]"}`}>
+                <div className={`flex flex-col rounded-[1.35rem] px-4 pb-4 pt-3.5 sm:rounded-[1.45rem] sm:px-6 sm:pb-6 sm:pt-4 ${index === 1 ? "bg-gradient-to-br from-[#DCEBFF] to-[#C7DCFA]" : "bg-[#F0F1F3]"}`}>
                   <div className="flex items-center justify-between gap-3">
                     <span className="rounded-full border border-white/80 bg-white/90 px-3 py-1 text-[9px] font-extrabold uppercase tracking-[0.13em] text-[#25324A]">
                       {t(index === 0 ? "Personal" : index === 1 ? "Independent" : "Business")}
@@ -121,11 +121,11 @@ export default function ServicesPricing() {
                   </div>
                   <h3 className="mt-4 min-h-12 text-xl font-extrabold leading-tight tracking-[-0.035em] text-[#101B35]">{t(service.name)}</h3>
                   <p className="mt-3 min-h-8 text-base font-extrabold tracking-tight text-[#101B35]">{t(service.price)}</p>
-                  <p className="mt-2 min-h-10 text-xs leading-5 text-slate-600">{t(service.description)}{service.value === "business-tax-return" && <span className="mt-1 block font-semibold text-amber-700">{t("Separate corporation tax return preparation is currently unavailable.")}</span>}</p>
+                  <p className="mb-4 mt-2 min-h-10 text-xs leading-5 text-slate-600">{t(service.description)}</p>
                   <a
                     href={`/book?service=${service.value}`}
                     aria-label={`${t(service.action)}: ${t(service.name)}`}
-                    className="mt-4 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-[#101B35] px-5 py-2.5 text-sm font-bold text-white shadow-[0_3px_0_rgba(16,27,53,0.18)] transition hover:bg-[#145DFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#145DFF] focus-visible:ring-offset-2"
+                    className="mt-auto inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-[#101B35] px-5 py-2.5 text-sm font-bold text-white shadow-[0_3px_0_rgba(16,27,53,0.18)] transition hover:bg-[#145DFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#145DFF] focus-visible:ring-offset-2"
                   >
                     {t(service.action)}<ArrowRight size={15} aria-hidden="true" />
                   </a>
@@ -215,6 +215,7 @@ export default function ServicesPricing() {
           </div>
         </div>
 
+        <p role="note" className="mx-auto mt-6 max-w-3xl rounded-2xl border border-amber-200 bg-amber-50 px-5 py-3 text-center text-sm font-semibold text-amber-900">{t("Separate corporation tax return preparation is currently unavailable.")}</p>
         <p className="mx-auto mt-7 max-w-3xl border-t border-slate-200 pt-4 text-center text-xs leading-5 text-slate-500">
           {t("Contact us for an exact fee before work begins. Listed services cover federal tax preparation; state returns and other services may be priced separately.")}
         </p>
