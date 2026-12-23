@@ -81,8 +81,8 @@ export function CartContents() {
     const item = shopItems.find(entry => entry.id === id);
     if (!item) return null;
     return <article key={id} className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5">
-      <div><h2 className="font-bold text-[#101B35]">{t(item.name)}</h2><p className="text-sm text-slate-600">{isBook(item) ? t(item.edition) + " · " + t(item.format) + " · " + item.price : t(item.price)}</p></div>
-      <div className="flex items-center gap-3">{isBook(item) ? <a href={item.href} target="_blank" rel="noopener noreferrer" className="rounded-full bg-[#101B35] px-4 py-2 text-sm font-bold text-white">{t("Visit LIMBIZ Books")} ↗</a> : <Link href={item.href} className="rounded-full bg-[#101B35] px-4 py-2 text-sm font-bold text-white">{t("Continue")}</Link>}
+      <div><h2 className="font-bold text-[#101B35]">{t(item.name)}</h2><p className="text-sm text-slate-600">{t(item.edition)} · {t(item.format)} · {item.price}</p></div>
+      <div className="flex items-center gap-3"><a href={item.href} target="_blank" rel="noopener noreferrer" className="rounded-full bg-[#101B35] px-4 py-2 text-sm font-bold text-white">{t("Visit LIMBIZ Books")} ↗</a>
       <button type="button" aria-label={t("Remove") + " " + t(item.name)} onClick={() => save(ids.filter(value => value !== id))} className="grid size-9 place-items-center rounded-full border border-slate-200 text-slate-600"><Trash2 size={16} /></button></div>
     </article>;
   })}<Link href="/shop" className="inline-flex rounded-full border border-slate-300 px-5 py-3 text-sm font-bold text-[#101B35]">{t("Shop")}</Link></div>;
