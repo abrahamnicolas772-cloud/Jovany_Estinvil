@@ -11,9 +11,6 @@ export const formats = [
 ] as const;
 export const bookTitle = "28 Essential Steps to Build a Strong and Successful Business in the United States";
 export const shopItems = [
-  { id: "personal-tax", name: "Personal Tax Return", description: "Federal tax preparation for individuals and couples.", price: "From $250", href: "/book?service=personal-tax-return" },
-  { id: "freelance-tax", name: "Self-Employed & Freelance", description: "Tax preparation for independent workers.", price: "From $300", href: "/book?service=self-employed-freelance" },
-  { id: "business-tax", name: "Business Tax Return", description: "Business filing needs and availability review.", price: "Request a Review", href: "/book?service=business-tax-return" },
   ...editions.flatMap(edition => formats.map(format => ({
     id: "book-" + edition.code + "-" + format.code,
     name: bookTitle,

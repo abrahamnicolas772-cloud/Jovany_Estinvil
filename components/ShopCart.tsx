@@ -32,15 +32,8 @@ export function CartIcon({ onNavigate }: { onNavigate: () => void }) {
 export function ShopCatalog() {
   const ids = useCart();
   const { t } = useLanguage();
-  const services = shopItems.filter(item => !isBook(item));
   const books = shopItems.filter(isBook);
   return <div className="space-y-10">
-    <section className="grid gap-5 md:grid-cols-3">{services.map(item => <article key={item.id} className="flex flex-col rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-      <p className="text-sm font-bold text-[#145DFF]">{t(item.price)}</p>
-      <h2 className="mt-3 text-xl font-extrabold text-[#101B35]">{t(item.name)}</h2>
-      <p className="mb-6 mt-2 text-sm leading-6 text-slate-600">{t(item.description)}</p>
-      <button type="button" onClick={() => save([...new Set([...ids, item.id])])} disabled={ids.includes(item.id)} className="mt-auto rounded-full bg-[#101B35] px-5 py-3 text-sm font-bold text-white hover:bg-[#145DFF] disabled:opacity-60">{t(ids.includes(item.id) ? "Added to cart" : "Add to cart")}</button>
-    </article>)}</section>
     <section aria-labelledby="books-title" className="overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-sm">
       <div className="grid gap-7 bg-gradient-to-br from-[#101B35] to-[#194884] p-6 text-white sm:p-10 md:grid-cols-[0.7fr_1.3fr] md:items-center">
         <div className="mx-auto w-full max-w-52 rounded-r-xl border-l-8 border-[#E2B343] bg-gradient-to-br from-[#214F86] to-[#101B35] p-5 shadow-[12px_16px_30px_rgba(0,0,0,.3)]">
