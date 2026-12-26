@@ -58,6 +58,19 @@ The tax intake form saves requests in Supabase. Standard federal returns can con
 
 The public intake intentionally does not request Social Security numbers, bank details, or tax-file uploads. The form calculates the displayed estimate again on the server before creating Checkout. Review-required work is stored as a review request and is not sent to payment automatically.
 
+### Shop checkout for books
+
+The `/shop` and `/cart` pages lead to a custom checkout that follows the supplied layout. It places the order/help panel on the left and name, card number, CVV, expiration, and invoice email fields on the right. Stripe Elements securely hosts the card fields; the site never receives or stores card numbers or security codes. Prices and allowed product IDs are checked on the server. Printed book orders also collect a US shipping address. The webhook marks an order paid only after Stripe confirms the payment intent.
+
+To activate this workflow:
+
+1. Create or select the production Supabase project. In its SQL Editor, run the existing shop prerequisites if they are not already applied, then run `supabase/migrations/202612240002_shop_orders.sql`. Keep the service-role key private.
+2. Add `NEXT_PUBLIC_SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, and `NEXT_PUBLIC_SITE_URL` in Vercel **Project Settings → Environment Variables** for Production. `NEXT_PUBLIC_SITE_URL` must be `https://www.speakwithjovany.com`. Use Stripe test keys first, then replace them with live keys after a successful test purchase. The publishable key starts with `pk_test_` or `pk_live_`; the server key starts with `sk_test_` or `sk_live_` and must stay server-only.
+3. In Stripe Developers → Webhooks, add `https://www.speakwithjovany.com/api/stripe/webhook` and subscribe to `payment_intent.succeeded` (book card payments) and `checkout.session.completed` (tax and immigration Checkout flows). Copy the endpoint's `whsec_...` signing secret into `STRIPE_WEBHOOK_SECRET` (use the matching test or live endpoint secret).
+4. Redeploy after adding or changing environment variables. Confirm the deployment has the production values, place a test order, verify the Stripe event is delivered successfully, and confirm the matching row in `shop_orders` changes from `awaiting_payment` to `paid`.
+
+PayPal is not connected. Do not show it as an available payment method until PayPal credentials, server-side order creation/capture, webhook verification, and refund handling are implemented. Stripe Tax is not enabled by this code; configure and verify tax collection in Stripe before relying on automatic tax calculations. Until the required Stripe and Supabase values and the migration are in place, the site intentionally blocks checkout and does not collect card information.
+
 ### Search engine setup
 
 The site generates a 48 px JGE favicon, an Apple home-screen icon, Open Graph preview image, canonical page URLs, page-specific titles and descriptions, schema.org business data, `robots.txt`, and `sitemap.xml`. After production deployment, verify `https://www.speakwithjovany.com` in [Google Search Console](https://search.google.com/search-console). If using HTML-tag verification, set `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` to the token from Google's meta tag in Vercel and redeploy. Then submit `https://www.speakwithjovany.com/sitemap.xml` in Search Console. Google controls when and how pages appear in search; adding a sitemap does not guarantee immediate indexing.

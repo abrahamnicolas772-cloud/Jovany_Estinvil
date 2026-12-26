@@ -12,6 +12,7 @@ type DocumentKey = "w2" | "nec" | "k" | "misc" | "interest" | "dividends" | "ret
 type PendingDocument = { waiting: string; count: CountValue; exact: string };
 type Intake = {
   service: Service | "";
+  taxYear: string;
   fullName: string;
   email: string;
   phone: string;
@@ -60,7 +61,7 @@ type Intake = {
 };
 
 const blankIntake: Intake = {
-  service: "", fullName: "", email: "", phone: "", smsConsent: false, states: [], otherState: "", needsStateReturn: "",
+  service: "", taxYear: "2025", fullName: "", email: "", phone: "", smsConsent: false, states: [], otherState: "", needsStateReturn: "",
   filingStatus: "", dependents: "", dependentExact: "", freelance: "", llc: "", llcOwner: "",
   llcElection: "", llcActivity: "", incomes: [], workTypes: [], workOther: "", otherIncomeTypes: [],
   otherIncome: "", w2: "", w2Exact: "", nec: "", necExact: "", k: "", kExact: "", misc: "",
@@ -98,7 +99,7 @@ const copy: Record<Language, Record<string, string>> = {
   en: {
     intro: "Choose a service and share a few details to get started.", details: "Your details", stepDescription: "Estimate your federal preparation fee.",
     service: "Service", personal: "Personal Tax Return — from $250", selfService: "Self-Employed & Freelance — from $300", business: "Business Tax Return — Request a Review", filingDetails: "Your filing details",
-    taxYear: "Tax Year", fullName: "Full Name", email: "Email Address", phone: "Phone Number", smsConsent: "Text me service updates (optional). Message and data rates may apply. Reply STOP to opt out.", statesQuestion: "In which states did you live or work during tax year 2026?",
+    taxYear: "Tax Year", fullName: "Full Name", email: "Email Address", phone: "Phone Number", smsConsent: "Text me service updates (optional). Message and data rates may apply. Reply STOP to opt out.", statesQuestion: "In which states did you live or work during the selected tax year?",
     chooseStates: "Choose every state that applies", otherState: "Other state or location", stateReturn: "Do you need a separate state tax return?", yes: "Yes", no: "No",
     filingStatus: "Filing Status", dependents: "How many dependents will you claim?", exactCount: "Enter the exact number", taxWork: "Did you do any freelance, gig, or other self-employed work during the tax year?",
     ownLlc: "Did you own an LLC at any time during the tax year?", onlyOwner: "Were you the only owner?", elected: "Did the LLC elect to be taxed as an S corporation or C corporation?", llcActive: "Did the LLC have business activity during the tax year?",
@@ -117,7 +118,7 @@ const copy: Record<Language, Record<string, string>> = {
   ht: {
     intro: "Chwazi yon sèvis epi bay kèk detay pou kòmanse.", details: "Enfòmasyon ou", stepDescription: "Kalkile pri estimatif preparasyon deklarasyon federal la.",
     service: "Sèvis", personal: "Deklarasyon Taks Pèsonèl — apati $250", selfService: "Travay Endepandan ak Freelance — apati $300", business: "Deklarasyon Taks Biznis — Mande yon revizyon", filingDetails: "Detay deklarasyon taks ou",
-    taxYear: "Ane taks", fullName: "Non konplè", email: "Adrès imèl", phone: "Nimewo telefòn", smsConsent: "Voye mizajou sou sèvis la pa mesaj tèks (si ou vle). Tarif mesaj ak done ka aplikab. Reponn STOP pou dezabòne.", statesQuestion: "Nan ki eta ou te rete oswa travay pandan ane taks 2026 la?",
+    taxYear: "Ane taks", fullName: "Non konplè", email: "Adrès imèl", phone: "Nimewo telefòn", smsConsent: "Voye mizajou sou sèvis la pa mesaj tèks (si ou vle). Tarif mesaj ak done ka aplikab. Reponn STOP pou dezabòne.", statesQuestion: "Nan ki eta ou te rete oswa travay pandan ane taks ou chwazi a?",
     chooseStates: "Chwazi tout eta ki aplikab yo", otherState: "Lòt eta oswa kote", stateReturn: "Èske w bezwen yon deklarasyon taks apa pou yon eta?", yes: "Wi", no: "Non",
     filingStatus: "Estati deklarasyon taks", dependents: "Konbyen depandan w ap reklame?", exactCount: "Antre kantite egzak la", taxWork: "Èske w te fè travay freelance, gig oswa nenpòt lòt travay endepandan pandan ane taks la?",
     ownLlc: "Èske w te posede yon LLC pandan ane taks la?", onlyOwner: "Èske se ou menm sèl ki te mèt LLC a?", elected: "Èske LLC a te chwazi taks kòm yon kòporasyon S oswa kòporasyon C?", llcActive: "Èske LLC a te gen aktivite biznis pandan ane taks la?",
@@ -136,7 +137,7 @@ const copy: Record<Language, Record<string, string>> = {
   fr: {
     intro: "Choisissez un service et indiquez quelques informations pour commencer.", details: "Vos coordonnées", stepDescription: "Estimez vos frais de préparation fédérale.",
     service: "Service", personal: "Déclaration personnelle — à partir de 250 $", selfService: "Indépendants et freelances — à partir de 300 $", business: "Déclaration d’entreprise — demander une vérification", filingDetails: "Détails de votre déclaration",
-    taxYear: "Année fiscale", fullName: "Nom complet", email: "Adresse e-mail", phone: "Téléphone", smsConsent: "Recevoir les mises à jour du service par SMS (facultatif). Des frais de messages et de données peuvent s’appliquer. Répondez STOP pour vous désabonner.", statesQuestion: "Dans quels États avez-vous vécu ou travaillé pendant l’année fiscale 2026 ?",
+    taxYear: "Année fiscale", fullName: "Nom complet", email: "Adresse e-mail", phone: "Téléphone", smsConsent: "Recevoir les mises à jour du service par SMS (facultatif). Des frais de messages et de données peuvent s’appliquer. Répondez STOP pour vous désabonner.", statesQuestion: "Dans quels États avez-vous vécu ou travaillé pendant l’année fiscale choisie ?",
     chooseStates: "Sélectionnez tous les États concernés", otherState: "Autre État ou lieu", stateReturn: "Avez-vous besoin d’une déclaration fiscale distincte pour un État ?", yes: "Oui", no: "Non",
     filingStatus: "Situation fiscale", dependents: "Combien de personnes à charge déclarerez-vous ?", exactCount: "Saisissez le nombre exact", taxWork: "Avez-vous exercé une activité freelance, à la tâche ou indépendante pendant l’année fiscale ?",
     ownLlc: "Avez-vous possédé une LLC pendant l’année fiscale ?", onlyOwner: "Étiez-vous l’unique propriétaire ?", elected: "La LLC a-t-elle choisi d’être imposée comme une société S ou C ?", llcActive: "La LLC a-t-elle exercé une activité pendant l’année fiscale ?",
@@ -155,7 +156,7 @@ const copy: Record<Language, Record<string, string>> = {
   es: {
     intro: "Elige un servicio y comparte algunos datos para comenzar.", details: "Tus datos", stepDescription: "Calcula un estimado de la preparación federal.",
     service: "Servicio", personal: "Declaración personal — desde $250", selfService: "Autónomos y freelancers — desde $300", business: "Declaración empresarial — Solicitar revisión", filingDetails: "Datos de tu declaración",
-    taxYear: "Año fiscal", fullName: "Nombre completo", email: "Correo electrónico", phone: "Teléfono", smsConsent: "Recibir actualizaciones del servicio por mensaje (opcional). Pueden aplicarse cargos por mensajes y datos. Responde STOP para cancelar.", statesQuestion: "¿En qué estados viviste o trabajaste durante el año fiscal 2026?",
+    taxYear: "Año fiscal", fullName: "Nombre completo", email: "Correo electrónico", phone: "Teléfono", smsConsent: "Recibir actualizaciones del servicio por mensaje (opcional). Pueden aplicarse cargos por mensajes y datos. Responde STOP para cancelar.", statesQuestion: "¿En qué estados viviste o trabajaste durante el año fiscal seleccionado?",
     chooseStates: "Elige todos los estados correspondientes", otherState: "Otro estado o lugar", stateReturn: "¿Necesitas una declaración de impuestos estatal por separado?", yes: "Sí", no: "No",
     filingStatus: "Estado civil tributario", dependents: "¿Cuántos dependientes vas a declarar?", exactCount: "Escribe la cantidad exacta", taxWork: "¿Hiciste trabajo freelance, por encargo u otro trabajo por cuenta propia durante el año fiscal?",
     ownLlc: "¿Fuiste dueño de una LLC durante el año fiscal?", onlyOwner: "¿Fuiste el único dueño?", elected: "¿La LLC eligió tributar como corporación S o C?", llcActive: "¿La LLC tuvo actividad comercial durante el año fiscal?",
@@ -466,7 +467,7 @@ export default function BookingForm() {
                 <label className={labelClass}>{m.service}<select className={fieldClass} value={form.service} onChange={(event) => { const value = event.target.value as Service | ""; update("service", value); if (value === "self-employed-freelance") setFreelance("yes"); setNotice(""); }} required>
                   <option value="">{m.select}</option><option value="personal-tax-return">{m.personal}</option><option value="self-employed-freelance">{m.selfService}</option><option value="business-tax-return">{m.business}</option>
                 </select></label>
-                <label className={labelClass}>{m.taxYear}<input className={`${fieldClass} bg-slate-50`} value="2026" readOnly /></label>
+                <label className={labelClass}>{m.taxYear}<select className={fieldClass} value={form.taxYear} onChange={(event) => update("taxYear", event.target.value)}>{["2025", "2024", "2023"].map((year) => <option key={year} value={year}>{year}</option>)}</select></label>
                 {renderInput(m.fullName, "fullName", "text", t("Enter your full name"))}
                 {renderInput(m.email, "email", "email", t("Enter your email address"))}
                 {renderInput(m.phone, "phone", "tel", t("Enter your phone number"))}

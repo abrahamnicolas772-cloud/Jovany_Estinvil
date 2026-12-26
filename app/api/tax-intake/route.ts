@@ -6,6 +6,7 @@ import { recordPolicyAcceptance } from "@/lib/server/policy-acceptance";
 
 type Intake = Record<string, unknown> & {
   service?: string; fullName?: string; email?: string; phone?: string; incomes?: string[];
+  taxYear?: string;
   otherIncomeTypes?: string[]; workTypes?: string[]; pending?: Record<string, { waiting?: string; count?: string; exact?: string }>;
 };
 
@@ -75,8 +76,9 @@ export async function POST(request: Request) {
   }
   const email = String(form.email ?? "").trim().toLowerCase().slice(0, 254);
   const phone = String(form.phone ?? "").trim().slice(0, 40);
+  const taxYear = Number(form.taxYear);
   const allowedServices = ["personal-tax-return", "self-employed-freelance", "business-tax-return"];
-  if (!fullName || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !phone || !allowedServices.includes(String(form.service))) {
+  if (!fullName || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !phone || !allowedServices.includes(String(form.service)) || ![2023, 2024, 2025].includes(taxYear)) {
     return NextResponse.json({ error: "Please check your name, email, phone, and selected service." }, { status: 400 });
   }
   const incomes = Array.isArray(form.incomes) ? form.incomes : [];
@@ -132,6 +134,7 @@ export async function POST(request: Request) {
     phone,
     sms_consent: form.smsConsent === true,
     service: form.service,
+    tax_year: taxYear,
     status: needsReview ? "review_required" : "awaiting_payment",
     estimated_fee_cents: needsReview ? null : fee * 100,
     form_data: form,

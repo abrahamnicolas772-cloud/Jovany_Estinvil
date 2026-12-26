@@ -4,6 +4,7 @@ import Link from "next/link";
 import { BookOpen, ShoppingCart, Trash2 } from "lucide-react";
 import { isBook, shopItems, bookTitle, editions, formats } from "@/lib/shop";
 import { useLanguage } from "@/lib/i18n";
+import ShopCheckout from "@/components/ShopCheckout";
 
 const key = "jge-shop-cart";
 const event = "jge-cart-change";
@@ -81,10 +82,10 @@ export function CartContents() {
   return <div className="space-y-4">{ids.length === 0 ? <p className="rounded-2xl bg-white p-6 text-slate-600">{t("Your cart is empty.")}</p> : ids.map(id => {
     const item = shopItems.find(entry => entry.id === id);
     if (!item) return null;
-    return <article key={id} className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5">
-      <div><h2 className="font-bold text-[#101B35]">{t(item.name)}</h2><p className="text-sm text-slate-600">{t(item.edition)} · {t(item.format)} · {item.price}</p></div>
-      <div className="flex items-center gap-3"><a href={item.href} target="_blank" rel="noopener noreferrer" className="rounded-full bg-[#101B35] px-4 py-2 text-sm font-bold text-white">{t("Visit LIMBIZ Books")} ↗</a>
-      <button type="button" aria-label={t("Remove") + " " + t(item.name)} onClick={() => save(ids.filter(value => value !== id))} className="grid size-9 place-items-center rounded-full border border-slate-200 text-slate-600"><Trash2 size={16} /></button></div>
-    </article>;
-  })}<Link href="/shop" className="inline-flex rounded-full border border-slate-300 px-5 py-3 text-sm font-bold text-[#101B35]">{t("Shop")}</Link></div>;
+    return <article key={id} className="flex items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5"><div><h2 className="font-bold text-[#101B35]">{t(item.edition)} · {t(item.format)}</h2><p className="text-sm text-slate-600">{item.price}</p></div><button type="button" aria-label={t("Remove") + " " + t(item.format)} onClick={() => save(ids.filter(value => value !== id))} className="grid size-9 place-items-center rounded-full border border-slate-200 text-slate-600"><Trash2 size={16} /></button></article>;
+  })}{ids.length > 0 && <Link href="/checkout" className="inline-flex w-full justify-center rounded-full bg-[#101B35] px-5 py-3 text-sm font-bold text-white hover:bg-[#145DFF]">{t("Proceed to checkout")}</Link>}<Link href="/shop" className="inline-flex rounded-full border border-slate-300 px-5 py-3 text-sm font-bold text-[#101B35]">{t("Shop")}</Link></div>;
+}
+
+export function CheckoutReview() {
+  return <ShopCheckout />;
 }

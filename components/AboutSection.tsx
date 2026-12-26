@@ -11,7 +11,7 @@ export default function AboutSection({ heading = "h1" }: { heading?: "h1" | "h2"
   return (
     <section id="about" className={`relative isolate overflow-hidden border-t-2 border-[#145DFF] bg-[#F7F9FC] px-5 pb-20 sm:px-8 ${full ? "pt-32 sm:pt-36" : "pt-16 sm:pt-20"}`}>
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_70%_15%,rgba(20,93,255,0.10),transparent_52%)]" />
-      <article className="mx-auto w-full max-w-5xl rounded-[2rem] border border-slate-200 bg-white p-7 shadow-[0_24px_70px_rgba(16,27,53,0.08)] sm:p-12">
+      <article className="mx-auto w-full max-w-5xl rounded-[2rem] border border-slate-200 bg-white p-7 text-center shadow-[0_24px_70px_rgba(16,27,53,0.08)] sm:p-12">
         <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#145DFF]">JGE</p>
         <Heading className="mt-5 font-heading text-4xl font-extrabold tracking-[-0.05em] text-[#101B35] sm:text-6xl">{c.title}</Heading>
         <p className="mt-4 text-sm font-semibold leading-6 text-[#145DFF] sm:text-base">{c.roles}</p>

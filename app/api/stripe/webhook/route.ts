@@ -22,17 +22,25 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Invalid webhook signature." }, { status: 400 });
   }
 
-  let event: { type?: string; data?: { object?: { id?: string; payment_status?: string; payment_intent?: string; metadata?: { intake_id?: string; immigration_id?: string } } } };
+  let event: { type?: string; data?: { object?: { id?: string; status?: string; payment_status?: string; payment_intent?: string; metadata?: { intake_id?: string; immigration_id?: string; order_type?: string } } } };
   try {
     const parsed = JSON.parse(payload) as unknown;
     if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return NextResponse.json({ error: "Invalid event." }, { status: 400 });
     event = parsed as typeof event;
   } catch { return NextResponse.json({ error: "Invalid event." }, { status: 400 }); }
-  if (event.type !== "checkout.session.completed" || event.data?.object?.payment_status !== "paid") {
+  const object = event.data?.object;
+  const paidCheckout = event.type === "checkout.session.completed" && object?.payment_status === "paid";
+  const paidIntent = event.type === "payment_intent.succeeded" && object?.status === "succeeded";
+  if (!paidCheckout && !paidIntent) {
     return NextResponse.json({ received: true });
   }
 
-  const session = event.data.object;
+  const session = object!;
+  if (session.metadata?.order_type === "jge_book" && session.id) {
+    const { error } = await createAdminClient().from("shop_orders").update({ status: "paid", paid_at: new Date().toISOString() })
+      .eq("stripe_payment_intent_id", session.id).eq("status", "awaiting_payment");
+    return NextResponse.json(error ? { error: "Could not record order payment." } : { received: true }, { status: error ? 500 : 200 });
+  }
   if (session.metadata?.immigration_id && session.id) {
     const { error } = await createAdminClient().from("immigration_requests").update({ status: "paid", paid_at: new Date().toISOString() })
       .eq("id", session.metadata.immigration_id).eq("stripe_session_id", session.id).eq("status", "awaiting_payment");

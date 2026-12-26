@@ -62,7 +62,7 @@ export default function NavbarAvatar({ onNavigate, mobile = false }: { onNavigat
     navigate();
     router.refresh();
   };
-  const itemClass = "flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-semibold text-[#101B35] transition hover:bg-[#F1F5FB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#145DFF]";
+  const itemClass = "flex w-full items-center gap-2 rounded-lg px-3 py-1.5 text-left text-sm font-semibold text-[#101B35] transition hover:bg-[#F1F5FB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#145DFF]";
 
   return (
     <div ref={container} className={mobile ? "relative w-full" : "relative shrink-0"}>
@@ -81,7 +81,7 @@ export default function NavbarAvatar({ onNavigate, mobile = false }: { onNavigat
       {mobile && <span className="text-sm font-semibold text-[#101B35]">{t("Account")}</span>}
       </div>
       {open && (
-        <div id={panelId} className={`z-50 rounded-2xl border border-slate-200 bg-white p-2 shadow-[0_16px_45px_rgba(16,27,53,0.18)] ${mobile ? "mt-2 w-full" : "absolute right-0 top-[calc(100%+0.7rem)] w-56"}`}>
+        <div id={panelId} className={`z-50 rounded-xl border border-slate-200 bg-white p-1.5 shadow-[0_16px_45px_rgba(16,27,53,0.18)] ${mobile ? "mt-2 w-full" : "absolute right-0 top-[calc(100%+0.7rem)] w-52"}`}>
           {user ? (
             <>
               <p className="break-all px-3 py-2 text-xs text-slate-500">{name}</p>

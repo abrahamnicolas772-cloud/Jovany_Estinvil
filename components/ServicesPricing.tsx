@@ -110,8 +110,8 @@ export default function ServicesPricing() {
                 id={serviceId}
                 className={`group relative flex h-full flex-col lg:row-span-2 lg:grid lg:grid-rows-subgrid rounded-3xl border border-white/90 bg-white p-2 shadow-[0_12px_30px_rgba(16,27,53,0.08)] ring-1 ring-slate-200/80 transition duration-300 hover:shadow-[0_18px_40px_rgba(16,27,53,0.12)] sm:rounded-[2rem] sm:p-3 ${index === 2 ? "sm:col-span-2 lg:col-span-1" : ""}`}
               >
-                <div className={`flex flex-col rounded-[1.35rem] px-4 pb-4 pt-3.5 sm:rounded-[1.45rem] sm:px-6 sm:pb-6 sm:pt-4 ${index === 1 ? "bg-gradient-to-br from-[#DCEBFF] to-[#C7DCFA]" : "bg-[#F0F1F3]"}`}>
-                  <div className="flex items-center justify-between gap-3">
+                <div className={`flex flex-col items-center rounded-[1.35rem] px-4 pb-4 pt-3.5 text-center sm:rounded-[1.45rem] sm:px-6 sm:pb-6 sm:pt-4 ${index === 1 ? "bg-gradient-to-br from-[#DCEBFF] to-[#C7DCFA]" : "bg-[#F0F1F3]"}`}>
+                  <div className="flex w-full items-center justify-center gap-3">
                     <span className="rounded-full border border-white/80 bg-white/90 px-3 py-1 text-[9px] font-extrabold uppercase tracking-[0.13em] text-[#25324A]">
                       {t(index === 0 ? "Personal" : index === 1 ? "Independent" : "Business")}
                     </span>
@@ -130,11 +130,11 @@ export default function ServicesPricing() {
                     {t(service.action)}<ArrowRight size={15} aria-hidden="true" />
                   </a>
                 </div>
-                <div className="flex-1 px-4 pb-5 pt-5 sm:px-5">
+                <div className="flex-1 px-4 pb-5 pt-5 text-center sm:px-5">
                   <p className="mb-3 text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-400">{t("What’s included")}</p>
                   <ul className="space-y-3">
                     {service.inclusions.map((item) => (
-                      <li key={item} className="flex gap-2.5 text-xs leading-5 text-slate-700">
+                    <li key={item} className="flex items-start justify-center gap-2.5 text-xs leading-5 text-slate-700">
                         <Check size={14} className="mt-0.5 shrink-0 text-[#145DFF]" aria-hidden="true" />
                         <span>{t(item)}</span>
                       </li>
@@ -148,21 +148,21 @@ export default function ServicesPricing() {
 
         <div className="relative mt-5 overflow-hidden rounded-3xl border border-[#263c69] bg-gradient-to-br from-[#101B35] via-[#14264b] to-[#182d57] px-5 py-6 text-white shadow-[0_14px_36px_rgba(16,27,53,0.16)] sm:mt-6 sm:rounded-[1.75rem] sm:px-9 sm:py-10">
           <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-32 size-80 rounded-full bg-[#145DFF]/25 blur-3xl" />
-          <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
-            <div className="relative">
+          <div className="grid justify-items-center gap-8 text-center lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
+            <div className="relative flex flex-col items-center">
               <span className="grid size-11 place-items-center rounded-2xl border border-white/10 bg-white/10 text-[#FFD166]">
                 <CircleHelp size={21} aria-hidden="true" />
               </span>
               <h3 className="mt-4 text-2xl font-extrabold tracking-tight">{t("Help Me Choose")}</h3>
-              <p className="mt-2 max-w-md text-sm leading-6 text-blue-100/75">
+              <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-blue-100/75">
                 {t("Answer two quick questions and we’ll suggest a service to explore.")}
               </p>
             </div>
 
-            <div className="relative space-y-5">
+            <div className="relative w-full max-w-2xl space-y-5">
               <fieldset>
                 <legend className="text-sm font-bold text-white">{t("Do you need a separate business tax return?")}</legend>
-                <div className="mt-2 flex flex-wrap gap-2">
+                <div className="mt-2 flex flex-wrap justify-center gap-2">
                   {answerOptions.map((option) => (
                     <button
                       key={`business-${option.value}`}
@@ -179,7 +179,7 @@ export default function ServicesPricing() {
 
               <fieldset>
                 <legend className="text-sm font-bold text-white">{t("Do you work for yourself?")}</legend>
-                <div className="mt-2 flex flex-wrap gap-2">
+                <div className="mt-2 flex flex-wrap justify-center gap-2">
                   {answerOptions.map((option) => (
                     <button
                       key={`self-employed-${option.value}`}
@@ -202,7 +202,7 @@ export default function ServicesPricing() {
 
               {hasRecommendation && (
                 <div className="flex flex-col gap-3 rounded-2xl border border-white/10 bg-white/10 p-5 text-white backdrop-blur sm:flex-row sm:items-center sm:justify-between">
-                  <div>
+                  <div className="text-center sm:text-left">
                     <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#FFD166]">{t("Suggested service")}</p>
                     <p className="mt-1 text-lg font-extrabold">{t(recommendedService)}</p>
                   </div>

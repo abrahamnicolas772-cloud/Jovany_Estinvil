@@ -23,3 +23,7 @@ export const shopItems = [
 export function isBook(item: typeof shopItems[number]): item is typeof shopItems[number] & { edition: string; format: string; shipping: boolean } {
   return "edition" in item && "format" in item && "shipping" in item;
 }
+
+export function getBookById(id: unknown) {
+  return typeof id === "string" ? shopItems.find((item) => isBook(item) && item.id === id) : undefined;
+}

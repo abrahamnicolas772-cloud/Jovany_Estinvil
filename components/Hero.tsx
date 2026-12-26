@@ -17,7 +17,7 @@ export default function Hero() {
   const immigrationLead = { en: "Fill out your", ht: "Ranpli", fr: "Remplissez vos", es: "Completa tus" }[language];
   const immigrationEnd = { en: "immigration forms.", ht: "fòm imigrasyon ou yo.", fr: "formulaires d’immigration.", es: "formularios de inmigración." }[language];
   return (
-    <section id="home" className="relative -mt-24 overflow-hidden bg-white pt-32 pb-10 sm:pt-36 sm:pb-14 lg:pt-28 lg:pb-0">
+    <section id="home" className="relative -mt-24 overflow-hidden bg-white pt-44 pb-24 sm:pt-36 sm:pb-14 lg:pt-28 lg:pb-0">
       
       {/* BACKGROUND IMAJ */}
       <div 
@@ -36,18 +36,19 @@ export default function Hero() {
           <div className="order-1 z-20 min-w-0 text-center lg:-translate-x-4 lg:-translate-y-24 lg:text-left">
             <motion.h1
               {...fade(0.05)}
-              className="mx-auto max-w-full font-heading text-[1.9rem] font-extrabold leading-[1.12] tracking-[-0.045em] text-[#101B35] sm:text-[2.4rem] lg:text-[clamp(1.65rem,2.7vw,2.8rem)]"
+              className="mx-auto max-w-full font-heading text-[1.9rem] font-extrabold leading-[1.2] tracking-[-0.045em] text-[#101B35] sm:text-[2.4rem] lg:text-[clamp(1.65rem,2.7vw,2.8rem)]"
             >
               <span className="block">{t("Prepare your taxes.")}</span>
               <span className="block"><span className="inline-block max-w-full rounded-lg bg-gradient-to-r from-[#145DFF] to-[#3278FF] px-2.5 py-1 text-[0.85em] uppercase text-white shadow-[0_4px_12px_rgba(16,27,53,0.28)]">{t("Build your business.")}</span></span>
-              <span className="block"><span className="text-[1.35em]">{immigrationLead}</span>{" "}<span>{immigrationEnd}</span></span>
+              <span className="block"><span className="text-[1.35em]">{immigrationLead}</span></span>
+              <span className="block">{immigrationEnd}</span>
             </motion.h1>
+            <div className="mx-auto my-3 h-px w-14 bg-white lg:hidden" />
             <motion.div {...fade(0.15)} className="mt-3 text-center text-[#101B35] lg:mt-4 lg:text-left">
               <div className="mb-4 hidden h-0.5 w-20 bg-white lg:block" />
               <p className="font-heading text-2xl font-bold sm:text-3xl">{hero.name}</p>
-              <p className="mt-1 text-base font-semibold sm:text-lg">{t("Tax Preparer, Business Consultant,")}</p>
-              <p className="text-base sm:text-lg">{t("Immigration Forms Preparer")}</p>
-              <p className="text-base sm:text-lg [&_a]:text-white"><LimbizText text={t("& Founder of LIMBIZ™")} /></p>
+              <p className="mt-1 text-[13px] font-semibold sm:text-[15px]">{t("Tax Preparer, Business Consultant,")}</p>
+              <p className="text-[12px] sm:text-[15px] [&_a]:text-[#101B35]"><span>{t("Immigration Forms Preparer")}</span><span className="ml-1 lg:ml-0 lg:block"><LimbizText text={t("& Founder of LIMBIZ™")} /></span></p>
             </motion.div>
           </div>
 
@@ -66,15 +67,15 @@ export default function Hero() {
               transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
               src={site.portrait}
               alt={site.name}
-              className="portrait-mask relative z-10 h-auto w-[128%] max-w-[27rem] object-contain sm:w-[108%] sm:max-w-[31rem] lg:w-[158%] lg:max-w-none lg:-translate-x-[5.25rem] lg:translate-y-3"
+              className="portrait-mask relative z-10 h-auto w-[142%] max-w-[30rem] object-contain sm:w-[108%] sm:max-w-[31rem] lg:w-[158%] lg:max-w-none lg:-translate-x-[5.25rem] lg:translate-y-3"
             />
           </div>
 
           {/* KOLÒN DWAT: Bouton yo */}
-          <div className="order-3 z-20 mx-auto flex w-full max-w-xl flex-col justify-center text-center lg:translate-x-8 lg:-translate-y-24 lg:text-left">
+          <div className="-mt-8 order-3 z-20 mx-auto flex w-full max-w-xl flex-col justify-center text-center lg:mt-0 lg:translate-x-8 lg:-translate-y-24 lg:text-left">
             
             {/* Glass Form Tèks la */}
-            <motion.div {...fade(0.1)} className="mb-4 sm:mb-6">
+            <motion.div {...fade(0.1)} className="mb-3 sm:mb-6">
               <p className="mb-2 text-xl font-bold tracking-wide text-[#101B35] sm:text-2xl">
                 {t("START YOUR FILING TODAY")}
               </p>
@@ -84,7 +85,7 @@ export default function Hero() {
             </motion.div>
 
             {/* Bouton yo (Tou de an ble ak efè glas) */}
-            <motion.div {...fade(0.2)} className="mx-auto flex w-full max-w-md flex-col items-center gap-3 sm:gap-4 lg:mx-0 lg:items-start">
+            <motion.div {...fade(0.2)} className="mx-auto flex w-full max-w-md flex-col items-center gap-2 sm:gap-4 lg:mx-0 lg:items-start">
               <a
                 href="/services-pricing"
                 className="group relative inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-full border border-white/15 bg-[#101B35] px-12 py-2 text-center text-sm font-extrabold text-white shadow-[0_8px_20px_rgba(16,27,53,0.2)] transition duration-300 hover:bg-[#145DFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD166] sm:min-h-14 sm:px-12 sm:py-2.5 sm:text-base lg:w-[90%]"

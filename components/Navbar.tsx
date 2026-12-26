@@ -211,19 +211,9 @@ export default function Navbar() {
             </a>
           </div>
 
-          <div className="xl:hidden">
+          <div className="ml-auto mr-1 xl:hidden">
             <NavbarAvatar onNavigate={selectNavItem} />
           </div>
-
-          <a
-            href="/book"
-            onClick={selectNavItem}
-            aria-label={t("Book an Appointment")}
-            className="ml-auto mr-1 inline-flex min-h-10 shrink-0 items-center justify-center gap-1.5 rounded-full bg-gradient-to-b from-[#172744] to-[#101B35] px-3.5 text-xs font-bold text-white shadow-[0_5px_14px_rgba(16,27,53,0.18)] transition hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#145DFF] xl:hidden"
-          >
-            <CalendarDays size={15} aria-hidden="true" />
-            {t("Book")}
-          </a>
 
           <button
             type="button"

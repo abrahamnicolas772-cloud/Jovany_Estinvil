@@ -1,0 +1,91 @@
+"use client";
+
+import { useEffect, useState, type FormEvent } from "react";
+import Link from "next/link";
+import { CardCvcElement, CardExpiryElement, CardNumberElement, Elements, useElements, useStripe } from "@stripe/react-stripe-js";
+import { loadStripe } from "@stripe/stripe-js";
+import { getBookById, isBook } from "@/lib/shop";
+
+const storageKey = "jge-shop-cart";
+const publicKey = process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY;
+const stripePromise = publicKey ? loadStripe(publicKey) : null;
+const inputStyle = { base: { color: "#17213A", fontFamily: "Plus Jakarta Sans, system-ui, sans-serif", fontSize: "14px", "::placeholder": { color: "#8791A6" } }, invalid: { color: "#b42318" } };
+
+export default function ShopCheckout() {
+  const [ids, setIds] = useState<string[]>([]);
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [address, setAddress] = useState("");
+  const [city, setCity] = useState("");
+  const [state, setState] = useState("");
+  const [postalCode, setPostalCode] = useState("");
+  const [notice, setNotice] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [complete, setComplete] = useState(false);
+  useEffect(() => {
+    try {
+      const raw: unknown = JSON.parse(localStorage.getItem(storageKey) || "[]");
+      if (Array.isArray(raw)) setIds(raw.filter((id): id is string => typeof id === "string" && Boolean(getBookById(id))));
+    } catch { setIds([]); }
+  }, []);
+  const items = ids.map(getBookById).filter((item): item is NonNullable<typeof item> => Boolean(item && isBook(item)));
+  const total = items.reduce((sum, item) => sum + Math.round(Number(item.price.slice(1)) * 100), 0);
+  const physical = items.some(item => item.shipping);
+
+  if (complete) return <section className="mx-auto max-w-2xl rounded-2xl border border-slate-200 bg-white p-10 text-center shadow-sm"><div className="mx-auto grid size-12 place-items-center rounded-full bg-emerald-50 text-emerald-700">✓</div><h2 className="mt-4 text-2xl font-bold text-[#101B35]">Payment completed</h2><p className="mt-2 text-sm text-slate-600">Your order is being processed.</p><Link href="/shop" className="mt-6 inline-flex rounded-full bg-[#101B35] px-5 py-3 text-sm font-bold text-white">Continue shopping</Link></section>;
+  if (!items.length) return <section className="mx-auto max-w-xl rounded-2xl border border-slate-200 bg-white p-10 text-center shadow-sm"><p className="text-slate-600">Your cart is empty.</p><Link href="/shop" className="mt-5 inline-flex rounded-full bg-[#101B35] px-5 py-3 text-sm font-bold text-white">Return to shop</Link></section>;
+
+  function completeOrder() {
+    localStorage.removeItem(storageKey);
+    window.dispatchEvent(new Event("jge-cart-change"));
+    setComplete(true);
+  }
+
+  return <Elements stripe={stripePromise} options={{ appearance: { theme: "stripe", variables: { colorPrimary: "#145DFF", colorText: "#101B35", borderRadius: "6px" } } }}><section className="relative grid w-full max-w-[900px] overflow-hidden rounded-xl border border-[#CFD9E8] bg-white shadow-[0_14px_38px_rgba(16,27,53,.12)] md:grid-cols-[.8fr_1.2fr]">
+    <Link href="/cart" aria-label="Close checkout" className="absolute right-5 top-4 z-10 grid size-7 place-items-center rounded-md border border-slate-200 bg-white text-sm text-slate-500 transition hover:bg-slate-50">×</Link>
+    <div className="bg-[#101B35] p-5 text-white sm:p-6"><h1 className="font-heading text-xl font-bold">Checkout</h1><p className="mt-0.5 text-xs text-blue-100">Secure payment</p>
+      <p className="mt-5 text-xs leading-4 text-blue-100">Your payment details are encrypted and processed securely.</p>
+      <div className="mt-5 border-t border-white/15 pt-3"><p className="text-[10px] font-semibold uppercase tracking-wider text-blue-100">Order</p>{items.map(item => <p key={item.id} className="mt-1.5 text-xs">{item.edition} · {item.format} <span className="float-right font-semibold">{item.price}</span></p>)}</div>
+      <p className="mt-3 flex justify-between border-t border-white/15 pt-3 text-sm"><span>Total</span><strong>${(total / 100).toFixed(2)}</strong></p>
+      <p className="mt-4 text-[10px]">Privacy · <Link href="/policies/privacy" className="text-white underline underline-offset-2">Privacy Policy</Link></p>
+      <Link href="/contact" className="mt-1.5 inline-block text-[10px] text-blue-100 underline underline-offset-2">Need help? Contact us</Link>
+    </div>
+    <div className="px-5 pb-5 pt-6 sm:px-7 sm:pb-6 sm:pt-7">
+      {notice && <p role="alert" className="mb-3 rounded-md border border-rose-200 bg-rose-50 px-3 py-2 text-[11px] text-rose-800">{notice}</p>}
+      <form onSubmit={(event: FormEvent) => event.preventDefault()}>
+        <label className="block text-[11px] font-semibold text-[#101B35]">Name on card<input value={name} onChange={event => setName(event.target.value)} autoComplete="cc-name" required placeholder="Enter card holder’s name" className="mt-1 h-9 w-full rounded-md border border-slate-300 bg-white px-3 text-xs outline-none focus:border-[#145DFF] focus:ring-2 focus:ring-blue-100" /></label>
+        <label className="mt-3 block text-[11px] font-semibold text-[#101B35]">Card Number<div className="mt-1 flex h-9 items-center rounded-md border border-slate-300 bg-white px-3">{publicKey ? <CardNumberElement options={{ showIcon: true, placeholder: "0000 - 0000 - 0000 - 0000", style: inputStyle }} className="w-full text-xs" /> : <span className="text-[11px] text-slate-400">0000 - 0000 - 0000 - 0000</span>}</div></label>
+        <div className="mt-3 grid grid-cols-[.58fr_1fr] gap-4"><label className="block text-[11px] font-semibold text-[#101B35]">CVV<div className="mt-1 flex h-9 items-center rounded-md border border-slate-300 bg-white px-3">{publicKey ? <CardCvcElement options={{ style: inputStyle }} className="w-full text-xs" /> : <span className="text-[11px] text-slate-400">XXX</span>}</div></label><label className="block text-[11px] font-semibold text-[#101B35]">Card Expiration Date<div className="mt-1 flex h-9 items-center rounded-md border border-slate-300 bg-white px-3">{publicKey ? <CardExpiryElement options={{ style: inputStyle }} className="w-full text-xs" /> : <span className="text-[11px] text-slate-400">MM / YYYY</span>}</div></label></div>
+        {physical && <div className="mt-4 grid grid-cols-2 gap-2"><label className="col-span-2 text-[10px] font-medium text-[#253653]">Shipping address<input required value={address} onChange={event => setAddress(event.target.value)} autoComplete="address-line1" className="mt-1 h-8 w-full rounded border border-[#AABBDD] bg-white/45 px-2" /></label><label className="text-[10px] font-medium text-[#253653]">City<input required value={city} onChange={event => setCity(event.target.value)} autoComplete="address-level2" className="mt-1 h-8 w-full rounded border border-[#AABBDD] bg-white/45 px-2" /></label><label className="text-[10px] font-medium text-[#253653]">State<input required value={state} onChange={event => setState(event.target.value)} autoComplete="address-level1" className="mt-1 h-8 w-full rounded border border-[#AABBDD] bg-white/45 px-2" /></label><label className="text-[10px] font-medium text-[#253653]">ZIP Code<input required value={postalCode} onChange={event => setPostalCode(event.target.value)} autoComplete="postal-code" className="mt-1 h-8 w-full rounded border border-[#AABBDD] bg-white/45 px-2" /></label><p className="self-end text-[10px] text-slate-500">United States</p></div>}
+        <label className="mt-3 block text-[11px] font-semibold text-[#101B35]">Send invoice to<input type="email" value={email} onChange={event => setEmail(event.target.value)} autoComplete="email" required placeholder="Enter your email address here" className="mt-1 h-9 w-full rounded-md border border-slate-300 bg-white px-3 text-xs outline-none focus:border-[#145DFF] focus:ring-2 focus:ring-blue-100" /></label>
+        {publicKey ? <StripeSubmit ids={ids} name={name} email={email} physical={physical} address={address} city={city} state={state} postalCode={postalCode} busy={busy} setBusy={setBusy} setNotice={setNotice} onSuccess={completeOrder} /> : <button type="button" disabled className="mt-5 w-full rounded-md bg-[#101B35] px-4 py-[10px] text-[11px] font-semibold text-white opacity-65">Continue payment ›</button>}
+      </form>
+      <div className="mt-4 flex items-center justify-between text-xs"><Link href="/cart" className="text-slate-500 underline">← Go back</Link><Link href="/" className="font-semibold text-[#101B35] underline decoration-[#145DFF] underline-offset-2">Back to Home</Link></div>
+    </div>
+  </section></Elements>;
+}
+
+function StripeSubmit({ ids, name, email, physical, address, city, state, postalCode, busy, setBusy, setNotice, onSuccess }: {
+  ids: string[]; name: string; email: string; physical: boolean; address: string; city: string; state: string; postalCode: string; busy: boolean;
+  setBusy: (value: boolean) => void; setNotice: (value: string) => void; onSuccess: () => void;
+}) {
+  const stripe = useStripe();
+  const elements = useElements();
+  const card = elements?.getElement(CardNumberElement);
+  async function pay() {
+    setNotice("");
+    if (!stripe || !card) { setNotice("Secure card fields are still loading. Please wait a moment."); return; }
+    setBusy(true);
+    try {
+      const response = await fetch("/api/shop/payment-intent", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ids, name, email, address, city, state, postalCode }) });
+      const data = await response.json();
+      if (!response.ok || typeof data.clientSecret !== "string") throw new Error(data.error || "Payment could not start.");
+      const result = await stripe.confirmCardPayment(data.clientSecret, { payment_method: { card, billing_details: { name, email } } });
+      if (result.error) throw new Error(result.error.message || "Card payment was declined.");
+      if (result.paymentIntent?.status !== "succeeded") throw new Error("Payment needs another step. Please try again or contact us.");
+      onSuccess();
+    } catch (error) { setNotice(error instanceof Error ? error.message : "Payment could not be completed."); }
+    finally { setBusy(false); }
+  }
+  return <button type="button" disabled={busy || !stripe || name.trim().length < 2 || !email.includes("@")} onClick={() => void pay()} className="mt-5 w-full rounded-md bg-[#101B35] px-4 py-3 text-[13px] font-semibold text-white transition hover:bg-[#145DFF] disabled:cursor-not-allowed disabled:opacity-60">{busy ? "Processing…" : "Continue payment  ›"}</button>;
+}
