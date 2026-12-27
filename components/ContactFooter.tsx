@@ -145,8 +145,8 @@ export default function ContactFooter() {
             {language === "fr" && <span lang="fr" className="mt-2 block">JE NE SUIS PAS AVOCAT TITULAIRE D’UNE LICENCE POUR EXERCER LE DROIT ET JE NE PEUX NI DONNER DE CONSEILS JURIDIQUES NI EN PERCEVOIR DES HONORAIRES. JE NE SUIS PAS ACCRÉDITÉ POUR VOUS REPRÉSENTER EN MATIÈRE D’IMMIGRATION.</span>}
             {language === "es" && <span lang="es" className="mt-2 block">NO SOY ABOGADO CON LICENCIA PARA EJERCER LA ABOGACÍA Y NO PUEDO BRINDAR ASESORAMIENTO LEGAL NI COBRAR HONORARIOS POR ÉL. NO ESTOY ACREDITADO PARA REPRESENTARLE EN ASUNTOS DE INMIGRACIÓN.</span>}
           </p>
-          <div className="grid justify-items-center gap-8 border-b border-white/10 pb-8 text-center sm:grid-cols-2 lg:grid-cols-[1.25fr_0.8fr_1fr_1.15fr] lg:gap-10">
-            <div className="flex flex-col items-center">
+          <div className="grid gap-8 border-b border-white/10 pb-8 sm:grid-cols-2 lg:grid-cols-[1.25fr_0.8fr_1fr_1.15fr] lg:gap-10">
+            <div>
               <Link href="/" className="inline-flex items-center gap-2 rounded-xl border border-blue-400/20 bg-blue-400/10 px-3 py-1.5 text-2xl font-black tracking-tight text-white shadow-[0_0_20px_rgba(20,93,255,0.16)]">
                 JGE<span className="text-[#FFD166]">.</span>
               </Link>
@@ -156,7 +156,7 @@ export default function ContactFooter() {
               <p className="text-xs leading-5 text-blue-100/75">{t("& Founder of")} <a href="https://limbiz-test.vercel.app/" target="_blank" rel="noopener noreferrer" className="font-semibold text-white underline underline-offset-2 hover:text-[#FFD166]">LIMBIZ™</a></p>
             </div>
 
-            <div className="flex flex-col items-center">
+            <div>
               <h3 className="text-xs font-extrabold uppercase tracking-[0.16em] text-blue-100/60">{t("Quick Links")}</h3>
               <ul className="mt-4 space-y-2.5">
                 {nav.map((item) => (
@@ -171,7 +171,7 @@ export default function ContactFooter() {
               </ul>
             </div>
 
-            <div className="flex flex-col items-center">
+            <div>
               <h3 className="text-xs font-extrabold uppercase tracking-[0.16em] text-blue-100/60">{t("Contact")}</h3>
               <div className="mt-4 space-y-3 text-sm">
                 <p><span className="block text-[10px] font-bold uppercase tracking-wider text-blue-100/45">{t("Phone & WhatsApp")}</span><a href={phoneLink} className="mt-1 inline-block text-blue-50/85 hover:text-[#FFD166]">{site.phone}</a></p>
@@ -180,7 +180,7 @@ export default function ContactFooter() {
               </div>
             </div>
 
-            <div className="flex flex-col items-center">
+            <div>
               <h3 className="text-xs font-extrabold uppercase tracking-[0.16em] text-blue-100/60">{t("Policies")}</h3>
               <ul className="mt-4 space-y-2 text-xs text-blue-50/65">
                 {policies.map(({ label, href }) => (
@@ -194,7 +194,7 @@ export default function ContactFooter() {
             </div>
           </div>
 
-          <div className="flex flex-col items-center justify-center gap-4 pt-6 text-center">
+          <div className="flex flex-col items-center justify-between gap-4 pt-6 sm:flex-row">
             <div className="flex items-center gap-2.5" aria-label={t("Social profiles")}>
               <a href={site.socials.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="grid size-9 place-items-center rounded-full border border-white/10 bg-white/5 text-white/90 transition hover:text-[#FFD166]">
                 <SocialBrandMark brand="linkedin" />
