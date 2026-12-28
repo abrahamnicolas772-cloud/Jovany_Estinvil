@@ -1,11 +1,10 @@
 import { NextResponse } from "next/server";
-import { createAdminClient } from "@/lib/server/integrations";
 import { getBookById } from "@/lib/shop";
 
 export async function POST(request: Request) {
   if (request.headers.get("origin") !== new URL(request.url).origin) return NextResponse.json({ error: "Invalid origin." }, { status: 403 });
   const secret = process.env.STRIPE_SECRET_KEY;
-  if (!secret || !process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY || !process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.SUPABASE_SERVICE_ROLE_KEY) {
+  if (!secret || !process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY) {
     return NextResponse.json({ error: "Card payment is not connected yet. Please contact us to complete your order." }, { status: 503 });
   }
 
@@ -28,6 +27,8 @@ export async function POST(request: Request) {
 
   const fields = new URLSearchParams({ amount: String(amount), currency: "usd", "payment_method_types[0]": "card", receipt_email: email,
     "metadata[order_type]": "jge_book", "metadata[book_ids]": ids.join(","), "metadata[customer_name]": name });
+  fields.set("metadata[customer_email]", email);
+  fields.set("description", `JGE book order: ${items.map((item) => `${item.edition} ${item.format}`).join(", ")}`);
   if (physical) {
     fields.set("shipping[name]", name);
     fields.set("shipping[address][line1]", address);
@@ -41,18 +42,21 @@ export async function POST(request: Request) {
   if (!response.ok) return NextResponse.json({ error: "Stripe could not prepare this payment. Please try again." }, { status: 502 });
   const intent = await response.json() as { id?: string; client_secret?: string };
   if (!intent.id || !intent.client_secret) return NextResponse.json({ error: "Stripe returned an incomplete payment form." }, { status: 502 });
-  try {
-    const { error } = await createAdminClient().from("shop_orders").insert({
-      stripe_payment_intent_id: intent.id,
-      customer_email: email,
-      customer_name: name,
-      item_ids: ids,
-      shipping_address: physical ? { line1: address, city, state, postal_code: postalCode, country: "US" } : null,
-      status: "awaiting_payment",
-    });
-    if (error) throw error;
-  } catch {
-    return NextResponse.json({ error: "Secure order storage is unavailable. Please try again later." }, { status: 503 });
+  if (process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY) {
+    try {
+      const { createAdminClient } = await import("@/lib/server/integrations");
+      const { error } = await createAdminClient().from("shop_orders").insert({
+        stripe_payment_intent_id: intent.id,
+        customer_email: email,
+        customer_name: name,
+        item_ids: ids,
+        shipping_address: physical ? { line1: address, city, state, postal_code: postalCode, country: "US" } : null,
+        status: "awaiting_payment",
+      });
+      if (error) throw error;
+    } catch {
+      return NextResponse.json({ error: "Secure order storage is unavailable. Please try again later." }, { status: 503 });
+    }
   }
   return NextResponse.json({ clientSecret: intent.client_secret });
 }

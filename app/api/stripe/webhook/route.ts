@@ -37,6 +37,7 @@ export async function POST(request: Request) {
 
   const session = object!;
   if (session.metadata?.order_type === "jge_book" && session.id) {
+    if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.SUPABASE_SERVICE_ROLE_KEY) return NextResponse.json({ received: true });
     const { error } = await createAdminClient().from("shop_orders").update({ status: "paid", paid_at: new Date().toISOString() })
       .eq("stripe_payment_intent_id", session.id).eq("status", "awaiting_payment");
     return NextResponse.json(error ? { error: "Could not record order payment." } : { received: true }, { status: error ? 500 : 200 });
