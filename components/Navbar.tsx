@@ -47,7 +47,7 @@ const searchItems = [
   { label: "Immigration Services", href: "/immigration-services", keywords: "I-130 I-485 N-400 preview" },
   { label: "Client Testimonials", href: "/#testimonials", keywords: "reviews feedback client stories" },
   { label: "Contact", href: "/contact", keywords: "email phone whatsapp help support" },
-  { label: "Book an Appointment", href: "/book", keywords: "book schedule appointment randevou" },
+  { label: "Book an Appointment", href: "/appointment", keywords: "book schedule appointment consultation randevou" },
 ];
 
 type OpenPanel = "search" | "language" | null;
@@ -201,7 +201,7 @@ export default function Navbar() {
             <NavbarAvatar onNavigate={selectNavItem} />
             <span aria-hidden="true" className="mx-1 h-6 w-px bg-slate-200" />
             <a
-              href="/book"
+              href="/appointment"
                 className="group ml-1 inline-flex min-h-12 items-center gap-3 rounded-full border border-[#243759] bg-gradient-to-b from-[#172744] to-[#101B35] py-1.5 pl-5 pr-1.5 text-[13px] font-bold text-white shadow-[0_7px_18px_rgba(16,27,53,0.2)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(16,27,53,0.26)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#145DFF] focus-visible:ring-offset-2"
             >
               {t("Book an Appointment")}
@@ -323,7 +323,7 @@ export default function Navbar() {
               </button>
             </div>
             <a
-              href="/book"
+              href="/appointment"
               onClick={() => setMobileOpen(false)}
               className="group mt-2 flex min-h-12 min-w-0 items-center justify-center gap-2 rounded-full bg-[#101B35] px-3 py-2.5 text-center text-xs font-bold text-white transition hover:bg-[#145DFF] sm:px-4 sm:text-sm"
             >

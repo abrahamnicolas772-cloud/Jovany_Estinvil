@@ -165,6 +165,7 @@ export default function ContactFooter() {
                     {item.label === "Business Development" && <Link href="/immigration-services" className="mt-2 block text-sm text-blue-50/80 transition hover:text-[#FFD166]">{t("Immigration Services")}</Link>}
                   </li>
                 ))}
+                <li><Link href="/appointment" className="text-sm text-blue-50/80 transition hover:text-[#FFD166]">{t("Book an Appointment")}</Link></li>
                 <li><Link href="/shop" className="text-sm text-blue-50/80 transition hover:text-[#FFD166]">{t("Shop")}</Link></li>
                 <li><Link href="/login" className="text-sm text-blue-50/80 transition hover:text-[#FFD166]">{t("Client login")}</Link></li>
                 <li><a href="/book" className="text-sm text-blue-50/80 transition hover:text-[#FFD166]">{t("Book a Tax Appointment")}</a></li>

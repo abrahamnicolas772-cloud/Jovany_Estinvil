@@ -45,6 +45,10 @@ The PDF importer in `scripts/import-policy-pdf.py` requires `pypdf`. If policy t
 
 Copy `.env.example` to `.env.local` for local development and set `NEXT_PUBLIC_GOOGLE_BOOKING_URL` to the HTTPS URL for the business's appointment schedule. Add the same variable in Vercel under **Project Settings → Environment Variables**, enable it for Production, then redeploy. Do not commit `.env.local` or any secret values.
 
+### General consultation appointments
+
+The separate `/appointment` page handles a 30-minute general consultation for $49.99. `/book` remains the tax intake workflow. Run `supabase/migrations/202612270001_consultation_appointments.sql` in the Supabase SQL editor before enabling paid consultation booking. Set `JGE_APPOINTMENT_CALENDAR_URL` to the Google Calendar appointment schedule URL. The secure PayPal flow also requires the existing PayPal client ID and server-only client secret, plus Supabase URL and server-only service role key. The page stays unavailable for payment until all required settings exist. Optional Resend settings send the payment and scheduling email; optional Twilio settings send appointment updates only when the customer separately opts in. Admins can manage paid bookings, reschedules, completed meetings, credits, and PayPal refunds at `/admin/appointments`.
+
 The tax intake form saves requests in Supabase. Standard federal returns can continue to Stripe Checkout once Stripe keys are configured; cases marked for review are sent to the business contact by Resend and optionally Twilio. The client account includes private document upload after payment. Without the relevant production keys and database migration, the form explains that the workflow is not ready and provides an email link.
 
 ### Tax intake, payments, notifications, and document portal

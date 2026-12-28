@@ -96,7 +96,7 @@ export default function Hero() {
                 </span>
               </a>
               <a
-                href="/book"
+                href="/appointment"
                 className="group relative inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-full border border-white/65 bg-white/90 px-12 py-2 text-center text-sm font-extrabold text-[#101B35] shadow-[0_8px_20px_rgba(16,27,53,0.1)] backdrop-blur-md transition duration-300 hover:border-white hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#145DFF] sm:min-h-14 sm:px-12 sm:py-2.5 sm:text-base lg:w-[90%]"
               >
                 <span>{t("Book an Appointment")}</span>
