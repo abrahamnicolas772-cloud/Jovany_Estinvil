@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Plus_Jakarta_Sans, Instrument_Serif } from "next/font/google";
 import { LanguageProvider } from "@/lib/i18n";
 import "./globals.css";
@@ -66,11 +67,26 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
+      <head>
+        <meta
+          name="jge-firebase-config"
+          content={JSON.stringify({
+            apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
+            authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
+            projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
+            storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET,
+            messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
+            appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
+            measurementId: process.env.NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID,
+          })}
+        />
+      </head>
       <body
         className={`${jakarta.variable} ${instrumentSerif.variable} font-sans antialiased`}
       >
         <LanguageProvider>
           {children}
+          <Script src="/firebase-client.js" type="module" strategy="afterInteractive" />
           <script
             type="application/ld+json"
             dangerouslySetInnerHTML={{

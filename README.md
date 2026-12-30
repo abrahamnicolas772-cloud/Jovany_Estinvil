@@ -81,9 +81,11 @@ The site generates a 48 px JGE favicon, an Apple home-screen icon, Open Graph pr
 
 ### Client login and signup
 
-Client accounts use Supabase Auth. Create a Supabase project, then copy its Project URL and publishable key into `.env.local` as `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`. Add the same values to Vercel's Production environment variables and redeploy. Never put a Supabase secret/service-role key in a `NEXT_PUBLIC_` variable or commit it to the repository.
+The `/login` and `/signup` forms use Firebase Authentication. The public Firebase web configuration is read from `NEXT_PUBLIC_FIREBASE_API_KEY`, `NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN`, `NEXT_PUBLIC_FIREBASE_PROJECT_ID`, `NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET`, `NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID`, `NEXT_PUBLIC_FIREBASE_APP_ID`, and optional `NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID`. Copy these variables into `.env.local` for local development. Firebase's modular web SDK is loaded from Google's official CDN; authentication state uses Firebase's browser-local persistence.
 
-In Supabase **Authentication → URL Configuration**, set the Site URL to `https://www.speakwithjovany.com` and add these Redirect URLs: `https://www.speakwithjovany.com/auth/callback`, `http://localhost:3000/auth/callback`, and the matching preview deployment callback while testing previews. Enable email/password and configure the confirmation and password-reset email templates. To use the Google and Apple buttons, also enable each OAuth provider in Supabase and add its provider credentials and callback URL there. Email/password signup, login, password reset, and the protected `/account` page are implemented; provider logins require that dashboard setup.
+In Firebase Console, open **Authentication → Sign-in method** and enable **Email/Password**. Under **Authentication → Settings → Authorized domains**, add `speakwithjovany.com` and `www.speakwithjovany.com`; localhost is available for local development. Email/password signup sends a verification email, login checks verification, and the forgot-password action sends a reset email. Google and Apple buttons call Firebase popup authentication when those providers are enabled. Google also needs its OAuth consent screen/client configuration; Apple needs Apple Developer credentials and a configured return URL.
+
+Add the same public Firebase variables to Vercel Production and redeploy after code changes. Do not put server credentials in these variables. The dashboard content and account data features are intentionally not built yet; Jovany will provide those requirements separately. The older protected `/account` page still uses Supabase and is not part of this Firebase login setup.
 
 ### Pricing and testimonials
 

@@ -974,6 +974,31 @@ Object.assign(translations.es, {
   "Unable to sign out. Please try again.": "No se pudo cerrar sesión. Inténtalo de nuevo.",
 });
 
+Object.assign(translations.ht, {
+  "You are signed in. The client dashboard will be set up in a later step.": "Ou konekte. N ap mete dashboard kliyan an sou pye nan pwochen etap la.",
+  "Google sign-in needs to be enabled in Firebase Authentication.": "Fòk ou aktive koneksyon Google nan Firebase Authentication.",
+  "Apple sign-in needs Apple Developer and Firebase provider setup.": "Koneksyon Apple la bezwen konfigirasyon Apple Developer ak Firebase.",
+  "Check your email to confirm your account before signing in.": "Tcheke imèl ou pou konfime kont lan anvan ou konekte.",
+  "If that email is registered, a password reset link is on its way.": "Si adrès imèl sa a anrejistre, n ap voye yon lyen pou chanje modpas la.",
+  "Enter your email address first, then select Forgot Password.": "Antre adrès imèl ou anvan, epi chwazi Ou bliye modpas la.",
+});
+Object.assign(translations.fr, {
+  "You are signed in. The client dashboard will be set up in a later step.": "Vous êtes connecté. Le tableau de bord client sera configuré à l’étape suivante.",
+  "Google sign-in needs to be enabled in Firebase Authentication.": "La connexion Google doit être activée dans Firebase Authentication.",
+  "Apple sign-in needs Apple Developer and Firebase provider setup.": "La connexion Apple nécessite une configuration Apple Developer et Firebase.",
+  "Check your email to confirm your account before signing in.": "Consultez votre e-mail pour confirmer votre compte avant de vous connecter.",
+  "If that email is registered, a password reset link is on its way.": "Si cette adresse est enregistrée, un lien de réinitialisation du mot de passe vous sera envoyé.",
+  "Enter your email address first, then select Forgot Password.": "Saisissez d’abord votre adresse e-mail, puis sélectionnez Mot de passe oublié.",
+});
+Object.assign(translations.es, {
+  "You are signed in. The client dashboard will be set up in a later step.": "Ya inició sesión. El panel del cliente se configurará en el siguiente paso.",
+  "Google sign-in needs to be enabled in Firebase Authentication.": "Debe habilitar el inicio de sesión con Google en Firebase Authentication.",
+  "Apple sign-in needs Apple Developer and Firebase provider setup.": "El inicio de sesión con Apple requiere configurar Apple Developer y Firebase.",
+  "Check your email to confirm your account before signing in.": "Revise su correo para confirmar la cuenta antes de iniciar sesión.",
+  "If that email is registered, a password reset link is on its way.": "Si ese correo está registrado, recibirá un enlace para restablecer la contraseña.",
+  "Enter your email address first, then select Forgot Password.": "Primero escriba su correo y luego seleccione ¿Olvidaste tu contraseña?.",
+});
+
 Object.assign(translations.ht, { "& Founder of LIMBIZ™": "& Fondatè LIMBIZ™" });
 Object.assign(translations.fr, { "& Founder of LIMBIZ™": "& Fondateur de LIMBIZ™" });
 Object.assign(translations.es, { "& Founder of LIMBIZ™": "& Fundador de LIMBIZ™" });

@@ -1,17 +1,15 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Apple, ArrowLeft, ArrowRight, Eye, EyeOff } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import { useLanguage } from "@/lib/i18n";
-import { createClient, isSupabaseConfigured } from "@/lib/supabase/client";
+import { firebaseSendPasswordReset, firebaseSignIn, firebaseSignInWithProvider, firebaseSignUp, isFirebaseConfigured } from "@/lib/firebase-auth";
 import AccountSidePanel from "@/components/AccountSidePanel";
 
 export default function AccountAccess({ mode }: { mode: "login" | "signup" }) {
   const { t } = useLanguage();
-  const router = useRouter();
   const isSignup = mode === "signup";
   const [showPassword, setShowPassword] = useState(false);
   const [notice, setNotice] = useState("");
@@ -20,7 +18,7 @@ export default function AccountAccess({ mode }: { mode: "login" | "signup" }) {
   const submitForm = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setNotice("");
-    if (!isSupabaseConfigured()) {
+    if (!isFirebaseConfigured()) {
       setNotice(t("Client login is not configured yet. Please try again later or contact Jovany."));
       return;
     }
@@ -29,32 +27,14 @@ export default function AccountAccess({ mode }: { mode: "login" | "signup" }) {
     const form = new FormData(event.currentTarget);
     const email = String(form.get("email") ?? "").trim();
     const password = String(form.get("password") ?? "");
-    const supabase = createClient();
     try {
       if (isSignup) {
         const fullName = String(form.get("fullName") ?? "").trim();
-        const { data, error } = await supabase.auth.signUp({
-          email,
-          password,
-          options: {
-            data: { full_name: fullName },
-            emailRedirectTo: `${window.location.origin}/auth/callback?next=/account`,
-          },
-        });
-        if (error) throw error;
-        if (data.session) {
-          router.replace("/account");
-          router.refresh();
-        } else {
-          setNotice(t("Check your email to confirm your account before signing in."));
-        }
+        await firebaseSignUp(email, password, fullName);
+        setNotice(t("Check your email to confirm your account before signing in."));
       } else {
-        const { error } = await supabase.auth.signInWithPassword({ email, password });
-        if (error) throw error;
-        const requestedNext = new URLSearchParams(window.location.search).get("next");
-        const next = requestedNext?.startsWith("/") && !requestedNext.startsWith("//") ? requestedNext : "/account";
-        router.replace(next);
-        router.refresh();
+        await firebaseSignIn(email, password);
+        setNotice(t("You are signed in. The client dashboard will be set up in a later step."));
       }
     } catch (error) {
       setNotice(error instanceof Error ? error.message : t("Unable to complete sign-in. Please try again."));
@@ -65,20 +45,17 @@ export default function AccountAccess({ mode }: { mode: "login" | "signup" }) {
 
   const signInWithProvider = async (provider: "google" | "apple") => {
     setNotice("");
-    if (!isSupabaseConfigured()) {
+    if (!isFirebaseConfigured()) {
       setNotice(t("Client login is not configured yet. Please try again later or contact Jovany."));
       return;
     }
     setBusy(true);
-    const supabase = createClient();
-    const { error } = await supabase.auth.signInWithOAuth({
-      provider,
-      options: { redirectTo: `${window.location.origin}/auth/callback?next=/account` },
-    });
-    if (error) {
-      setNotice(error.message);
-      setBusy(false);
-    }
+    try {
+      await firebaseSignInWithProvider(provider);
+      setNotice(t("You are signed in. The client dashboard will be set up in a later step."));
+    } catch (error) {
+      setNotice(error instanceof Error ? error.message : t("Unable to complete sign-in. Please try again."));
+    } finally { setBusy(false); }
   };
 
   const sendPasswordReset = async () => {
@@ -87,16 +64,17 @@ export default function AccountAccess({ mode }: { mode: "login" | "signup" }) {
       setNotice(t("Enter your email address first, then select Forgot Password."));
       return;
     }
-    if (!isSupabaseConfigured()) {
+    if (!isFirebaseConfigured()) {
       setNotice(t("Client login is not configured yet. Please try again later or contact Jovany."));
       return;
     }
     setBusy(true);
-    const supabase = createClient();
-    const { error } = await supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: `${window.location.origin}/auth/callback?next=/account/update-password`,
-    });
-    setNotice(error ? error.message : t("If that email is registered, a password reset link is on its way."));
+    try {
+      await firebaseSendPasswordReset(email);
+      setNotice(t("If that email is registered, a password reset link is on its way."));
+    } catch (error) {
+      setNotice(error instanceof Error ? error.message : t("Unable to complete sign-in. Please try again."));
+    }
     setBusy(false);
   };
 
