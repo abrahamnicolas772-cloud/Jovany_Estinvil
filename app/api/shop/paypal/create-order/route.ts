@@ -14,7 +14,11 @@ export async function POST(request: Request) {
   const purchaseUnit: Record<string, unknown> = {
     custom_id: paypalOrderSignature(order, config.clientSecret),
     description: "JGE business book order",
-    amount: { currency_code: "USD", value: (order.total / 100).toFixed(2) },
+    amount: {
+      currency_code: "USD",
+      value: (order.total / 100).toFixed(2),
+      breakdown: { item_total: { currency_code: "USD", value: (order.total / 100).toFixed(2) } },
+    },
     items: order.items.map((item) => ({
       name: `${item.edition} ${item.format} · 28 Essential Steps`,
       quantity: "1",
@@ -38,7 +42,14 @@ export async function POST(request: Request) {
     }),
     cache: "no-store",
   });
-  if (!response.ok) return NextResponse.json({ error: "PayPal could not create the order. Please try again." }, { status: 502 });
+  if (!response.ok) {
+    const failure = await response.json().catch(() => null) as { name?: unknown; message?: unknown; details?: Array<{ issue?: unknown; description?: unknown }> } | null;
+    const issue = typeof failure?.details?.[0]?.issue === "string" ? failure.details[0].issue : "";
+    const description = typeof failure?.details?.[0]?.description === "string" ? failure.details[0].description : "";
+    const providerMessage = [typeof failure?.name === "string" ? failure.name : "", issue, description || (typeof failure?.message === "string" ? failure.message : "")]
+      .filter(Boolean).join(": ").slice(0, 300);
+    return NextResponse.json({ error: providerMessage ? `PayPal order error: ${providerMessage}` : "PayPal could not create the order. Please try again." }, { status: 502 });
+  }
   const result = await response.json() as { id?: unknown };
   if (typeof result.id !== "string") return NextResponse.json({ error: "PayPal returned an incomplete order." }, { status: 502 });
   return NextResponse.json({ orderId: result.id });
