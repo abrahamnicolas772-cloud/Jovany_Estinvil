@@ -1,0 +1,34 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{userId} {
+      function ownsProfile() {
+        return request.auth != null && request.auth.uid == userId;
+      }
+
+      allow read: if ownsProfile();
+      allow create: if ownsProfile()
+        && request.resource.data.uid == userId
+        && request.resource.data.keys().hasOnly(['uid', 'email', 'displayName', 'preferredLanguage', 'termsAcceptedAt', 'createdAt', 'updatedAt'])
+        && request.resource.data.email is string
+        && request.resource.data.displayName is string
+        && request.resource.data.preferredLanguage in ['en', 'ht', 'fr', 'es']
+        && request.resource.data.termsAcceptedAt is string
+        && request.resource.data.createdAt is timestamp
+        && request.resource.data.updatedAt is timestamp;
+      allow update: if ownsProfile()
+        && request.resource.data.uid == userId
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['email', 'displayName', 'preferredLanguage', 'termsAcceptedAt', 'updatedAt'])
+        && request.resource.data.email is string
+        && request.resource.data.displayName is string
+        && request.resource.data.preferredLanguage in ['en', 'ht', 'fr', 'es']
+        && request.resource.data.termsAcceptedAt is string
+        && request.resource.data.updatedAt is timestamp;
+      allow delete: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

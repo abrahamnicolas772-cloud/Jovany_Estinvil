@@ -6,6 +6,7 @@ import { CardCvcElement, CardExpiryElement, CardNumberElement, Elements, useElem
 import { loadStripe } from "@stripe/stripe-js";
 import { getBookById, isBook } from "@/lib/shop";
 import PayPalCheckoutButton from "@/components/PayPalCheckoutButton";
+import type { DigitalDownload } from "@/lib/server/digital-books";
 
 const storageKey = "jge-shop-cart";
 const publicKey = process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY;
@@ -25,6 +26,8 @@ export default function ShopCheckout() {
   const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState(false);
   const [complete, setComplete] = useState(false);
+  const [downloads, setDownloads] = useState<DigitalDownload[]>([]);
+  const [deliveryNotice, setDeliveryNotice] = useState("");
   useEffect(() => {
     try {
       const raw: unknown = JSON.parse(localStorage.getItem(storageKey) || "[]");
@@ -35,12 +38,14 @@ export default function ShopCheckout() {
   const total = items.reduce((sum, item) => sum + Math.round(Number(item.price.slice(1)) * 100), 0);
   const physical = items.some(item => item.shipping);
 
-  if (complete) return <section className="mx-auto max-w-2xl rounded-2xl border border-slate-200 bg-white p-10 text-center shadow-sm"><div className="mx-auto grid size-12 place-items-center rounded-full bg-emerald-50 text-emerald-700">✓</div><h2 className="mt-4 text-2xl font-bold text-[#101B35]">Payment completed</h2><p className="mt-2 text-sm text-slate-600">Your order is being processed.</p><Link href="/shop" className="mt-6 inline-flex rounded-full bg-[#101B35] px-5 py-3 text-sm font-bold text-white">Continue shopping</Link></section>;
+  if (complete) return <section className="mx-auto max-w-2xl rounded-2xl border border-slate-200 bg-white p-7 text-center shadow-sm sm:p-10"><div className="mx-auto grid size-12 place-items-center rounded-full bg-emerald-50 text-emerald-700">✓</div><h2 className="mt-4 text-2xl font-bold text-[#101B35]">Payment completed</h2><p className="mt-2 text-sm text-slate-600">Your order is being processed.</p>{downloads.length > 0 && <div className="mx-auto mt-6 max-w-md rounded-xl border border-slate-200 bg-slate-50 p-4 text-left"><h3 className="text-sm font-bold text-[#101B35]">Your digital books</h3><p className="mt-1 text-xs text-slate-600">Download links expire in 24 hours. Save your files now.</p><div className="mt-3 space-y-2">{downloads.map((download) => <a key={download.id} href={download.url} className="block rounded-lg bg-[#101B35] px-4 py-2.5 text-center text-sm font-semibold text-white hover:bg-[#145DFF]">Download {download.label}</a>)}</div></div>}{deliveryNotice && <p role="status" className="mx-auto mt-4 max-w-md text-sm text-amber-800">{deliveryNotice}</p>}<Link href="/shop" className="mt-6 inline-flex rounded-full bg-[#101B35] px-5 py-3 text-sm font-bold text-white">Continue shopping</Link></section>;
   if (!items.length) return <section className="mx-auto max-w-xl rounded-2xl border border-slate-200 bg-white p-10 text-center shadow-sm"><p className="text-slate-600">Your cart is empty.</p><Link href="/shop" className="mt-5 inline-flex rounded-full bg-[#101B35] px-5 py-3 text-sm font-bold text-white">Return to shop</Link></section>;
 
-  function completeOrder() {
+  function completeOrder(links: DigitalDownload[] = [], deliveryMessage = "") {
     localStorage.removeItem(storageKey);
     window.dispatchEvent(new Event("jge-cart-change"));
+    setDownloads(links);
+    setDeliveryNotice(deliveryMessage);
     setComplete(true);
   }
 
@@ -62,7 +67,7 @@ export default function ShopCheckout() {
         {physical && <div className="mt-4 grid grid-cols-2 gap-2"><label className="col-span-2 text-[10px] font-medium text-[#253653]">Shipping address<input required value={address} onChange={event => setAddress(event.target.value)} autoComplete="address-line1" className="mt-1 h-8 w-full rounded border border-[#AABBDD] bg-white/45 px-2" /></label><label className="text-[10px] font-medium text-[#253653]">City<input required value={city} onChange={event => setCity(event.target.value)} autoComplete="address-level2" className="mt-1 h-8 w-full rounded border border-[#AABBDD] bg-white/45 px-2" /></label><label className="text-[10px] font-medium text-[#253653]">State<input required value={state} onChange={event => setState(event.target.value)} autoComplete="address-level1" className="mt-1 h-8 w-full rounded border border-[#AABBDD] bg-white/45 px-2" /></label><label className="text-[10px] font-medium text-[#253653]">ZIP Code<input required value={postalCode} onChange={event => setPostalCode(event.target.value)} autoComplete="postal-code" className="mt-1 h-8 w-full rounded border border-[#AABBDD] bg-white/45 px-2" /></label><p className="self-end text-[10px] text-slate-500">United States</p></div>}
         <label className="mt-3 block text-[11px] font-semibold text-[#101B35]">Send invoice to<input type="email" value={email} onChange={event => setEmail(event.target.value)} autoComplete="email" required placeholder="Enter your email address here" className="mt-1 h-9 w-full rounded-md border border-slate-300 bg-white px-3 text-xs outline-none focus:border-[#145DFF] focus:ring-2 focus:ring-blue-100" /></label>
         {stripeEnabled ? <StripeSubmit ids={ids} name={name} email={email} physical={physical} address={address} city={city} state={state} postalCode={postalCode} busy={busy} setBusy={setBusy} setNotice={setNotice} onSuccess={completeOrder} /> : <button type="button" disabled className="mt-5 w-full rounded-md bg-[#101B35] px-4 py-[10px] text-[11px] font-semibold text-white opacity-65">Card payments are not activated yet</button>}
-        {paypalClientId && <div className="mt-4 border-t border-slate-100 pt-4"><p className="mb-3 text-center text-[10px] font-medium text-slate-500">Or pay securely with PayPal</p><PayPalCheckoutButton clientId={paypalClientId} order={{ ids, name, email, address, city, state, postalCode }} setBusy={setBusy} setNotice={setNotice} onSuccess={completeOrder} /></div>}
+        {paypalClientId && <div className="mt-4 border-t border-slate-100 pt-4"><p className="mb-3 text-center text-[10px] font-medium text-slate-500">Or pay securely with PayPal</p><PayPalCheckoutButton clientId={paypalClientId} order={{ ids, name, email, address, city, state, postalCode }} setBusy={setBusy} setNotice={setNotice} onSuccess={(links) => completeOrder(links)} /></div>}
       </form>
       <div className="mt-4 flex items-center justify-between text-xs"><Link href="/cart" className="text-slate-500 underline">← Go back</Link><Link href="/" className="font-semibold text-[#101B35] underline decoration-[#145DFF] underline-offset-2">Back to Home</Link></div>
     </div>
@@ -71,7 +76,7 @@ export default function ShopCheckout() {
 
 function StripeSubmit({ ids, name, email, physical, address, city, state, postalCode, busy, setBusy, setNotice, onSuccess }: {
   ids: string[]; name: string; email: string; physical: boolean; address: string; city: string; state: string; postalCode: string; busy: boolean;
-  setBusy: (value: boolean) => void; setNotice: (value: string) => void; onSuccess: () => void;
+  setBusy: (value: boolean) => void; setNotice: (value: string) => void; onSuccess: (downloads?: DigitalDownload[], deliveryMessage?: string) => void;
 }) {
   const stripe = useStripe();
   const elements = useElements();
@@ -83,11 +88,19 @@ function StripeSubmit({ ids, name, email, physical, address, city, state, postal
     try {
       const response = await fetch("/api/shop/payment-intent", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ids, name, email, address, city, state, postalCode }) });
       const data = await response.json();
-      if (!response.ok || typeof data.clientSecret !== "string") throw new Error(data.error || "Payment could not start.");
+      if (!response.ok || typeof data.clientSecret !== "string" || typeof data.paymentIntentId !== "string") throw new Error(data.error || "Payment could not start.");
       const result = await stripe.confirmCardPayment(data.clientSecret, { payment_method: { card, billing_details: { name, email } } });
       if (result.error) throw new Error(result.error.message || "Card payment was declined.");
       if (result.paymentIntent?.status !== "succeeded") throw new Error("Payment needs another step. Please try again or contact us.");
-      onSuccess();
+      try {
+        const delivery = await fetch("/api/shop/digital-download-links", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ paymentIntentId: data.paymentIntentId }) });
+        const deliveryData = await delivery.json();
+        if (!delivery.ok) throw new Error("Payment completed, but the download link could not be prepared.");
+        onSuccess(Array.isArray(deliveryData.downloads) ? deliveryData.downloads : []);
+      } catch {
+        onSuccess([], "Your payment went through. Contact JGE for your digital download link; please do not pay again.");
+        // Payment is already captured. Never prompt the customer to pay again for a delivery-link error.
+      }
     } catch (error) { setNotice(error instanceof Error ? error.message : "Payment could not be completed."); }
     finally { setBusy(false); }
   }

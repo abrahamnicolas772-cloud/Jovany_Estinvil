@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Script from "next/script";
+import type { DigitalDownload } from "@/lib/server/digital-books";
 
 type OrderDetails = { ids: string[]; name: string; email: string; address: string; city: string; state: string; postalCode: string };
 type ButtonInstance = { render: (target: HTMLElement) => Promise<void>; close?: () => Promise<void> };
@@ -21,7 +22,7 @@ export default function PayPalCheckoutButton({ clientId, order, setBusy, setNoti
   order: OrderDetails;
   setBusy: (value: boolean) => void;
   setNotice: (value: string) => void;
-  onSuccess: () => void;
+  onSuccess: (downloads?: DigitalDownload[], deliveryMessage?: string) => void;
 }) {
   const container = useRef<HTMLDivElement>(null);
   const orderRef = useRef(order);
@@ -62,7 +63,7 @@ export default function PayPalCheckoutButton({ clientId, order, setBusy, setNoti
           });
           const result = await response.json();
           if (!response.ok || result.completed !== true) throw new Error(result.error || "PayPal could not confirm the payment.");
-          callbacksRef.current.onSuccess();
+          callbacksRef.current.onSuccess(Array.isArray(result.downloads) ? result.downloads : []);
         } catch (error) {
           callbacksRef.current.setNotice(error instanceof Error ? error.message : "PayPal could not confirm the payment.");
         } finally { callbacksRef.current.setBusy(false); }

@@ -1,22 +1,37 @@
 "use client";
 
-export type FirebaseClientUser = { uid: string; email: string; displayName: string; emailVerified: boolean };
+export type FirebaseClientUser = { uid: string; email: string; displayName: string; emailVerified: boolean; preferredLanguage?: string };
 type FirebaseUser = { uid: string; email: string | null; displayName: string | null; emailVerified: boolean };
 type FirebaseCredential = { user: FirebaseUser };
 type FirebaseProvider = { providerId: string };
+export type FirebaseMfaFactor = { uid: string; phoneNumber: string };
 
 export type FirebaseBrowserApi = {
   auth: unknown;
+  setPersistence: (remember: boolean) => Promise<void>;
+  currentUser: () => FirebaseUser | null;
   createUserWithEmailAndPassword: (auth: unknown, email: string, password: string) => Promise<FirebaseCredential>;
   signInWithEmailAndPassword: (auth: unknown, email: string, password: string) => Promise<FirebaseCredential>;
   sendEmailVerification: (user: FirebaseUser) => Promise<void>;
-  sendPasswordResetEmail: (auth: unknown, email: string) => Promise<void>;
+  sendPasswordResetEmail: (auth: unknown, email: string, settings?: { url: string; handleCodeInApp: boolean }) => Promise<void>;
   updateProfile: (user: FirebaseUser, profile: { displayName: string }) => Promise<void>;
   signOut: (auth: unknown) => Promise<void>;
   signInWithPopup: (auth: unknown, provider: FirebaseProvider) => Promise<FirebaseCredential>;
   GoogleAuthProvider: new () => FirebaseProvider;
-  OAuthProvider: new (providerId: string) => FirebaseProvider;
   onAuthStateChanged: (auth: unknown, callback: (user: FirebaseUser | null) => void) => () => void;
+  saveProfile: (user: FirebaseUser, profile: { displayName?: string; preferredLanguage: string; termsAcceptedAt: string }) => Promise<void>;
+  getProfile: (user: FirebaseUser) => Promise<Record<string, unknown> | null>;
+  beginMfaSignIn: (error: unknown, container: HTMLElement) => Promise<void>;
+  resendMfaSignIn: (container: HTMLElement) => Promise<void>;
+  finishMfaSignIn: (code: string) => Promise<FirebaseUser>;
+  beginMfaEnrollment: (phoneNumber: string, container: HTMLElement) => Promise<void>;
+  finishMfaEnrollment: (code: string) => Promise<void>;
+  getMfaFactors: () => FirebaseMfaFactor[];
+  removeMfaFactor: (uid: string) => Promise<void>;
+  verifyResetCode: (code: string) => Promise<string>;
+  finishPasswordReset: (code: string, password: string) => Promise<void>;
+  updateAccountProfile: (displayName: string, preferredLanguage: string) => Promise<void>;
+  updateAccountEmail: (email: string, password: string) => Promise<void>;
 };
 
 declare global {
@@ -52,13 +67,14 @@ function friendlyFirebaseError(error: unknown) {
     "auth/invalid-credential": "The email or password is incorrect.",
     "auth/user-not-found": "The email or password is incorrect.",
     "auth/wrong-password": "The email or password is incorrect.",
-    "auth/weak-password": "Choose a password with at least 8 characters.",
+    "auth/weak-password": "Choose a stronger password with at least 15 characters.",
     "auth/too-many-requests": "Too many attempts. Wait a little and try again.",
     "auth/operation-not-allowed": "Enable this sign-in method in Firebase Authentication, then try again.",
     "auth/unauthorized-domain": "Add speakwithjovany.com and www.speakwithjovany.com to Firebase Authentication authorized domains.",
     "auth/popup-blocked": "Allow pop-ups for this site to continue signing in.",
     "auth/popup-closed-by-user": "The sign-in window was closed before completion.",
     "auth/account-exists-with-different-credential": "An account already exists with this email. Use its original sign-in method.",
+    "permission-denied": "Your account was created, but the secure profile could not be saved. Contact JGE before continuing.",
   };
   return messages[code] || (error instanceof Error ? error.message : "Firebase could not complete this request. Check the Firebase Authentication setup and try again.");
 }
@@ -67,19 +83,28 @@ function userResult(user: FirebaseUser): FirebaseClientUser {
   return { uid: user.uid, email: user.email || "", displayName: user.displayName || "", emailVerified: user.emailVerified };
 }
 
-export async function firebaseSignUp(email: string, password: string, displayName: string) {
+export async function firebaseSignUp(email: string, password: string, displayName: string, preferredLanguage: string, acceptedTerms: boolean) {
   try {
+    if (password.length < 15 || password.length > 128 || !/[a-z]/.test(password) || !/[A-Z]/.test(password) || !/[0-9]/.test(password) || !/[^A-Za-z0-9]/.test(password)) throw new Error("Use 15–128 characters with uppercase and lowercase letters, a number, and a symbol.");
+    if (displayName.trim().length < 2 || displayName.trim().length > 100) throw new Error("Enter a name between 2 and 100 characters.");
+    if (!["en", "ht", "fr", "es"].includes(preferredLanguage)) throw new Error("Choose a supported preferred language.");
+    if (!acceptedTerms) throw new Error("Accept the Terms of Service and Privacy Policy to create your account.");
     const api = await firebaseReady();
     const credential = await api.createUserWithEmailAndPassword(api.auth, email.trim(), password);
     await api.updateProfile(credential.user, { displayName: displayName.trim() });
+    let profileSaved = true;
+    try { await api.saveProfile(credential.user, { displayName: displayName.trim(), preferredLanguage, termsAcceptedAt: new Date().toISOString() }); }
+    catch { profileSaved = false; }
     await api.sendEmailVerification(credential.user);
     await api.signOut(api.auth);
+    if (!profileSaved) throw new Error("Your account was created and a verification email was sent, but the secure profile could not be saved. Contact JGE before using the portal.");
   } catch (error) { throw new Error(friendlyFirebaseError(error)); }
 }
 
-export async function firebaseSignIn(email: string, password: string): Promise<FirebaseClientUser> {
+export async function firebaseSignIn(email: string, password: string, remember = false, recaptchaContainer?: HTMLElement | null): Promise<FirebaseClientUser | null> {
   try {
     const api = await firebaseReady();
+    await api.setPersistence(remember);
     const credential = await api.signInWithEmailAndPassword(api.auth, email.trim(), password);
     if (!credential.user.emailVerified) {
       try { await api.sendEmailVerification(credential.user); } catch { /* Keep the account signed out if verification email fails. */ }
@@ -87,23 +112,107 @@ export async function firebaseSignIn(email: string, password: string): Promise<F
       throw new Error("Check your email and verify your address before logging in. A new verification email was sent when possible.");
     }
     return userResult(credential.user);
-  } catch (error) { throw new Error(friendlyFirebaseError(error)); }
+  } catch (error) {
+    const api = await firebaseReady();
+    if (error && typeof error === "object" && "code" in error && error.code === "auth/multi-factor-auth-required" && recaptchaContainer) {
+      await api.beginMfaSignIn(error, recaptchaContainer);
+      return null;
+    }
+    throw new Error(friendlyFirebaseError(error));
+  }
 }
 
-export async function firebaseSignInWithProvider(provider: "google" | "apple"): Promise<FirebaseClientUser> {
+export async function firebaseSignInWithProvider(preferredLanguage: string, acceptedTerms: boolean, remember = false, recaptchaContainer?: HTMLElement | null): Promise<FirebaseClientUser | null> {
   try {
+    if (!acceptedTerms) throw new Error("Accept the Terms of Service and Privacy Policy before continuing with Google.");
     const api = await firebaseReady();
-    const credential = provider === "google"
-      ? await api.signInWithPopup(api.auth, new api.GoogleAuthProvider())
-      : await api.signInWithPopup(api.auth, new api.OAuthProvider("apple.com"));
+    await api.setPersistence(remember);
+    const credential = await api.signInWithPopup(api.auth, new api.GoogleAuthProvider());
+    const profile = await api.getProfile(credential.user);
+    try {
+      await api.saveProfile(credential.user, {
+        displayName: credential.user.displayName || "",
+        preferredLanguage: typeof profile?.preferredLanguage === "string" ? profile.preferredLanguage : preferredLanguage,
+        termsAcceptedAt: typeof profile?.termsAcceptedAt === "string" ? profile.termsAcceptedAt : new Date().toISOString(),
+      });
+    } catch (error) {
+      if (!(error && typeof error === "object" && "code" in error && String(error.code).includes("permission-denied"))) throw error;
+    }
     return userResult(credential.user);
-  } catch (error) { throw new Error(friendlyFirebaseError(error)); }
+  } catch (error) {
+    const api = await firebaseReady();
+    if (error && typeof error === "object" && "code" in error && error.code === "auth/multi-factor-auth-required" && recaptchaContainer) {
+      await api.beginMfaSignIn(error, recaptchaContainer);
+      return null;
+    }
+    throw new Error(friendlyFirebaseError(error));
+  }
+}
+
+export async function firebaseFinishMfaSignIn(code: string) {
+  try { const api = await firebaseReady(); return userResult(await api.finishMfaSignIn(code)); }
+  catch (error) { throw new Error(friendlyFirebaseError(error)); }
+}
+
+export async function firebaseResendMfaSignIn(container: HTMLElement) {
+  try { const api = await firebaseReady(); await api.resendMfaSignIn(container); }
+  catch (error) { throw new Error(friendlyFirebaseError(error)); }
+}
+
+export async function firebaseStartMfaEnrollment(phoneNumber: string, container: HTMLElement) {
+  try { const api = await firebaseReady(); await api.beginMfaEnrollment(phoneNumber, container); }
+  catch (error) { throw new Error(friendlyFirebaseError(error)); }
+}
+
+export async function firebaseFinishMfaEnrollment(code: string) {
+  try { const api = await firebaseReady(); await api.finishMfaEnrollment(code); }
+  catch (error) { throw new Error(friendlyFirebaseError(error)); }
+}
+
+export async function firebaseGetMfaFactors() {
+  const api = await firebaseReady();
+  return api.getMfaFactors();
+}
+
+export async function firebaseRemoveMfaFactor(uid: string) {
+  try { const api = await firebaseReady(); await api.removeMfaFactor(uid); }
+  catch (error) { throw new Error(friendlyFirebaseError(error)); }
 }
 
 export async function firebaseSendPasswordReset(email: string) {
   try {
     const api = await firebaseReady();
-    await api.sendPasswordResetEmail(api.auth, email.trim());
+    await api.sendPasswordResetEmail(api.auth, email.trim(), { url: `${window.location.origin}/account/update-password`, handleCodeInApp: true });
+  } catch (error) { throw new Error(friendlyFirebaseError(error)); }
+}
+
+export async function firebaseVerifyResetCode(code: string) {
+  try { const api = await firebaseReady(); return await api.verifyResetCode(code); }
+  catch (error) { throw new Error(friendlyFirebaseError(error)); }
+}
+
+export async function firebaseCompletePasswordReset(code: string, password: string) {
+  try {
+    if (password.length < 15 || password.length > 128 || !/[a-z]/.test(password) || !/[A-Z]/.test(password) || !/[0-9]/.test(password) || !/[^A-Za-z0-9]/.test(password)) throw new Error("Use 15–128 characters with uppercase and lowercase letters, a number, and a symbol.");
+    const api = await firebaseReady();
+    await api.finishPasswordReset(code, password);
+  } catch (error) { throw new Error(friendlyFirebaseError(error)); }
+}
+
+export async function firebaseUpdateAccountProfile(displayName: string, preferredLanguage: string) {
+  try {
+    if (displayName.trim().length < 2 || displayName.trim().length > 100) throw new Error("Enter a name between 2 and 100 characters.");
+    if (!["en", "ht", "fr", "es"].includes(preferredLanguage)) throw new Error("Choose a supported preferred language.");
+    const api = await firebaseReady();
+    await api.updateAccountProfile(displayName.trim(), preferredLanguage);
+  } catch (error) { throw new Error(friendlyFirebaseError(error)); }
+}
+
+export async function firebaseUpdateAccountEmail(email: string, password: string) {
+  try {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) throw new Error("Enter a valid email address.");
+    const api = await firebaseReady();
+    await api.updateAccountEmail(email.trim(), password);
   } catch (error) { throw new Error(friendlyFirebaseError(error)); }
 }
 
@@ -120,4 +229,12 @@ export function subscribeFirebaseUser(callback: (user: FirebaseClientUser | null
 export async function firebaseSignOut() {
   try { const api = await firebaseReady(); await api.signOut(api.auth); }
   catch (error) { throw new Error(friendlyFirebaseError(error)); }
+}
+
+export async function firebaseCurrentProfile() {
+  const api = await firebaseReady();
+  const user = api.currentUser();
+  if (!user) return null;
+  const profile = await api.getProfile(user);
+  return { user: userResult(user), profile };
 }

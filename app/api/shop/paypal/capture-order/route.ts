@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { paypalAccessToken, paypalConfig, paypalOrderSignature, safeEqual, validatePayPalOrder } from "@/lib/server/paypal";
+import { digitalBookDownloads } from "@/lib/server/digital-books";
 
 export async function POST(request: Request) {
   if (request.headers.get("origin") !== new URL(request.url).origin) return NextResponse.json({ error: "Invalid origin." }, { status: 403 });
@@ -25,7 +26,7 @@ export async function POST(request: Request) {
   if (!unit?.custom_id || !safeEqual(unit.custom_id, expectedSignature) || unit.amount?.currency_code !== "USD" || unit.amount.value !== expectedAmount) {
     return NextResponse.json({ error: "PayPal order details did not match your cart." }, { status: 400 });
   }
-  if (details.status === "COMPLETED") return NextResponse.json({ completed: true });
+  if (details.status === "COMPLETED") return NextResponse.json({ completed: true, downloads: digitalBookDownloads(order.ids, "paypal", orderId, config.clientSecret) });
   if (details.status !== "APPROVED") return NextResponse.json({ error: "PayPal has not approved this payment." }, { status: 400 });
   const response = await fetch(`${config.baseUrl}/v2/checkout/orders/${encodeURIComponent(orderId)}/capture`, {
     method: "POST",
@@ -37,5 +38,5 @@ export async function POST(request: Request) {
   if (!response.ok || result?.status !== "COMPLETED" || capture?.status !== "COMPLETED" || capture.amount?.currency_code !== "USD" || capture.amount.value !== expectedAmount) {
     return NextResponse.json({ error: "PayPal could not confirm the captured payment. Contact us before trying again." }, { status: 502 });
   }
-  return NextResponse.json({ completed: true });
+  return NextResponse.json({ completed: true, downloads: digitalBookDownloads(order.ids, "paypal", orderId, config.clientSecret) });
 }

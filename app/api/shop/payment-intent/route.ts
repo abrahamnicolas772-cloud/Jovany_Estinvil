@@ -58,5 +58,5 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Secure order storage is unavailable. Please try again later." }, { status: 503 });
     }
   }
-  return NextResponse.json({ clientSecret: intent.client_secret });
+  return NextResponse.json({ clientSecret: intent.client_secret, paymentIntentId: intent.id });
 }
