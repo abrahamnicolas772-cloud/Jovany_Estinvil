@@ -1,7 +1,8 @@
 "use client";
 import { useState, useSyncExternalStore } from "react";
 import Link from "next/link";
-import { BookOpen, ShoppingCart, Trash2 } from "lucide-react";
+import Image from "next/image";
+import { ShoppingCart, Trash2 } from "lucide-react";
 import { isBook, shopItems, bookTitle, editions, formats } from "@/lib/shop";
 import { useLanguage } from "@/lib/i18n";
 import ShopCheckout from "@/components/ShopCheckout";
@@ -38,11 +39,11 @@ export function ShopCatalog() {
   return <div className="space-y-10">
     <section aria-labelledby="books-title" className="overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-sm">
       <div className="grid gap-7 bg-gradient-to-br from-[#101B35] to-[#194884] p-6 text-white sm:p-10 md:grid-cols-[0.7fr_1.3fr] md:items-center">
-        <div className="mx-auto w-full max-w-52 rounded-r-xl border-l-8 border-[#E2B343] bg-gradient-to-br from-[#214F86] to-[#101B35] p-5 shadow-[12px_16px_30px_rgba(0,0,0,.3)]">
-          <BookOpen className="text-[#FFD166]" size={27} aria-hidden="true" />
-          <p className="mt-5 font-heading text-3xl font-black leading-none">28</p>
-          <p className="mt-2 text-lg font-extrabold leading-tight">Essential Steps to Build a Strong and Successful Business in the United States</p>
-          <p className="mt-5 text-[10px] font-bold tracking-widest text-[#FFD166]">J. G. ESTINVIL</p>
+        <div className="mx-auto w-full max-w-52">
+          <div className="overflow-hidden rounded-r-lg border-l-[5px] border-[#FFD166] bg-white shadow-[12px_16px_30px_rgba(0,0,0,.3)]">
+            <Image src="/books/28-steps-business-en.png" alt="28 Essential Steps to Build a Strong and Successful Business in the United States, by Jovany G. Estinvil" width={660} height={1000} priority className="block h-auto w-full" />
+          </div>
+          <p className="mt-3 text-center text-[10px] font-bold uppercase tracking-[.2em] text-blue-100">JGE <span className="px-1.5 text-[#FFD166]">|</span> LIMBIZ™</p>
         </div>
         <div>
           <p className="text-xs font-bold uppercase tracking-[.2em] text-[#FFD166]">{t("Featured Book")}</p>
@@ -65,6 +66,9 @@ function EditionCard({ edition, books, ids, selection, onSelect }: { edition: ty
   const { t } = useLanguage();
   const item = books.find(book => book.id === selection && book.id.startsWith("book-" + edition.code + "-"));
   return <article className="flex flex-col rounded-2xl border border-slate-200 bg-[#F7F9FC] p-4">
+    <div className="mx-auto mb-4 w-24 overflow-hidden rounded-r-md border-l-[3px] border-[#FFD166] bg-white shadow-md">
+      <Image src={`/books/28-steps-business-${edition.code}.png`} alt={`${bookTitle} — ${t(edition.name)} edition`} width={660} height={1000} className="block h-auto w-full" />
+    </div>
     <p className="text-[10px] font-bold uppercase tracking-widest text-[#145DFF]">{t("Language")}</p>
     <h4 className="mt-1 text-lg font-extrabold text-[#101B35]">{t(edition.name)}</h4>
     <div className="my-4 space-y-2">{formats.map(option => {
