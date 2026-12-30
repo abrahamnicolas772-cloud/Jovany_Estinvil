@@ -2,12 +2,10 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
-import { CartIcon } from "@/components/ShopCart";
 import NavbarAvatar from "@/components/NavbarAvatar";
 import { usePathname } from "next/navigation";
 import {
   ArrowRight,
-  CalendarDays,
   ChevronDown,
   Globe2,
   Menu,
@@ -42,7 +40,6 @@ const searchItems = [
   { label: "Business Development", href: "/business-development", keywords: "LIMBIZ consulting formation credit funding structure" },
   { label: "About", href: "/#about", keywords: "Jovany founder LIMBIZ" },
   { label: "Shop", href: "/shop", keywords: "services shop store" },
-  { label: "Cart", href: "/cart", keywords: "basket shopping cart" },
   { label: "Policies", href: "/policies", keywords: "terms privacy cancellation conditions" },
   { label: "Immigration Services", href: "/immigration-services", keywords: "I-130 I-485 N-400 preview" },
   { label: "Client Testimonials", href: "/#testimonials", keywords: "reviews feedback client stories" },
@@ -197,7 +194,6 @@ export default function Navbar() {
               <ChevronDown size={13} aria-hidden="true" />
             </button>
             <span aria-hidden="true" className="mx-1 h-6 w-px bg-slate-200" />
-            <CartIcon onNavigate={selectNavItem} />
             <NavbarAvatar onNavigate={selectNavItem} />
             <span aria-hidden="true" className="mx-1 h-6 w-px bg-slate-200" />
             <a

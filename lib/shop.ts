@@ -10,11 +10,12 @@ export const formats = [
   { code: "hardcover", name: "Hardcover", cents: 3499, shipping: true },
 ] as const;
 export const bookTitle = "28 Essential Steps to Build a Strong and Successful Business in the United States";
+export const bookEdition = "2026 Edition";
 export const shopItems = [
   ...editions.flatMap(edition => formats.map(format => ({
     id: "book-" + edition.code + "-" + format.code,
-    name: bookTitle,
-    description: "A business development guide by Jovany G. Estinvil.",
+    name: `${bookTitle} (${bookEdition})`,
+    description: `${bookEdition} business development guide by Jovany G. Estinvil.`,
     price: "$" + (format.cents / 100).toFixed(2),
     href: "https://limbiz-test.vercel.app/books",
     edition: edition.name, format: format.name, shipping: format.shipping,

@@ -13,7 +13,7 @@ export async function POST(request: Request) {
   const ids = Array.isArray(body.ids) ? [...new Set(body.ids)] : [];
   const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
   const name = typeof body.name === "string" ? body.name.trim() : "";
-  if (!ids.length || ids.length > 12 || ids.some((id) => !getBookById(id)) || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || name.length < 2 || name.length > 100) {
+  if (ids.length !== 1 || ids.some((id) => !getBookById(id)) || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || name.length < 2 || name.length > 100) {
     return NextResponse.json({ error: "Enter a valid name and email, then review the books in your order." }, { status: 400 });
   }
   const items = ids.map((id) => getBookById(id)!);
@@ -28,7 +28,7 @@ export async function POST(request: Request) {
   const fields = new URLSearchParams({ amount: String(amount), currency: "usd", "payment_method_types[0]": "card", receipt_email: email,
     "metadata[order_type]": "jge_book", "metadata[book_ids]": ids.join(","), "metadata[customer_name]": name });
   fields.set("metadata[customer_email]", email);
-  fields.set("description", `JGE book order: ${items.map((item) => `${item.edition} ${item.format}`).join(", ")}`);
+  fields.set("description", `JGE 2026 book order: ${items.map((item) => `${item.edition} ${item.format}`).join(", ")}`);
   if (physical) {
     fields.set("shipping[name]", name);
     fields.set("shipping[address][line1]", address);

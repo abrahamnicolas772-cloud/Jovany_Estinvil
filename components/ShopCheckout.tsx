@@ -4,7 +4,7 @@ import { useEffect, useState, useSyncExternalStore, type FormEvent } from "react
 import Link from "next/link";
 import { CardCvcElement, CardExpiryElement, CardNumberElement, Elements, useElements, useStripe } from "@stripe/react-stripe-js";
 import { loadStripe } from "@stripe/stripe-js";
-import { getBookById, isBook } from "@/lib/shop";
+import { bookEdition, getBookById, isBook } from "@/lib/shop";
 import PayPalCheckoutButton from "@/components/PayPalCheckoutButton";
 import type { DigitalDownload } from "@/lib/server/digital-books";
 
@@ -24,7 +24,7 @@ function cartSnapshot() {
 function validCartIds(raw: string) {
   try {
     const parsed: unknown = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed.filter((id): id is string => typeof id === "string" && Boolean(getBookById(id))) : [];
+    return Array.isArray(parsed) ? parsed.filter((id): id is string => typeof id === "string" && Boolean(getBookById(id))).slice(0, 1) : [];
   } catch { return []; }
 }
 const publicKey = process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY;
@@ -59,7 +59,7 @@ export default function ShopCheckout() {
   const physical = items.some(item => item.shipping);
 
   if (complete) return <section className="mx-auto max-w-2xl rounded-2xl border border-slate-200 bg-white p-7 text-center shadow-sm sm:p-10"><div className="mx-auto grid size-12 place-items-center rounded-full bg-emerald-50 text-emerald-700">✓</div><h2 className="mt-4 text-2xl font-bold text-[#101B35]">Payment completed</h2><p className="mt-2 text-sm text-slate-600">Your order is being processed.</p>{downloads.length > 0 && <div className="mx-auto mt-6 max-w-md rounded-xl border border-slate-200 bg-slate-50 p-4 text-left"><h3 className="text-sm font-bold text-[#101B35]">Your digital books</h3><p className="mt-1 text-xs text-slate-600">Download links expire in 24 hours. Save your files now.</p><div className="mt-3 space-y-2">{downloads.map((download) => <a key={download.id} href={download.url} className="block rounded-lg bg-[#101B35] px-4 py-2.5 text-center text-sm font-semibold text-white hover:bg-[#145DFF]">Download {download.label}</a>)}</div></div>}{deliveryNotice && <p role="status" className="mx-auto mt-4 max-w-md text-sm text-amber-800">{deliveryNotice}</p>}<Link href="/shop" className="mt-6 inline-flex rounded-full bg-[#101B35] px-5 py-3 text-sm font-bold text-white">Continue shopping</Link></section>;
-  if (!items.length) return <section className="mx-auto max-w-xl rounded-2xl border border-slate-200 bg-white p-10 text-center shadow-sm"><p className="text-slate-600">Your cart is empty.</p><Link href="/shop" className="mt-5 inline-flex rounded-full bg-[#101B35] px-5 py-3 text-sm font-bold text-white">Return to shop</Link></section>;
+  if (!items.length) return <section className="mx-auto max-w-xl rounded-2xl border border-slate-200 bg-white p-10 text-center shadow-sm"><p className="text-slate-600">Choose a book edition from the shop to continue to checkout.</p><Link href="/shop" className="mt-5 inline-flex rounded-full bg-[#101B35] px-5 py-3 text-sm font-bold text-white">Return to shop</Link></section>;
 
   function completeOrder(links: DigitalDownload[] = [], deliveryMessage = "") {
     localStorage.removeItem(storageKey);
@@ -70,10 +70,10 @@ export default function ShopCheckout() {
   }
 
   return <Elements stripe={paymentMethods.stripe ? stripePromise : null} options={{ appearance: { theme: "stripe", variables: { colorPrimary: "#145DFF", colorText: "#101B35", borderRadius: "6px" } } }}><section className="relative grid w-full max-w-[900px] overflow-hidden rounded-xl border border-[#CFD9E8] bg-white shadow-[0_14px_38px_rgba(16,27,53,.12)] md:grid-cols-[.8fr_1.2fr]">
-    <Link href="/cart" aria-label="Close checkout" className="absolute right-5 top-4 z-10 grid size-7 place-items-center rounded-md border border-slate-200 bg-white text-sm text-slate-500 transition hover:bg-slate-50">×</Link>
+    <Link href="/shop" aria-label="Return to shop" className="absolute right-5 top-4 z-10 grid size-7 place-items-center rounded-md border border-slate-200 bg-white text-sm text-slate-500 transition hover:bg-slate-50">×</Link>
     <div className="bg-[#101B35] p-5 text-white sm:p-6"><h1 className="font-heading text-xl font-bold">Checkout</h1><p className="mt-0.5 text-xs text-blue-100">Secure payment</p>
       <p className="mt-5 text-xs leading-4 text-blue-100">Your payment details are encrypted and processed securely.</p>
-      <div className="mt-5 border-t border-white/15 pt-3"><p className="text-[10px] font-semibold uppercase tracking-wider text-blue-100">Order</p>{items.map(item => <p key={item.id} className="mt-1.5 text-xs">{item.edition} · {item.format} <span className="float-right font-semibold">{item.price}</span></p>)}</div>
+      <div className="mt-5 border-t border-white/15 pt-3"><p className="text-[10px] font-semibold uppercase tracking-wider text-blue-100">Order</p>{items.map(item => <p key={item.id} className="mt-1.5 text-xs">{bookEdition} · {item.edition} · {item.format} <span className="float-right font-semibold">{item.price}</span></p>)}</div>
       <p className="mt-3 flex justify-between border-t border-white/15 pt-3 text-sm"><span>Total</span><strong>${(total / 100).toFixed(2)}</strong></p>
       <p className="mt-4 text-[10px]">Privacy · <Link href="/policies/privacy" className="text-white underline underline-offset-2">Privacy Policy</Link></p>
       <Link href="/contact" className="mt-1.5 inline-block text-[10px] text-blue-100 underline underline-offset-2">Need help? Contact us</Link>
@@ -90,7 +90,7 @@ export default function ShopCheckout() {
         {paymentMethods.paypal && paypalClientId && <div className="mt-4 border-t border-slate-100 pt-4"><p className="mb-3 text-center text-[10px] font-medium text-slate-500">Or pay securely with PayPal</p><PayPalCheckoutButton clientId={paypalClientId} order={{ ids, name, email, address, city, state, postalCode }} setBusy={setBusy} setNotice={setNotice} onSuccess={(links) => completeOrder(links)} /></div>}
         {!paymentMethods.stripe && !paymentMethods.paypal && <p className="mt-5 rounded-md bg-slate-50 px-3 py-2 text-center text-[11px] text-slate-500">Online payment is temporarily unavailable. Contact JGE for help with your order.</p>}
       </form>
-      <div className="mt-4 flex items-center justify-between text-xs"><Link href="/cart" className="text-slate-500 underline">← Go back</Link><Link href="/" className="font-semibold text-[#101B35] underline decoration-[#145DFF] underline-offset-2">Back to Home</Link></div>
+      <div className="mt-4 flex items-center justify-between text-xs"><Link href="/shop" className="text-slate-500 underline">← Back to shop</Link><Link href="/" className="font-semibold text-[#101B35] underline decoration-[#145DFF] underline-offset-2">Back to Home</Link></div>
     </div>
   </section></Elements>;
 }

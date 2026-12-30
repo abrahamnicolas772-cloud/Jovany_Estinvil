@@ -64,7 +64,7 @@ The public intake intentionally does not request Social Security numbers, bank d
 
 ### Shop checkout for books
 
-The `/shop` and `/cart` pages lead to a custom checkout that follows the supplied layout. It places the order/help panel on the left and name, card number, CVV, expiration, and invoice email fields on the right. Stripe Elements securely hosts the card fields; the site never receives or stores card numbers or security codes. Prices and allowed product IDs are checked on the server. Printed book orders also collect a US shipping address. The webhook marks an order paid only after Stripe confirms the payment intent.
+The `/shop` page lists the 2026 book editions. A customer chooses one language and format, then goes directly to secure checkout; there is no cart step. Checkout places the order/help panel on the left and name, card number, CVV, expiration, and invoice email fields on the right. Stripe Elements securely hosts the card fields; the site never receives or stores card numbers or security codes. Prices and allowed product IDs are checked on the server. Printed book orders also collect a US shipping address. The webhook marks an order paid only after Stripe confirms the payment intent. The old `/cart` route redirects to `/shop`.
 
 To activate this workflow:
 

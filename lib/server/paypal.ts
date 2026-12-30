@@ -30,7 +30,7 @@ export function validatePayPalOrder(value: unknown): PayPalBookOrder | null {
   const ids = Array.isArray(body.ids) ? [...new Set(body.ids)] : [];
   const name = typeof body.name === "string" ? body.name.trim() : "";
   const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
-  if (!ids.length || ids.length > 12 || ids.some((id) => typeof id !== "string" || !getBookById(id)) ||
+  if (ids.length !== 1 || ids.some((id) => typeof id !== "string" || !getBookById(id)) ||
       name.length < 2 || name.length > 100 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) return null;
   const items = ids.map((id) => getBookById(id)!).filter(Boolean);
   const total = items.reduce((sum, item) => sum + Math.round(Number(item.price.slice(1)) * 100), 0);
