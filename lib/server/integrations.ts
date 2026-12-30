@@ -1,5 +1,17 @@
 import "server-only";
 import { createClient } from "@supabase/supabase-js";
+import nodemailer from "nodemailer";
+
+const gmailUser = process.env.GMAIL_USER?.trim();
+const gmailAppPassword = process.env.GMAIL_APP_PASSWORD?.replace(/\s+/g, "");
+const gmailTransport = gmailUser && gmailAppPassword
+  ? nodemailer.createTransport({
+      host: "smtp.gmail.com",
+      port: 465,
+      secure: true,
+      auth: { user: gmailUser, pass: gmailAppPassword },
+    })
+  : null;
 
 export function createAdminClient() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -12,17 +24,14 @@ export function hasCoreBackendConfig() {
   return Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY);
 }
 
-export async function sendEmail(to: string, subject: string, text: string) {
-  const apiKey = process.env.RESEND_API_KEY;
-  const from = process.env.RESEND_FROM_EMAIL;
-  if (!apiKey || !from) return false;
-  const response = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ from, to: [to], subject, text }),
-  });
-  if (!response.ok) throw new Error("Email provider rejected the message.");
+export async function sendEmail(to: string, subject: string, text: string, html?: string) {
+  if (!gmailTransport || !gmailUser) return false;
+  await gmailTransport.sendMail({ from: `JGE <${gmailUser}>`, to, subject, text, ...(html ? { html } : {}) });
   return true;
+}
+
+export function hasEmailConfig() {
+  return Boolean(gmailTransport && gmailUser);
 }
 
 export async function sendSms(to: string, body: string) {

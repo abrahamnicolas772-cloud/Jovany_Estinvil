@@ -117,7 +117,10 @@ function StripeSubmit({ ids, name, email, address, city, state, postalCode, busy
         const delivery = await fetch("/api/shop/digital-download-links", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ paymentIntentId: data.paymentIntentId }) });
         const deliveryData = await delivery.json();
         if (!delivery.ok) throw new Error("Payment completed, but the download link could not be prepared.");
-        onSuccess(Array.isArray(deliveryData.downloads) ? deliveryData.downloads : []);
+        const emailNotice = deliveryData.emailSent === true
+          ? "A secure download link was also emailed to you."
+          : "Your book is ready to download here. Email delivery is not configured yet.";
+        onSuccess(Array.isArray(deliveryData.downloads) ? deliveryData.downloads : [], emailNotice);
       } catch {
         onSuccess([], "Your payment went through. Contact JGE for your digital download link; please do not pay again.");
         // Payment is already captured. Never prompt the customer to pay again for a delivery-link error.

@@ -42,7 +42,7 @@ export default function AdminRequests() {
       const result = await response.json() as { error?: string; checkoutUrl?: string; emailSent?: boolean };
       if (!response.ok) throw new Error(result.error || "Could not update request.");
       setCheckoutLink(result.checkoutUrl ?? "");
-      setMessage(action === "approve" ? result.emailSent ? "Final fee saved and checkout link emailed to the client." : "Final fee saved. Resend is not set up, so copy and send the checkout link below." : "Request status updated.");
+      setMessage(action === "approve" ? result.emailSent ? "Final fee saved and checkout link emailed to the client." : "Final fee saved. Email delivery is not configured, so copy and send the checkout link below." : "Request status updated.");
       await load();
     } catch (error) { setMessage(error instanceof Error ? error.message : "Could not update request."); }
     finally { setBusy(""); }
