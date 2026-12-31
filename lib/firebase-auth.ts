@@ -95,15 +95,14 @@ export async function firebaseSignUp(email: string, password: string, displayNam
     const api = await firebaseReady();
     const credential = await api.createUserWithEmailAndPassword(api.auth, email.trim(), password);
     await api.updateProfile(credential.user, { displayName: displayName.trim() });
-    let profileError: unknown;
     try { await api.createProfile(credential.user, { displayName: displayName.trim(), preferredLanguage, termsAcceptedAt: new Date().toISOString() }); }
-    catch (error) { profileError = error; }
+    catch (error) {
+      // Authentication is already created. A Firestore profile failure must not
+      // turn a successful signup/login into a misleading authentication error.
+      console.warn("Firebase Auth account created; profile write deferred.", error && typeof error === "object" && "code" in error ? String(error.code) : "profile-write-failed");
+    }
     await api.sendEmailVerification(credential.user);
     await api.signOut(api.auth);
-    if (profileError) {
-      const code = profileError && typeof profileError === "object" && "code" in profileError ? String(profileError.code) : "";
-      throw new Error(`Your account was created and a verification email was sent, but its profile could not be saved. ${friendlyFirebaseError(profileError)}${code ? ` (Firebase: ${code})` : ""}`);
-    }
   } catch (error) { throw new Error(friendlyFirebaseError(error)); }
 }
 
@@ -149,15 +148,16 @@ export async function firebaseSignInWithProvider(preferredLanguage: string, acce
     const api = await firebaseReady();
     await api.setPersistence(remember);
     const credential = await api.signInWithPopup(api.auth, new api.GoogleAuthProvider());
-    const profile = await api.getProfile(credential.user);
     try {
+      const profile = await api.getProfile(credential.user);
       await api.saveProfile(credential.user, {
         displayName: credential.user.displayName || "",
         preferredLanguage: typeof profile?.preferredLanguage === "string" ? profile.preferredLanguage : preferredLanguage,
         termsAcceptedAt: typeof profile?.termsAcceptedAt === "string" ? profile.termsAcceptedAt : new Date().toISOString(),
       });
     } catch (error) {
-      if (!(error && typeof error === "object" && "code" in error && String(error.code).includes("permission-denied"))) throw error;
+      const code = error && typeof error === "object" && "code" in error ? String(error.code) : "";
+      if (!code.includes("permission-denied")) throw error;
     }
     return userResult(credential.user);
   } catch (error) {
