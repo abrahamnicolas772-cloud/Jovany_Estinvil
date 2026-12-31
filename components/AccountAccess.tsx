@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight, Eye, EyeOff } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import { useLanguage, type Language } from "@/lib/i18n";
-import { firebaseFinishMfaSignIn, firebaseResendMfaSignIn, firebaseSendPasswordReset, firebaseSignIn, firebaseSignInWithProvider, firebaseSignUp, isFirebaseConfigured } from "@/lib/firebase-auth";
+import { firebaseFinishMfaSignIn, firebaseResendMfaSignIn, firebaseResendVerification, firebaseSendPasswordReset, firebaseSignIn, firebaseSignInWithProvider, firebaseSignUp, isFirebaseConfigured } from "@/lib/firebase-auth";
 import AccountSidePanel from "@/components/AccountSidePanel";
 
 export default function AccountAccess({ mode }: { mode: "login" | "signup" }) {
@@ -19,6 +19,7 @@ export default function AccountAccess({ mode }: { mode: "login" | "signup" }) {
   const [rememberMe, setRememberMe] = useState(false);
   const [mfaPending, setMfaPending] = useState(false);
   const [mfaCode, setMfaCode] = useState("");
+  const [verificationPending, setVerificationPending] = useState(false);
   const mfaContainer = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -45,15 +46,28 @@ export default function AccountAccess({ mode }: { mode: "login" | "signup" }) {
         await firebaseSignUp(email, password, fullName, language, termsAccepted);
         setNotice(t("Check your email to confirm your account before signing in."));
       } else {
+        setVerificationPending(false);
         const user = await firebaseSignIn(email, password, rememberMe, mfaContainer.current);
         if (user) window.location.assign("/account");
         else { setMfaPending(true); setNotice(t("We sent a second-step verification code to your enrolled phone.")); }
       }
     } catch (error) {
+      if (!isSignup && error instanceof Error && error.message.includes("email is not verified")) setVerificationPending(true);
       setNotice(error instanceof Error ? error.message : t("Unable to complete sign-in. Please try again."));
     } finally {
       setBusy(false);
     }
+  };
+
+  const resendVerification = async () => {
+    const form = document.querySelector<HTMLFormElement>("form");
+    const email = form?.querySelector<HTMLInputElement>('input[name="email"]')?.value.trim() || "";
+    const password = form?.querySelector<HTMLInputElement>('input[name="password"]')?.value || "";
+    if (!email || !password) { setNotice(t("Enter your email and password to resend the verification email.")); return; }
+    setBusy(true);
+    try { await firebaseResendVerification(email, password); setNotice(t("Verification email sent. Check your inbox and spam folder.")); }
+    catch (error) { setNotice(error instanceof Error ? error.message : t("The verification email could not be sent.")); }
+    finally { setBusy(false); }
   };
 
   const signInWithProvider = async () => {
@@ -162,6 +176,7 @@ export default function AccountAccess({ mode }: { mode: "login" | "signup" }) {
               {busy ? t("Please wait…") : t(isSignup ? "Create Account" : "Login")}
             </button>
             {notice && <p role="status" aria-live="polite" className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2.5 text-xs leading-5 text-amber-900">{notice}</p>}
+            {verificationPending && <button type="button" disabled={busy} onClick={resendVerification} className="w-full rounded-full border border-[#101B35]/15 px-4 py-2.5 text-xs font-semibold text-[#101B35] hover:bg-slate-50 disabled:opacity-50">{t("Resend verification email")}</button>}
           </form>
 
           {mfaPending && <form onSubmit={verifyMfa} className="space-y-3"><label className="block text-xs font-medium text-slate-600">{t("SMS verification code")}<input value={mfaCode} onChange={event => setMfaCode(event.target.value)} inputMode="numeric" autoComplete="one-time-code" required minLength={6} maxLength={8} className="mt-2 h-11 w-full rounded-full bg-[#F2F2F6] px-4 text-sm" /></label><button disabled={busy} className="w-full rounded-full bg-[#101B35] px-5 py-3 text-sm font-bold text-white disabled:opacity-60">{busy ? t("Please wait…") : t("Verify and continue")}</button><button type="button" disabled={busy} onClick={async () => { if (!mfaContainer.current) return; setBusy(true); try { await firebaseResendMfaSignIn(mfaContainer.current); setNotice(t("A new verification code was sent.")); } catch (error) { setNotice(error instanceof Error ? error.message : t("The code could not be sent.")); } finally { setBusy(false); } }} className="w-full text-xs font-semibold text-[#145DFF] disabled:opacity-50">{t("Resend code")}</button></form>}

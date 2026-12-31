@@ -121,6 +121,17 @@ try {
     signInWithPopup,
     GoogleAuthProvider,
     onAuthStateChanged,
+    createProfile: async (user, profile) => {
+      await setDoc(doc(db, "users", user.uid), {
+        uid: user.uid,
+        email: user.email || "",
+        displayName: user.displayName || profile.displayName || "",
+        preferredLanguage: profile.preferredLanguage,
+        termsAcceptedAt: profile.termsAcceptedAt,
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp(),
+      });
+    },
     saveProfile: async (user, profile) => {
       const reference = doc(db, "users", user.uid);
       const existing = await getDoc(reference);

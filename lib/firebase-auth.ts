@@ -19,6 +19,7 @@ export type FirebaseBrowserApi = {
   signInWithPopup: (auth: unknown, provider: FirebaseProvider) => Promise<FirebaseCredential>;
   GoogleAuthProvider: new () => FirebaseProvider;
   onAuthStateChanged: (auth: unknown, callback: (user: FirebaseUser | null) => void) => () => void;
+  createProfile: (user: FirebaseUser, profile: { displayName: string; preferredLanguage: string; termsAcceptedAt: string }) => Promise<void>;
   saveProfile: (user: FirebaseUser, profile: { displayName?: string; preferredLanguage: string; termsAcceptedAt: string }) => Promise<void>;
   getProfile: (user: FirebaseUser) => Promise<Record<string, unknown> | null>;
   beginMfaSignIn: (error: unknown, container: HTMLElement) => Promise<void>;
@@ -74,7 +75,9 @@ function friendlyFirebaseError(error: unknown) {
     "auth/popup-blocked": "Allow pop-ups for this site to continue signing in.",
     "auth/popup-closed-by-user": "The sign-in window was closed before completion.",
     "auth/account-exists-with-different-credential": "An account already exists with this email. Use its original sign-in method.",
-    "permission-denied": "Your account was created, but the secure profile could not be saved. Contact JGE before continuing.",
+    "permission-denied": "Firebase denied saving the profile. Check that the published Firestore rules match firebase/firestore.rules and allow each signed-in user to create their own /users/{uid} profile.",
+    "unavailable": "Firebase Firestore is temporarily unavailable. Your account may already be created; try logging in again shortly.",
+    "not-found": "The Firestore database was not found for this Firebase project. Create the database in Firebase Console, then try again.",
   };
   return messages[code] || (error instanceof Error ? error.message : "Firebase could not complete this request. Check the Firebase Authentication setup and try again.");
 }
@@ -92,12 +95,15 @@ export async function firebaseSignUp(email: string, password: string, displayNam
     const api = await firebaseReady();
     const credential = await api.createUserWithEmailAndPassword(api.auth, email.trim(), password);
     await api.updateProfile(credential.user, { displayName: displayName.trim() });
-    let profileSaved = true;
-    try { await api.saveProfile(credential.user, { displayName: displayName.trim(), preferredLanguage, termsAcceptedAt: new Date().toISOString() }); }
-    catch { profileSaved = false; }
+    let profileError: unknown;
+    try { await api.createProfile(credential.user, { displayName: displayName.trim(), preferredLanguage, termsAcceptedAt: new Date().toISOString() }); }
+    catch (error) { profileError = error; }
     await api.sendEmailVerification(credential.user);
     await api.signOut(api.auth);
-    if (!profileSaved) throw new Error("Your account was created and a verification email was sent, but the secure profile could not be saved. Contact JGE before using the portal.");
+    if (profileError) {
+      const code = profileError && typeof profileError === "object" && "code" in profileError ? String(profileError.code) : "";
+      throw new Error(`Your account was created and a verification email was sent, but its profile could not be saved. ${friendlyFirebaseError(profileError)}${code ? ` (Firebase: ${code})` : ""}`);
+    }
   } catch (error) { throw new Error(friendlyFirebaseError(error)); }
 }
 
@@ -107,9 +113,8 @@ export async function firebaseSignIn(email: string, password: string, remember =
     await api.setPersistence(remember);
     const credential = await api.signInWithEmailAndPassword(api.auth, email.trim(), password);
     if (!credential.user.emailVerified) {
-      try { await api.sendEmailVerification(credential.user); } catch { /* Keep the account signed out if verification email fails. */ }
       await api.signOut(api.auth);
-      throw new Error("Check your email and verify your address before logging in. A new verification email was sent when possible.");
+      throw new Error("Your email address is not verified yet. Select Resend verification email and sign in again after confirming it.");
     }
     return userResult(credential.user);
   } catch (error) {
@@ -118,6 +123,22 @@ export async function firebaseSignIn(email: string, password: string, remember =
       await api.beginMfaSignIn(error, recaptchaContainer);
       return null;
     }
+    throw new Error(friendlyFirebaseError(error));
+  }
+}
+
+export async function firebaseResendVerification(email: string, password: string) {
+  try {
+    const api = await firebaseReady();
+    const credential = await api.signInWithEmailAndPassword(api.auth, email.trim(), password);
+    if (credential.user.emailVerified) {
+      await api.signOut(api.auth);
+      throw new Error("This email address is already verified. You can log in now.");
+    }
+    await api.sendEmailVerification(credential.user);
+    await api.signOut(api.auth);
+  } catch (error) {
+    try { const api = await firebaseReady(); await api.signOut(api.auth); } catch { /* Preserve the original verification error. */ }
     throw new Error(friendlyFirebaseError(error));
   }
 }
