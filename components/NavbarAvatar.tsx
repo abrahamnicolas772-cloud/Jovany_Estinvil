@@ -72,6 +72,7 @@ export default function NavbarAvatar({ onNavigate, mobile = false }: { onNavigat
           {user ? (
             <>
               <p className="break-all px-3 py-2 text-xs text-slate-500">{name}</p>
+              <Link href="/account" onClick={navigate} className={itemClass}><UserRound size={16} />{t("My Profile")}</Link>
               <button type="button" onClick={signOut} className={itemClass}><LogOut size={16} />{t("Sign out")}</button>
               {error && <p role="alert" className="px-3 py-2 text-xs text-red-700">{t("Unable to sign out. Please try again.")}</p>}
             </>
