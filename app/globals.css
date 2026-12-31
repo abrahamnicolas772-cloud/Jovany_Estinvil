@@ -46,7 +46,8 @@ label:has(input[required], select[required], textarea[required]):not(:has(.text-
 
 form:has(input[required], select[required], textarea[required]) button[type="submit"],
 form:has(input[required], select[required], textarea[required]) button:not([type]) {
-  background-color: #15803d;
+  background-color: #145DFF;
+  color: #fff;
   transition: background-color 160ms ease, color 160ms ease, opacity 160ms ease;
 }
 
