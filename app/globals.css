@@ -36,3 +36,30 @@ body {
   animation: trust-marquee 15s linear infinite;
   will-change: transform;
 }
+
+/* Required fields and their primary actions share one clear ready state. */
+label:has(input[required], select[required], textarea[required]):not(:has(.text-rose-500))::after {
+  content: " *";
+  color: #dc2626;
+  font-weight: 700;
+}
+
+form:has(input[required], select[required], textarea[required]) button[type="submit"],
+form:has(input[required], select[required], textarea[required]) button:not([type]) {
+  background-color: #15803d;
+  transition: background-color 160ms ease, color 160ms ease, opacity 160ms ease;
+}
+
+form:has(input:invalid, select:invalid, textarea:invalid) button[type="submit"],
+form:has(input:invalid, select:invalid, textarea:invalid) button:not([type]),
+form:has(input[required], select[required], textarea[required]) button:disabled {
+  background-color: #cbd5e1 !important;
+  color: #64748b !important;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+form:has(input:invalid, select:invalid, textarea:invalid) button[type="submit"]:hover,
+form:has(input:invalid, select:invalid, textarea:invalid) button:not([type]):hover {
+  background-color: #cbd5e1 !important;
+}
