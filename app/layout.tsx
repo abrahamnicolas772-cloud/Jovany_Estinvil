@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import { Plus_Jakarta_Sans, Instrument_Serif } from "next/font/google";
 import { LanguageProvider } from "@/lib/i18n";
+import SiteMotion from "@/components/SiteMotion";
 import "./globals.css";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -86,7 +87,7 @@ export default function RootLayout({
         className={`${jakarta.variable} ${instrumentSerif.variable} font-sans antialiased`}
       >
         <LanguageProvider>
-          {children}
+          <SiteMotion>{children}</SiteMotion>
           <Script src="/firebase-client.js" type="module" strategy="afterInteractive" />
           <script
             type="application/ld+json"
