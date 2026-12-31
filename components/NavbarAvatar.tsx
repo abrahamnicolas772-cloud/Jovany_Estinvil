@@ -63,7 +63,7 @@ export default function NavbarAvatar({ onNavigate, mobile = false }: { onNavigat
         onClick={() => setOpen(!open)}
         className="grid size-10 place-items-center rounded-full border border-[#DCE5F2] bg-gradient-to-br from-[#F3F7FF] to-[#DCE8FF] text-sm font-bold text-[#101B35] shadow-sm transition hover:border-[#145DFF]/40 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#145DFF] focus-visible:ring-offset-2"
       >
-        {user && initials ? initials : <UserRound size={19} aria-hidden="true" />}
+        {user?.photoURL ? <img src={user.photoURL} alt="" className="size-full rounded-full object-cover" /> : user && initials ? initials : <UserRound size={19} aria-hidden="true" />}
       </button>
       {mobile && <span className="text-sm font-semibold text-[#101B35]">{t("Account")}</span>}
       </div>

@@ -2,6 +2,7 @@ import { getApps, initializeApp } from "https://www.gstatic.com/firebasejs/13.5.
 import { getAuth, setPersistence, browserLocalPersistence, browserSessionPersistence, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendEmailVerification, sendPasswordResetEmail, confirmPasswordReset, verifyPasswordResetCode, updateProfile, updateEmail, reauthenticateWithCredential, reauthenticateWithPopup, EmailAuthProvider, signOut, signInWithPopup, GoogleAuthProvider, onAuthStateChanged, getMultiFactorResolver, multiFactor, PhoneAuthProvider, PhoneMultiFactorGenerator, RecaptchaVerifier } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 import { getAnalytics, isSupported } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
 import { getFirestore, doc, setDoc, getDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-storage.js";
 import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app-check.js";
 
 try {
@@ -17,6 +18,7 @@ try {
   }
   const auth = getAuth(app);
   const db = getFirestore(app);
+  const storage = getStorage(app);
   let pendingMfaResolver = null;
   let pendingMfaVerificationId = "";
   let pendingMfaUser = null;
@@ -95,6 +97,18 @@ try {
         termsAcceptedAt: typeof profile.termsAcceptedAt === "string" ? profile.termsAcceptedAt : new Date().toISOString(),
         ...(existing.exists() ? {} : { createdAt: serverTimestamp() }), updatedAt: serverTimestamp(),
       }, { merge: true });
+    },
+    uploadProfilePhoto: async (file) => {
+      const user = auth.currentUser;
+      if (!user) throw new Error("Sign in again to upload a profile photo.");
+      if (!(file instanceof File) || !["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 5 * 1024 * 1024) {
+        throw new Error("Choose a PNG, JPEG, or WebP image smaller than 5 MB.");
+      }
+      const photoRef = ref(storage, `profile-photos/${user.uid}/avatar-${Date.now()}`);
+      await uploadBytes(photoRef, file, { contentType: file.type });
+      const photoURL = await getDownloadURL(photoRef);
+      await updateProfile(user, { photoURL });
+      return photoURL;
     },
     updateAccountEmail: async (email, password) => {
       const user = auth.currentUser;

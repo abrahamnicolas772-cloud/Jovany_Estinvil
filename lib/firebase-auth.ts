@@ -1,7 +1,7 @@
 "use client";
 
-export type FirebaseClientUser = { uid: string; email: string; displayName: string; emailVerified: boolean; preferredLanguage?: string };
-type FirebaseUser = { uid: string; email: string | null; displayName: string | null; emailVerified: boolean };
+export type FirebaseClientUser = { uid: string; email: string; displayName: string; photoURL: string; emailVerified: boolean; preferredLanguage?: string };
+type FirebaseUser = { uid: string; email: string | null; displayName: string | null; photoURL?: string | null; emailVerified: boolean };
 type FirebaseCredential = { user: FirebaseUser };
 type FirebaseProvider = { providerId: string };
 export type FirebaseMfaFactor = { uid: string; phoneNumber: string };
@@ -32,6 +32,7 @@ export type FirebaseBrowserApi = {
   verifyResetCode: (code: string) => Promise<string>;
   finishPasswordReset: (code: string, password: string) => Promise<void>;
   updateAccountProfile: (displayName: string, preferredLanguage: string) => Promise<void>;
+  uploadProfilePhoto: (file: File) => Promise<string>;
   updateAccountEmail: (email: string, password: string) => Promise<void>;
 };
 
@@ -40,6 +41,7 @@ declare global {
 }
 
 export function isFirebaseConfigured() { return Boolean(process.env.NEXT_PUBLIC_FIREBASE_API_KEY); }
+export function isFirebaseAppCheckConfigured() { return Boolean(process.env.NEXT_PUBLIC_FIREBASE_APP_CHECK_SITE_KEY); }
 
 export function firebaseReady(): Promise<FirebaseBrowserApi> {
   if (typeof window === "undefined") return Promise.reject(new Error("Firebase Authentication is only available in the browser."));
@@ -83,7 +85,17 @@ function friendlyFirebaseError(error: unknown) {
 }
 
 function userResult(user: FirebaseUser): FirebaseClientUser {
-  return { uid: user.uid, email: user.email || "", displayName: user.displayName || "", emailVerified: user.emailVerified };
+  return { uid: user.uid, email: user.email || "", displayName: user.displayName || "", photoURL: user.photoURL || "", emailVerified: user.emailVerified };
+}
+
+export async function firebaseResendCurrentVerification() {
+  try {
+    const api = await firebaseReady();
+    const user = api.currentUser();
+    if (!user) throw new Error("Sign in again before requesting another verification email.");
+    if (user.emailVerified) throw new Error("Your email is already verified.");
+    await api.sendEmailVerification(user);
+  } catch (error) { throw new Error(friendlyFirebaseError(error)); }
 }
 
 export async function firebaseSignUp(email: string, password: string, displayName: string, preferredLanguage: string, acceptedTerms: boolean) {
@@ -227,6 +239,11 @@ export async function firebaseUpdateAccountProfile(displayName: string, preferre
     const api = await firebaseReady();
     await api.updateAccountProfile(displayName.trim(), preferredLanguage);
   } catch (error) { throw new Error(friendlyFirebaseError(error)); }
+}
+
+export async function firebaseUploadProfilePhoto(file: File) {
+  try { const api = await firebaseReady(); return await api.uploadProfilePhoto(file); }
+  catch (error) { throw new Error(friendlyFirebaseError(error)); }
 }
 
 export async function firebaseUpdateAccountEmail(email: string, password: string) {
