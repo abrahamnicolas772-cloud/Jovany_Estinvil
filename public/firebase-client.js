@@ -120,7 +120,6 @@ try {
     signOut,
     signInWithPopup,
     GoogleAuthProvider,
-    OAuthProvider,
     onAuthStateChanged,
     saveProfile: async (user, profile) => {
       const reference = doc(db, "users", user.uid);
