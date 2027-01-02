@@ -101,7 +101,16 @@ export default function RootLayout({
                 email: "services@speakwithjovany.com",
                 telephone: "+1-689-201-9779",
                 description:
-                  "Tax preparation for individuals, freelancers, and businesses, with business consulting through LIMBIZ.",
+                  "Professional tax preparation in Orlando, Florida for individuals, freelancers, self-employed professionals, and eligible small businesses. Business development, consultation, and immigration form assistance are also available.",
+                areaServed: { "@type": "City", name: "Orlando" },
+                serviceType: ["Individual tax preparation", "Small business tax preparation", "Self-employed tax preparation", "Business consulting", "Business development", "Immigration form assistance"],
+                sameAs: [
+                  "https://www.instagram.com/jovann.g.e",
+                  "https://www.facebook.com/share/1DnYZ6xPuo/",
+                  "https://www.linkedin.com/in/jovany-g-estinvil-9447b0424/",
+                  "https://x.com/jovanyj6607",
+                  "https://www.tiktok.com/@jovann.g.e",
+                ],
                 brand: { "@type": "Brand", name: "JGE" },
               }).replace(/</g, "\\u003c"),
             }}

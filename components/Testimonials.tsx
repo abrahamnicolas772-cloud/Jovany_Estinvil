@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, Quote } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Quote } from "lucide-react";
 import Image from "next/image";
 import { useLanguage } from "@/lib/i18n";
 
@@ -37,9 +37,13 @@ export default function Testimonials() {
             ))}
           </div>
         )}
-        <div className="mt-8 text-center">
+        <div className="mt-8 flex flex-wrap justify-center gap-3 text-center">
           <a href="#contact" className="inline-flex min-h-10 items-center gap-2 rounded-full bg-[#101B35] px-5 py-2.5 text-xs font-bold text-white transition hover:bg-[#145DFF]">
             {t("Contact Jovany")} <ArrowRight size={14} aria-hidden="true" />
+          </a>
+          <a href="https://g.page/r/CYYbpDF4SXvqECE/review" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 items-center gap-2 rounded-full border border-[#145DFF]/25 bg-white px-5 py-2.5 text-xs font-bold text-[#101B35] shadow-sm transition hover:-translate-y-0.5 hover:border-[#145DFF]/50 hover:shadow-md">
+            <span aria-hidden="true" className="grid size-5 place-items-center rounded-full bg-[#F1F5FB] text-sm font-extrabold text-[#4285F4]">G</span>
+            {t("Review us on Google")} <ArrowUpRight size={14} aria-hidden="true" />
           </a>
         </div>
       </div>

@@ -31,6 +31,7 @@ export default function SiteMotion({ children }: { children: ReactNode }) {
 
   return <>
     <motion.div aria-hidden="true" className="site-scroll-progress" style={{ scaleX: reduceMotion ? 0 : scaleX }} />
+    {ready && !reduceMotion && <motion.div key={`intro-${pathname}`} aria-hidden="true" className="site-intro-sweep" initial={{ scaleX: 1, opacity: 1 }} animate={{ scaleX: 0, opacity: 0 }} transition={{ duration: 0.62, ease: [0.76, 0, 0.24, 1] }} />}
     <AnimatePresence mode="wait" initial={false}>
       <motion.div key={pathname} className="site-page-motion" initial={reduceMotion || !ready ? false : { opacity: 0 }} animate={{ opacity: 1 }} exit={reduceMotion ? undefined : { opacity: 0 }} transition={{ duration: reduceMotion ? 0 : 0.24, ease: "easeOut" }}>
         {children}

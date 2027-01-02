@@ -196,6 +196,11 @@ export default function ContactFooter() {
           </div>
 
           <div className="flex flex-col items-center justify-between gap-4 pt-6 sm:flex-row">
+            <a href="https://g.page/r/CYYbpDF4SXvqECE/review" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-bold text-white transition hover:border-[#FFD166]/60 hover:bg-white/15 hover:text-[#FFD166]">
+              <span aria-hidden="true" className="grid size-5 place-items-center rounded-full bg-white text-[13px] font-extrabold text-[#4285F4]">G</span>
+              {t("Review us on Google")}
+              <ArrowUpRight size={14} aria-hidden="true" />
+            </a>
             <div className="flex items-center gap-2.5" aria-label={t("Social profiles")}>
               <a href={site.socials.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="grid size-9 place-items-center rounded-full border border-white/10 bg-white/5 text-white/90 transition hover:text-[#FFD166]">
                 <SocialBrandMark brand="linkedin" />

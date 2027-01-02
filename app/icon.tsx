@@ -1,9 +1,13 @@
 import { ImageResponse } from "next/og";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 
 export const size = { width: 48, height: 48 };
 export const contentType = "image/png";
 
-export default function Icon() {
+export default async function Icon() {
+  const portrait = await readFile(join(process.cwd(), "public", "portrait.png"));
+  const photo = `data:image/png;base64,${portrait.toString("base64")}`;
   return new ImageResponse(
     <div
       style={{
@@ -13,15 +17,11 @@ export default function Icon() {
         alignItems: "center",
         justifyContent: "center",
         borderRadius: 13,
-        background: "linear-gradient(145deg, #1b3158, #101b35)",
-        color: "#ffffff",
-        fontFamily: "Arial",
-        fontSize: 16,
-        fontWeight: 800,
-        letterSpacing: -1.5,
+        overflow: "hidden",
+        border: "2px solid #145DFF",
       }}
     >
-      JGE
+      <img src={photo} alt="Jovany G. Estinvil" width="48" height="48" style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 18%" }} />
     </div>,
     size,
   );

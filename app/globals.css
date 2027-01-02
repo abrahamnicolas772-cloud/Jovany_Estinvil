@@ -32,8 +32,14 @@ body::before {
     linear-gradient(rgb(16 27 53 / 2%) 1px, transparent 1px),
     linear-gradient(90deg, rgb(16 27 53 / 2%) 1px, transparent 1px);
   background-size: auto, auto, 48px 48px, 48px 48px;
+  animation: ambient-drift 22s ease-in-out infinite alternate;
   content: "";
   pointer-events: none;
+}
+
+@keyframes ambient-drift {
+  from { background-position: 0 0, 0 0, 0 0, 0 0; }
+  to { background-position: 42px -28px, -34px 22px, 18px 12px, 18px 12px; }
 }
 
 .jge-reveal {
@@ -47,6 +53,19 @@ body::before {
   transform: translateY(0) scale(1);
 }
 
+.jge-revealed > :is(h1, h2, h3, p, article, form, a, button) {
+  animation: content-arrive 520ms cubic-bezier(.2,.75,.25,1) both;
+}
+
+.jge-revealed > :is(h1, h2, h3, p, article, form, a, button):nth-child(2) { animation-delay: 45ms; }
+.jge-revealed > :is(h1, h2, h3, p, article, form, a, button):nth-child(3) { animation-delay: 90ms; }
+.jge-revealed > :is(h1, h2, h3, p, article, form, a, button):nth-child(4) { animation-delay: 135ms; }
+
+@keyframes content-arrive {
+  from { opacity: .72; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 main article,
 main [data-premium-card] {
   transition: border-color 220ms ease, box-shadow 220ms ease, transform 220ms ease;
@@ -56,7 +75,7 @@ main article:hover,
 main [data-premium-card]:hover {
   border-color: rgb(20 93 255 / 24%);
   box-shadow: 0 18px 48px rgb(16 27 53 / 9%);
-  transform: translateY(-3px);
+  transform: perspective(900px) translateY(-5px) rotateX(1.25deg) scale(1.008);
 }
 
 main a[class*="rounded-full"],
@@ -93,6 +112,28 @@ button:not(:disabled):hover {
 
 button:not(:disabled):hover::after {
   animation: jge-button-flare 760ms cubic-bezier(.2,.8,.2,1) both;
+}
+
+.site-scroll-progress {
+  background-size: 180% 100%;
+  animation: progress-spectrum 5s linear infinite;
+}
+
+.site-intro-sweep {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  transform-origin: right center;
+  background:
+    radial-gradient(ellipse at 22% 45%, rgb(85 197 255 / 48%), transparent 34%),
+    linear-gradient(112deg, #101b35 0%, #145dff 54%, #d8edff 100%);
+  box-shadow: inset 0 0 100px rgb(255 255 255 / 16%);
+  pointer-events: none;
+}
+
+@keyframes progress-spectrum {
+  from { background-position: 0% 50%; }
+  to { background-position: 180% 50%; }
 }
 
 button:not(:disabled):active {
